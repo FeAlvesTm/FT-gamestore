@@ -1,0 +1,12 @@
+@reference "tailwindcss";
+
+.tracker {
+  @apply relative h-6 w-full overflow-hidden rounded-full;
+  background-color: #303333;
+  border: 1px solid #444848;
+}
+
+.indicator {
+  @apply h-full w-full rounded-full transition-transform duration-500 ease-out;
+  background: linear-gradient(90deg, #ccac00 0%, #ffee77 60%, #e6c200 100%);
+}

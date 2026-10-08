@@ -1,0 +1,26 @@
+@reference "tailwindcss";
+
+.playButton {
+  @apply absolute translate-x-225 -translate-y-80   z-1000 
+         flex items-center justify-center w-16 h-16 md:w-20 md:h-20 
+         rounded-full bg-[#101012]/80 border-2 border-[#D4AF37] text-[#D4AF37] 
+         backdrop-blur-md transition-all duration-300 cursor-pointer
+         hover:scale-110 hover:bg-[#D4AF37] hover:text-black hover:shadow-[0_0_35px_rgba(212,175,55,0.7)];
+}
+
+.playButton:hover .playButtonPulse {
+  display: none;
+}
+
+.playButtonPulse {
+  @apply absolute inset-0 rounded-full border border-[#D4AF37]/60 
+         animate-ping pointer-events-none;
+}
+
+.playButtonIcon {
+  @apply w-7 h-7 md:w-8 md:h-8 ml-1 fill-current;
+}
+
+.gamePage {
+  @apply flex flex-col relative z-20 w-full bg-transparent pt-[680px];
+}

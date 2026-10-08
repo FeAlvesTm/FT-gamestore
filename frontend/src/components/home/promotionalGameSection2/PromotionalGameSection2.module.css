@@ -1,0 +1,66 @@
+@reference "./../../../index.css";
+
+.promotionalGameSection2 {
+  @apply flex bg-[#16181C] pb-[20px] mt-20 justify-center;
+}
+
+.promotionalBannerContainer2 {
+  @apply relative w-[75%] h-[500px] rounded-3xl overflow-hidden;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#18181b, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #976301) border-box;
+}
+
+.bannerImage2 {
+  @apply absolute h-full brightness-50;
+}
+
+.bannerInfo {
+  @apply relative flex flex-col py-20 items-start pl-20 z-20 w-[50%] h-full justify-around text-black;
+}
+
+.bannerInfo h2 {
+  @apply text-2xl font-extrabold font-montserrat uppercase  bg-linear-to-r from-[#f5de93] via-[#ffdf00] to-[#d4af37] bg-clip-text text-transparent;
+}
+
+.bannerInfo h1 {
+  @apply text-6xl max-w-2xl text-white font-semibold font-montserrat;
+}
+
+.bannerInfo p {
+  @apply text-[16px] font-medium max-w-3xl text-white/60;
+}
+
+@keyframes rotateBorder {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.addToCartButton {
+  @apply relative inline-flex items-center justify-center overflow-hidden rounded-full px-10 py-4 font-semibold text-white z-0 cursor-pointer border-none outline-none;
+}
+
+.addToCartButton::before {
+  content: "";
+  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
+  @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 180deg,
+    #ffffff 270deg,
+    #ffe17d 320deg,
+    transparent 360deg
+  );
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+.addToCartButton::after {
+  content: "";
+  @apply absolute inset-0.5 rounded-full bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
+}

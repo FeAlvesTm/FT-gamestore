@@ -1,0 +1,32 @@
+@reference "tailwindcss";
+
+.login-title {
+  @apply text-[50px] font-light text-center text-white;
+}
+
+.login-form {
+  @apply flex flex-col gap-4
+   w-130
+   mx-auto
+   mt-10
+   items-start;
+}
+
+.login-form input {
+  @apply w-full
+  h-10 
+  px-4
+  border-2 border-gray-400
+  rounded-lg
+  bg-[#272C37]
+  text-white;
+}
+
+.login-form button {
+  @apply w-full
+  h-8
+  px-4
+  rounded-lg
+  text-white
+  bg-[#4F46E5];
+}

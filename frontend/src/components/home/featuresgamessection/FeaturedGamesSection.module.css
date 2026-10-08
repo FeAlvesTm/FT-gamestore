@@ -1,0 +1,17 @@
+@reference "./../../../index.css";
+
+.featuredGamesSection {
+  @apply flex flex-col w-[75%] mx-auto pb-[50px] gap-10;
+}
+
+.featuredGamesTitle {
+  @apply flex w-[75%] mx-auto h-8 border-b border-b-white/30;
+}
+
+.featuredGamesTitle h1 {
+  @apply text-xl font-bold font-montserrat pr-5 border-b h-full border-b-white;
+}
+
+.featuredGamesList {
+  @apply grid grid-cols-3 gap-6 place-items-center;
+}

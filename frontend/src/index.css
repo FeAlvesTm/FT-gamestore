@@ -1,0 +1,25 @@
+/* 1. O Google Fonts TEM QUE SER a linha 1 absoluta */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* 2. O Tailwind vem logo depois */
+@import "tailwindcss";
+
+/* 3. Configuração de tema do Tailwind v4 */
+@theme {
+  --font-sans: "Roboto", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+}
+
+/* 4. Resets globais (corrigido de '-' para '*') */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: #ffffff;
+  background-color: #16181c;
+}

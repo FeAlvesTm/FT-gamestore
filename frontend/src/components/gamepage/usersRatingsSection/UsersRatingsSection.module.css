@@ -1,0 +1,145 @@
+@reference "tailwindcss";
+
+.usersRatingsSection {
+  @apply relative z-20 bg-[#202021]/95 w-full  flex  justify-center items-center pb-20;
+}
+
+.usersRatings {
+  @apply w-[80%] h-auto flex flex-col  justify-center  py-8;
+}
+
+.usersRatingsHeader {
+  @apply h-auto flex flex-col  justify-center  py-8;
+}
+
+.usersRatingsTitle {
+  @apply w-full flex justify-between h-9 items-center;
+}
+
+.usersRatingsTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.usersRatingsTitle div {
+  @apply flex-1 border-b h-9 border-[#4C4C4C];
+}
+
+.overallGameRating {
+  @apply pb-20 mb-25 grid grid-cols-[45fr_55fr] items-center border-b;
+}
+
+.gameReviews {
+  @apply flex flex-col gap-5 pb-5 items-center;
+}
+
+.gameScoreInfo {
+  @apply flex items-center  gap-5 mt-5;
+}
+
+.gameScoreInfo h1 {
+  @apply self-end;
+}
+
+.gameScoreContainer {
+  @apply flex items-center;
+}
+
+.starIcon {
+  @apply w-10 h-10 fill-[#ffdf00] stroke-orange-300;
+}
+
+.gameScore {
+  @apply bg-linear-to-r from-[#f5de93] to-[#eeea10fa]  bg-clip-text text-transparent leading-none text-[48px] font-semibold;
+}
+
+.gameMaxScore {
+  @apply text-white text-[12px] pb-1 self-end;
+}
+
+.addReviewButton {
+  /* Mantenha o seu botão como está */
+  @apply relative inline-flex items-center justify-center overflow-hidden rounded-[10px] p-0.5 px-30 py-2 font-semibold text-white z-0 cursor-pointer border-none outline-none;
+}
+
+@keyframes rotateBorder {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.addReviewButton::before {
+  content: "";
+  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
+  @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 180deg,
+    #ffffff 270deg,
+    #ffe17d 320deg,
+    transparent 360deg
+  );
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+.addReviewButton::after {
+  content: "";
+  @apply absolute inset-0.5 rounded-lg bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
+}
+
+.gameProgressBars {
+  @apply flex flex-col  self-center  justify-between justify-self-center h-62.5 w-[80%];
+}
+
+.progressBarContainer {
+  @apply w-full flex items-center gap-5;
+}
+
+.progressBarContainer h1 {
+  @apply text-2xl;
+}
+
+.usersReviews {
+  @apply flex flex-col gap-20;
+}
+
+.userReview {
+  @apply flex items-center px-20 gap-20 border-b-2 pb-10 border-b-[#565656];
+}
+
+.userReviewProfileCard {
+  @apply flex  flex-col border border-transparent items-center gap-2 p-5 rounded-4xl h-57.5;
+  background:
+    linear-gradient(#16161a, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #996515) border-box;
+}
+
+.userReviewProfileCard h2 {
+  @apply text-white font-normal text-lg;
+}
+
+.userProfileImage {
+  @apply w-37.5 h-37.5 overflow-hidden rounded-full border-4 border-white;
+}
+
+.userReviewContentCard {
+  @apply flex flex-1 flex-col  justify-between py-10 border border-transparent p-5 rounded-4xl h-auto min-h-57.5;
+  background:
+    linear-gradient(#16161a, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #996515) border-box;
+}
+
+.userReviewContentCard span {
+  @apply flex mt-2;
+}
+
+.userReviewContentCard h1 {
+  @apply text-white font-semibold text-3xl my-5;
+}
+
+.userReviewContentCard p {
+  @apply text-white text-[18px] font-normal;
+}

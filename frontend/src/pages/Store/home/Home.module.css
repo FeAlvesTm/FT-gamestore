@@ -1,0 +1,5 @@
+@reference "./../../../index.css";
+
+.storeContent {
+  @apply w-full h-dvh;
+}

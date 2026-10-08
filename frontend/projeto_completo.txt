@@ -1,0 +1,2130 @@
+This file is a merged representation of a subset of the codebase, containing specifically included files and files not matching ignore patterns, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: src/**/*.{tsx,ts,css}
+- Files matching these patterns are excluded: **/node_modules/**, **/dist/**, **/build/**
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+src/
+  components/
+    gamepage/
+      gamecard/
+        GameCard.module.css
+        GameCard.tsx
+      gameinfosection/
+        GameInfoSection.module.css
+        GameInfoSection.tsx
+      gameslider/
+        GameSlider.module.css
+        GameSlider.tsx
+      progressbar/
+        ProgressBar.module.css
+        ProgressBar.tsx
+      videoplayer/
+        VideoPlayer.module.css
+        VideoPlayer.tsx
+      Gamepage.module.css
+      Gamepage.tsx
+    mainpage/
+      Header.module.css
+      Header.tsx
+  pages/
+    Auth/
+      Login.module.css
+      Login.tsx
+    Store/
+      Games.module.css
+      Games.tsx
+  App.tsx
+  index.css
+  main.tsx
+  recommendedGames.tsx
+  screenshots.tsx
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/components/gamepage/gamecard/GameCard.module.css">
+@reference "tailwindcss";
+
+.grid-item {
+  @apply relative flex flex-col w-[420px] h-[300px] rounded-[15px] gap-2;
+}
+
+.grid-item-media {
+  @apply relative w-full h-[250px] border-2 border-transparent rounded-[15px] overflow-hidden 
+         shadow-[0px_2px_10px_0_rgba(255,255,255,0.5)]
+         /* Transição e efeito de escala aplicados APENAS na mídia */
+         transition-all duration-300 ease-out
+         hover:scale-[1.08] hover:z-20 
+         hover:shadow-[0px_10px_30px_0_rgba(212,175,55,0.3)];
+
+  background:
+    linear-gradient(#16161a, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #996515) border-box;
+}
+
+.grid-item-media:hover {
+  /* Remove a camada 'border-box' amarela, deixando a borda transparente */
+  background: linear-gradient(#16161a, #18181b) padding-box;
+}
+
+.grid-item-media img {
+  @apply w-full h-full object-fill;
+}
+
+.grid-item-media video {
+  @apply absolute inset-0 w-full h-full object-cover;
+}
+
+.grid-item-info {
+  @apply flex justify-between items-center  py-2 h-[50px];
+}
+
+.grid-item-info h1 {
+  @apply font-normal text-lg text-white;
+}
+
+.grid-item-info span {
+  @apply font-medium text-[28px] text-white;
+}
+</file>
+
+<file path="src/components/gamepage/gamecard/GameCard.tsx">
+import { useRef, useState } from "react";
+import classes from "./GameCard.module.css";
+
+interface GameCardProps {
+  title: string;
+  price: string;
+  coverUrl: string;
+  trailerUrl: string;
+}
+
+export function GameCard({
+  title,
+  price,
+  coverUrl,
+  trailerUrl,
+}: GameCardProps) {
+  const [isHovered, setIsHovered] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const START_OFFSET = 6; // Segundos a pular
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    if (videoRef.current) {
+      videoRef.current.currentTime = START_OFFSET;
+      videoRef.current.play().catch(() => {});
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
+  };
+
+  return (
+    <div className={classes["grid-item"]}>
+      <div
+        className={classes["grid-item-media"]}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        <img
+          src={coverUrl}
+          alt={title}
+          style={{ opacity: isHovered ? 0 : 1, transition: "opacity 0.3s" }}
+        />
+
+        <video
+          ref={videoRef}
+          src={trailerUrl}
+          muted
+          loop
+          playsInline
+          style={{ opacity: isHovered ? 1 : 0, transition: "opacity 0.3s" }}
+        />
+      </div>
+
+      <div className={classes["grid-item-info"]}>
+        <h1>{title}</h1>
+        <span>{price}</span>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/gamepage/gameinfosection/GameInfoSection.module.css">
+@reference "tailwindcss";
+
+.gameInfoSection {
+  @apply relative w-full z-50;
+  height: calc(100vh - 700px);
+}
+
+.gameContentWrapper {
+  @apply relative z-10 min-h-[1200px] w-full bg-[#212121]/95;
+}
+
+.gameContent {
+  @apply mx-auto min-h-[1200px] w-[70%] pb-[50px];
+}
+
+.gameInfo {
+  @apply px-16 py-7;
+}
+
+.gameInfo h1 {
+  @apply mb-6 text-5xl font-medium text-white;
+}
+
+.gameGenres {
+  @apply flex gap-3;
+}
+
+.gameGenres span {
+  @apply px-2 py-0.5 font-medium text-white  rounded-[5px] border border-transparent;
+  background:
+    linear-gradient(#16161a, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #996515) border-box;
+}
+
+.gameRating {
+  @apply mt-5;
+}
+
+.gameRating span {
+  @apply text-white text-lg font-semibold;
+}
+
+.gameLogoBox {
+  @apply absolute left-100 top-[-300px] z-20 h-[300px] w-[300px] rounded-lg;
+}
+
+.gameLogoBox img {
+  @apply h-full w-full object-contain scale-150;
+}
+
+.gamePriceBox {
+  @apply absolute right-100 top-[-110px] z-20 h-[220px] w-[400px] rounded-lg bg-[#303030]/20 shadow-[0px_2px_10px_0px_rgba(0,0,0,1)]  backdrop-blur-md flex flex-col justify-center items-center gap-5;
+}
+
+.gamePriceBox span {
+  @apply text-white text-[40px] font-normal;
+}
+
+@keyframes rotateBorder {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.addToCartButton {
+  @apply relative inline-flex items-center justify-center overflow-hidden rounded-full p-20 py-4 font-semibold text-white z-0 cursor-pointer border-none outline-none;
+}
+
+.addToCartButton::before {
+  content: "";
+  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
+  @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 180deg,
+    #ffffff 270deg,
+    #ffe17d 320deg,
+    transparent 360deg
+  );
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+.addToCartButton::after {
+  content: "";
+  @apply absolute inset-[2px] rounded-full bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
+}
+
+.gameDescriptionSection {
+  @apply mt-10 grid grid-cols-[3fr_2fr] gap-20;
+}
+
+.gameDescription-wrapper {
+  @apply flex flex-col gap-7;
+}
+
+.gameDescription {
+  @apply flex flex-col gap-10 w-full pr-20;
+}
+
+.gameDescriptionTitle {
+  @apply w-full flex justify-between h-[36px] items-center;
+}
+
+.gameDescriptionTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.gameDescriptionTitle div {
+  @apply flex-1 border-b h-[36px] border-[#4C4C4C];
+}
+
+.gameDescription p,
+.gameDetails p {
+  @apply text-[16px]  font-normal text-white gap-10;
+}
+
+.gameDetails {
+  @apply flex flex-col gap-6 w-full;
+}
+
+.gameDetailsTitle {
+  @apply w-full flex justify-between h-[36px] items-center;
+}
+
+.gameDetailsTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.gameDetailsTitle div {
+  @apply flex-1 border-b h-[36px] border-[#4C4C4C];
+}
+
+.detailItem {
+  @apply flex flex-col gap-2 text-white;
+}
+
+.detailItem strong {
+  @apply text-white font-semibold;
+}
+
+.detailItem > span {
+  @apply text-white/80;
+}
+
+.detailLinks {
+  @apply text-white/80;
+}
+
+.detailLinks a,
+.detailItem > a {
+  @apply text-blue-400 transition;
+}
+
+.detailLinks a:hover,
+.detailItem > a:hover {
+  @apply text-blue-300;
+}
+
+.detailLinks span {
+  @apply text-white/70;
+}
+
+.featuresList {
+  @apply flex flex-wrap gap-3;
+}
+
+.featuresList span {
+  @apply rounded-md bg-[#303030] px-3 py-2 text-sm text-white/80;
+}
+
+.systemRequirementsTitle {
+  @apply w-full flex justify-between h-[36px] items-center;
+}
+
+.systemRequirementsTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.systemRequirementsTitle div {
+  @apply flex-1 border-b h-[36px] border-[#4C4C4C];
+}
+
+.requirementsGrid {
+  @apply grid grid-cols-[150px_1fr_1fr] gap-x-8 gap-y-5 mt-10;
+}
+
+.minimum {
+  grid-column: 1 / 3;
+}
+
+.recommended {
+  grid-column: 3;
+}
+
+.requirementsGrid strong {
+  @apply text-white;
+}
+
+.requirementsGrid span {
+  @apply text-white/70;
+}
+
+.gameFeaturesTitle {
+  @apply w-full flex justify-between h-[36px] items-center;
+}
+
+.gameFeaturesTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.gameFeaturesTitle div {
+  @apply flex-1 border-b h-[36px] border-[#4C4C4C];
+}
+
+.languagesTitle {
+  @apply w-full flex justify-between h-[36px] items-center;
+}
+
+.languagesTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.languagesTitle div {
+  @apply flex-1 border-b h-[36px] border-[#4C4C4C];
+}
+
+.languagesList {
+  @apply grid grid-cols-2 gap-x-8 gap-y-3;
+}
+
+.languagesList span {
+  @apply text-white/80;
+}
+</file>
+
+<file path="src/components/gamepage/gameinfosection/GameInfoSection.tsx">
+import classes from "./GameInfoSection.module.css";
+
+import { GameSlider } from "../gameslider/GameSlider.tsx";
+
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+
+import { screenshots } from "../../../screenshots.tsx";
+
+export function GameInfoSection() {
+  const game = {
+    name: "God of War",
+    description:
+      "It is a new beginning for Kratos. Living as a man outside the shadow of the gods, he ventures into the brutal Norse wilds with his son Atreus, fighting to fulfill a deeply personal quest. \r\n\r\nHis vengeance against the Gods of Olympus years behind him, Kratos now lives as a man in the realm of Norse Gods and monsters. It is in this harsh, unforgiving world that he must fight to survive… And teach his son to do the same. This startling reimagining of God of War deconstructs the core elements that defined the series—satisfying combat; breathtaking scale; and a powerful narrative—and fuses them anew. \r\n\r\nKratos is a father again. As mentor and protector to Atreus, a son determined to earn his respect, he is forced to deal with and control the rage that has long defined him while out in a very dangerous world with his son. \r\n\r\nFrom the marble and columns of ornate Olympus to the gritty forests, mountains, and caves of Pre-Viking Norse lore, this is a distinctly new realm with its own pantheon of creatures, monsters, and gods. With an added emphasis on discovery and exploration, the world will draw players in to explore every inch of God of War breathtakingly threatening landscape—by far the largest in the franchise. \r\n\r\nWith an over the shoulder free camera that brings the player closer to the action than ever before, fights in God of War mirror the pantheon of Norse creatures Kratos will face: grand, gritty, and grueling. A new main weapon and new abilities retain the defining spirit of God of War while presenting a vision of violent conflict that forges new ground in the genre",
+    b: "",
+  };
+
+  return (
+    <section className={classes.gameInfoSection}>
+      {/* FOLHA DO CONTEÚDO - MESMO TAMANHO DA WALLPAPER */}
+      <div className={classes.gameContentWrapper}>
+        {/* CONTEÚDO - 70% */}
+        <div className={classes.gameContent}>
+          <div className={classes.gameInfo}>
+            <h1>{game.name}</h1>
+
+            <div className={classes.gameGenres}>
+              <span>Action</span>
+              <span>Adventure</span>
+              <span>Role-Playing</span>
+            </div>
+
+            <div className={classes.gameRating}>
+              <span>Rating</span>
+            </div>
+          </div>
+          <div className={classes.gameLogoBox}>
+            <img src="/gow-2018-logo.png" alt={game.name} />
+          </div>
+          <div className={classes.gamePriceBox}>
+            <span>R$ 199,90</span>
+
+            <button className={classes.addToCartButton}>
+              Adicionar ao carrinho
+            </button>
+          </div>
+
+          <GameSlider game={"GOD OF WAR "} screenshots={screenshots} />
+
+          <div className={classes.gameDescriptionSection}>
+            <div className={classes.gameDescriptionWrapper}>
+              <div className={classes.gameDescription}>
+                <div className={classes.gameDescriptionTitle}>
+                  <h1>Description</h1>
+                  <div></div>
+                </div>
+                {game.description.split(/\r\n\r\n/).map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+              <div className={classes.systemRequirements}>
+                <div className={classes.systemRequirementsTitle}>
+                  <h1>System Requirements</h1>
+                  <div></div>
+                </div>
+
+                <div className={classes.requirementsGrid}>
+                  {/* Linha 2 */}
+                  <strong className={classes.minimum}>
+                    Minimum system requirements
+                  </strong>
+                  <strong className={classes.recommended}>
+                    Recommended system requirements
+                  </strong>
+
+                  {/* Linha 3 em diante */}
+                  <strong>System</strong>
+                  <span>Windows 10 64-bit</span>
+                  <span>Windows 10 64-bit</span>
+
+                  <strong>Processor</strong>
+                  <span>
+                    Intel i5-2500k (4 core 3.3 GHz) or AMD Ryzen 3 1200 (4 core
+                    3.1 GHz)
+                  </span>
+                  <span>
+                    Intel i5-6600k (4 core 3.5 GHz) or AMD Ryzen 5 2400 G (4
+                    core 3.6 GHz)
+                  </span>
+
+                  <strong>Memory</strong>
+                  <span>8 GB RAM</span>
+                  <span>8 GB RAM</span>
+
+                  <strong>Graphics</strong>
+                  <span>NVIDIA GTX 960 (4 GB) or AMD R9 290X (4 GB)</span>
+                  <span>NVIDIA GTX 1060 (6 GB) or AMD RX 570 (4 GB)</span>
+
+                  <strong>DirectX</strong>
+                  <span>Version 11</span>
+                  <span>Version 11</span>
+
+                  <strong>Storage</strong>
+                  <span>70 GB available space</span>
+                  <span>70 GB available space</span>
+
+                  <strong>Other</strong>
+                  <span>
+                    Requires a 64-bit processor and operating system; DirectX
+                    feature level 11_1 required
+                  </span>
+                  <span>
+                    Requires a 64-bit processor and operating system; DirectX
+                    feature level 11_1 required
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className={classes.gameDetails}>
+              <div className={classes.gameDetailsTitle}>
+                <h1>Details</h1>
+                <div></div>
+              </div>
+              <div className={classes.detailItem}>
+                <strong>Genre:</strong>
+                <div className={classes.detailLinks}>
+                  <a href="#">Action</a>
+                  <span> - </span>
+                  <a href="#">Adventure</a>
+                  <span> - </span>
+                  <a href="#">Fantasy</a>
+                </div>
+              </div>
+
+              <div className={classes.detailItem}>
+                <strong>Tags:</strong>
+                <div className={classes.detailLinks}>
+                  <a href="#">Adventure</a>, <a href="#">Action</a>,{" "}
+                  <a href="#">Fantasy</a>, <a href="#">Story Rich</a>,{" "}
+                  <a href="#">Atmospheric</a> <span>... show 11 more</span>
+                </div>
+              </div>
+
+              <div className={classes.detailItem}>
+                <strong>Works on:</strong>
+                <span>Windows</span>
+              </div>
+
+              <div className={classes.detailItem}>
+                <strong>Release date:</strong>
+                <span>January 14, 2022</span>
+              </div>
+
+              <div className={classes.detailItem}>
+                <strong>Company:</strong>
+                <div className={classes.detailLinks}>
+                  <a href="#">Santa Monica Studio</a>
+                  <span> / </span>
+                  <a href="#">PlayStation PC LLC</a>
+                </div>
+              </div>
+
+              <div className={classes.detailItem}>
+                <strong>Links:</strong>
+                <a href="#">Forum discussion</a>
+              </div>
+
+              <div className={classes.gameFeaturesTitle}>
+                <h1>Game features</h1>
+                <div></div>
+              </div>
+
+              <div className={classes.featuresList}>
+                <span>Achievements</span>
+                <span>Cloud saves</span>
+                <span>Controller support</span>
+                <span>Overlay</span>
+                <span>Single-player</span>
+              </div>
+
+              <div className={classes.languagesTitle}>
+                <h1>Languages</h1>
+                <div></div>
+              </div>
+              <div className={classes.languagesList}>
+                <span>English</span>
+                <span>Deutsch</span>
+                <span>español</span>
+                <span>Español (AL)</span>
+                <span>français</span>
+                <span>italiano</span>
+                <span>magyar</span>
+                <span>nederlands</span>
+                <span>polski</span>
+                <span>português</span>
+                <span>Português do Brasil</span>
+                <span>Türkçe</span>
+                <span>český</span>
+                <span>Ελληνικά</span>
+                <span>русский</span>
+                <span>中文(繁體)</span>
+                <span>日本語</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="src/components/gamepage/gameslider/GameSlider.module.css">
+@reference "tailwindcss";
+/* --- SEUS ESTILOS ORIGINAIS (MANTIDOS E REUTILIZADOS) --- */
+
+.sliderContainer {
+  @apply flex items-center gap-3 w-full;
+}
+
+.prevSlideBtn,
+.nextSlideBtn {
+  @apply shrink-0 w-10 h-10 rounded-full bg-[#101012]/80 border border-[#D4AF37]/40 text-[#D4AF37] flex items-center justify-center hover:bg-[#D4AF37] hover:text-black transition shadow-lg cursor-pointer z-10;
+}
+
+/* Slider Principal (Imagem Grande) */
+.mainSwiper {
+  @apply relative w-full rounded-xl overflow-hidden border border-zinc-800 bg-[#101012];
+}
+
+.mainSlideImage {
+  @apply block h-160 w-full rounded-xl object-cover;
+}
+
+/* --- NOVOS ESTILOS PARA AS MINIATURAS (ESTEIRA STEAM) --- */
+
+.thumbsContainer {
+  @apply w-full mt-3 px-13;
+}
+
+.thumbsSwiper {
+  @apply w-full py-1;
+}
+
+.thumbWrapper {
+  @apply rounded-lg overflow-hidden cursor-pointer border-2 border-transparent transition-all duration-200 opacity-40 hover:opacity-100 bg-[#101012];
+}
+
+.thumbImage {
+  @apply block h-30 w-full object-cover rounded-md;
+}
+
+/* Destaque Ouro na Miniatura Selecionada */
+.thumbsSwiper :global(.swiper-slide-thumb-active) .thumbWrapper {
+  @apply border-[#D4AF37] opacity-100 shadow-[0_0_12px_rgba(212,175,55,0.35)];
+}
+</file>
+
+<file path="src/components/gamepage/gameslider/GameSlider.tsx">
+import { useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Thumbs, FreeMode } from "swiper/modules";
+import type { Swiper as SwiperClass } from "swiper";
+import { ArrowBigLeft, ArrowBigRight } from "lucide-react";
+
+import classes from "./GameSlider.module.css";
+
+interface GameSliderProps {
+  game: string;
+  screenshots: string[];
+}
+
+export function GameSlider({ game, screenshots }: GameSliderProps) {
+  // Ref das miniaturas
+  const [thumbsSwiper, setThumbsSwiper] = useState<SwiperClass | null>(null);
+
+  // Refs dos seus botões customizados
+  const [prevEl, setPrevEl] = useState<HTMLButtonElement | null>(null);
+  const [nextEl, setNextEl] = useState<HTMLButtonElement | null>(null);
+
+  return (
+    <div className="w-full">
+      {/* 1. ESTRUTURA PRINCIPAL (USA SEUS BOTÕES E O SLIDERCONTAINER) */}
+      <div className={classes.sliderContainer}>
+        <button
+          ref={setPrevEl}
+          className={classes.prevSlideBtn}
+          aria-label="Anterior"
+        >
+          <ArrowBigLeft className="w-5 h-5 fill-current" />
+        </button>
+
+        <Swiper
+          className={classes.mainSwiper}
+          modules={[Navigation, Thumbs]}
+          spaceBetween={10}
+          navigation={{
+            prevEl,
+            nextEl,
+          }}
+          thumbs={{
+            swiper:
+              thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
+          }}
+        >
+          {screenshots.map((image, index) => (
+            <SwiperSlide key={index}>
+              <img
+                className={classes.mainSlideImage}
+                src={image}
+                alt={`${game} screenshot ${index + 1}`}
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+
+        <button
+          ref={setNextEl}
+          className={classes.nextSlideBtn}
+          aria-label="Próximo"
+        >
+          <ArrowBigRight className="w-5 h-5 fill-current" />
+        </button>
+      </div>
+
+      {/* 2. ESTEIRA DE MINIATURAS (EMBAIXO DA IMAGEM PRINCIPAL) */}
+      <div className={classes.thumbsContainer}>
+        <Swiper
+          className={classes.thumbsSwiper}
+          onSwiper={setThumbsSwiper}
+          modules={[FreeMode, Thumbs]}
+          spaceBetween={12}
+          slidesPerView={4}
+          freeMode={true}
+          watchSlidesProgress={true}
+        >
+          {screenshots.map((image, index) => (
+            <SwiperSlide key={index}>
+              <div className={classes.thumbWrapper}>
+                <img
+                  className={classes.thumbImage}
+                  src={image}
+                  alt={`${game} thumbnail ${index + 1}`}
+                />
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/gamepage/progressbar/ProgressBar.module.css">
+@reference "tailwindcss";
+
+.tracker {
+  @apply relative h-6 w-full overflow-hidden rounded-full;
+  background-color: #303333;
+  border: 1px solid #444848;
+}
+
+.indicator {
+  @apply h-full w-full rounded-full transition-transform duration-500 ease-out;
+  background: linear-gradient(90deg, #ccac00 0%, #ffee77 60%, #e6c200 100%);
+}
+</file>
+
+<file path="src/components/gamepage/progressbar/ProgressBar.tsx">
+import * as Progress from "@radix-ui/react-progress";
+import classes from "./ProgressBar.module.css";
+
+interface ProgressBarProps {
+  value: number; // Recebe o número de 0 a 100
+}
+
+export function ProgressBar({ value }: ProgressBarProps) {
+  return (
+    <Progress.Root className={classes.tracker} value={value}>
+      <Progress.Indicator
+        className={classes.indicator}
+        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
+      />
+    </Progress.Root>
+  );
+}
+</file>
+
+<file path="src/components/gamepage/videoplayer/VideoPlayer.module.css">
+@reference "tailwindcss";
+
+/* ==========================================
+   ANIMAÇÃO DE ENTRADA SUAVE (FADE + SCALE)
+========================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   ESTRUTURA DO MODAL
+========================================== */
+
+.overlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center 
+         bg-black/95 backdrop-blur-2xl p-4 md:p-10;
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.header {
+  @apply absolute top-0 left-0 right-0 p-6 flex items-center justify-center z-10 
+         bg-linear-to-b from-black/90 to-transparent;
+}
+
+.closeButton {
+  @apply flex items-center gap-2 px-5 py-2 rounded-full 
+         bg-[#101012]/80 border border-[#D4AF37]/50 text-[#D4AF37] 
+         hover:bg-[#D4AF37] hover:text-black transition-all duration-300 
+         shadow-lg cursor-pointer;
+}
+
+.closeText {
+  @apply text-xs font-bold tracking-wider;
+}
+
+.closeIcon {
+  @apply text-sm font-extrabold transition-transform duration-300;
+}
+
+.closeButton:hover .closeIcon {
+  @apply rotate-90;
+}
+
+.videoContainer {
+  @apply relative w-full max-w-6xl aspect-video rounded-2xl overflow-hidden 
+         border border-[#D4AF37]/30 shadow-[0_0_80px_rgba(212,175,55,0.2)] bg-black;
+}
+
+.videoElement {
+  @apply w-full h-full object-contain;
+}
+</file>
+
+<file path="src/components/gamepage/videoplayer/VideoPlayer.tsx">
+import { useEffect, useRef } from "react";
+import Hls from "hls.js";
+import classes from "./VideoPlayer.module.css";
+
+interface VideoPlayerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  videoUrl: string; // URL hls_h264 (.m3u8) vinda da API da Steam
+}
+
+export function VideoPlayer({ isOpen, onClose, videoUrl }: VideoPlayerProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // 1. Gerenciamento do modal (tecla ESC e trava de scroll no fundo)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+
+    if (isOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen, onClose]);
+
+  // 2. Inicialização e ciclo de vida do player HLS (.m3u8)
+  useEffect(() => {
+    if (!isOpen || !videoUrl || !videoRef.current) return;
+
+    const video = videoRef.current;
+    let hls: Hls | null = null;
+
+    // Normalização para HTTPS (evita bloqueio de Mixed Content no navegador)
+    const secureUrl = videoUrl.replace(/^http:/, "https:");
+
+    if (secureUrl.includes(".m3u8")) {
+      // Chrome, Firefox, Edge: inicializa o hls.js
+      if (Hls.isSupported()) {
+        hls = new Hls();
+        hls.loadSource(secureUrl);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          video.play().catch(() => {});
+        });
+      }
+      // Safari: suporte nativo ao protocolo HLS
+      else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = secureUrl;
+        video.play().catch(() => {});
+      }
+    } else {
+      // Fallback para arquivos .mp4 diretos
+      video.src = secureUrl;
+      video.play().catch(() => {});
+    }
+
+    // Limpeza de memória ao fechar o modal ou trocar de vídeo
+    return () => {
+      if (hls) {
+        hls.destroy();
+      }
+    };
+  }, [isOpen, videoUrl]);
+
+  if (!isOpen || !videoUrl) return null;
+
+  return (
+    <div className={classes.overlay} onClick={onClose}>
+      {/* Barra Superior */}
+      <div className={classes.header}>
+        <button onClick={onClose} className={classes.closeButton}>
+          <span className={classes.closeText}>FECHAR (ESC)</span>
+          <span className={classes.closeIcon}>✕</span>
+        </button>
+      </div>
+
+      {/* Moldura do Vídeo Nativo */}
+      <div
+        className={classes.videoContainer}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <video ref={videoRef} controls className={classes.videoElement}>
+          Seu navegador não suporta a reprodução deste vídeo.
+        </video>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/gamepage/Gamepage.module.css">
+@reference "tailwindcss";
+
+.playButton {
+  @apply absolute left-1/2 translate-x-[200] translate-y-[200] z-1000 
+         flex items-center justify-center w-16 h-16 md:w-20 md:h-20 
+         rounded-full bg-[#101012]/80 border-2 border-[#D4AF37] text-[#D4AF37] 
+         backdrop-blur-md transition-all duration-300 cursor-pointer
+         hover:scale-110 hover:bg-[#D4AF37] hover:text-black hover:shadow-[0_0_35px_rgba(212,175,55,0.7)];
+}
+
+.playButton:hover .playButtonPulse {
+  display: none;
+}
+
+.playButtonPulse {
+  @apply absolute inset-0 rounded-full border border-[#D4AF37]/60 
+         animate-ping pointer-events-none;
+}
+
+.playButtonIcon {
+  @apply w-7 h-7 md:w-8 md:h-8 ml-1 fill-current;
+}
+
+.gamePage {
+  @apply flex relative z-20 w-full bg-transparent pt-[640px];
+}
+
+/* =========================
+   BANNER
+========================= */
+
+.gameBanner {
+  @apply fixed top-[80px] left-0 z-10 h-[700px] w-full overflow-hidden;
+}
+
+.gameBanner img {
+  @apply h-full w-full object-cover brightness-125;
+}
+
+.bannerOverlay {
+  @apply absolute inset-0 bg-black/20;
+}
+
+.criticsRatingSection {
+  @apply relative z-20 bg-[#202021]/95 w-full  flex justify-center items-center;
+}
+
+.criticsRatings {
+  @apply w-[70%] h-auto flex flex-col  justify-center  py-8;
+}
+
+.criticsRatingsTitle {
+  @apply w-full flex justify-between h-[36px] items-center;
+}
+
+.criticsRatingsTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.criticsRatingsTitle div {
+  @apply flex-1 border-b h-[36px] border-[#4C4C4C];
+}
+
+.criticsScores {
+  @apply flex flex-1  border-b border-[#4C4C4C]  justify-between px-30 py-5;
+}
+
+.criticsScoresItem {
+  @apply flex justify-between items-center gap-10;
+}
+
+.criticsScoresItem span {
+  @apply text-white  text-2xl font-medium;
+}
+
+.ratingCircle {
+  @apply w-[100px] h-[100px];
+}
+
+.ratingCircle :global(.CircularProgressbar-text) {
+  fill: white !important;
+  font-size: 36px !important;
+  font-weight: 700 !important;
+  transform: translateY(3px) !important;
+}
+
+.ratingCircle :global(.CircularProgressbar-trail) {
+  stroke: #555 !important;
+}
+
+.ratingCircle :global(.CircularProgressbar-path) {
+  stroke: #ffbb00 !important;
+}
+
+.criticsRatingImage {
+  @apply w-[100px] h-[100px] overflow-hidden;
+}
+
+.criticsCards {
+  @apply w-full  flex  gap-5 overflow-x-auto px-5 py-5;
+}
+
+.criticCard {
+  @apply flex-1 h-[220px] bg-[#2e2e2efa] rounded-[5px] p-3 shadow-[0px_2px_10px_0_rgba(255,255,255,0.5)];
+}
+
+.criticCardTitle {
+  @apply flex flex-col border-b border-[#4C4C4C] pb-2;
+}
+
+.criticCardTitle h1 {
+  @apply text-white  font-medium;
+}
+
+.criticCardTitle p {
+  @apply text-white  text-[12px];
+}
+
+.criticCardReview {
+  @apply text-white  text-[15px] mt-2;
+}
+
+.productsRecommendationsSection {
+  @apply relative z-20 bg-[#202021]/95 w-full  flex justify-center items-center;
+}
+
+.productsRecommendations {
+  @apply w-[80%] h-auto flex flex-col  justify-center  py-8;
+}
+
+.productsRecommendationsTitle {
+  @apply w-full flex justify-between h-[36px] items-center px-20;
+}
+
+.productsRecommendationsTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.productsRecommendationsTitle div {
+  @apply flex-1 border-b h-[36px] border-[#4C4C4C];
+}
+
+.productsRecommendationsList {
+  @apply w-[90%] self-center grid grid-cols-3 mt-10 gap-10 justify-items-center;
+}
+
+.usersRatingsSection {
+  @apply relative z-20 bg-[#202021]/95 w-full  flex  justify-center items-center pb-20;
+}
+
+.usersRatings {
+  @apply w-[80%] h-auto flex flex-col  justify-center  py-8;
+}
+
+.usersRatingsHeader {
+  @apply h-auto flex flex-col  justify-center  py-8;
+}
+
+.usersRatingsTitle {
+  @apply w-full flex justify-between h-[36px] items-center;
+}
+
+.usersRatingsTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.usersRatingsTitle div {
+  @apply flex-1 border-b h-[36px] border-[#4C4C4C];
+}
+
+.overallGameRating {
+  @apply pb-20 mb-25 grid grid-cols-[45fr_55fr] items-center border-b;
+}
+
+.gameReviews {
+  @apply flex flex-col gap-5 pb-5 items-center;
+}
+
+.gameScoreInfo {
+  @apply flex items-center  gap-5 mt-5;
+}
+
+.gameScoreInfo h1 {
+  @apply self-end;
+}
+
+.gameScoreContainer {
+  @apply flex items-center;
+}
+
+.starIcon {
+  @apply w-10 h-10 fill-[#ffdf00] stroke-orange-300;
+}
+
+.gameScore {
+  @apply bg-linear-to-r from-[#f5de93] to-[#eeea10fa]  bg-clip-text text-transparent leading-none text-[48px] font-semibold;
+}
+
+.gameMaxScore {
+  @apply text-white text-[12px] pb-1 self-end;
+}
+
+.addReviewButton {
+  /* Mantenha o seu botão como está */
+  @apply relative inline-flex items-center justify-center overflow-hidden rounded-[10px] p-[2px] px-30 py-2 font-semibold text-white z-0 cursor-pointer border-none outline-none;
+}
+
+.addReviewButton::before {
+  content: "";
+  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
+  @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 180deg,
+    #ffffff 270deg,
+    #ffe17d 320deg,
+    transparent 360deg
+  );
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+.addReviewButton::after {
+  content: "";
+  @apply absolute inset-[2px] rounded-[8px] bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
+}
+
+.gameProgressBars {
+  @apply flex flex-col  self-center  justify-between justify-self-center h-[250px] w-[80%];
+}
+
+.progressBarContainer {
+  @apply w-full flex items-center gap-5;
+}
+
+.progressBarContainer h1 {
+  @apply text-2xl;
+}
+
+.usersReviews {
+  @apply flex flex-col gap-20;
+}
+
+.userReview {
+  @apply flex items-center px-20 gap-20 border-b-2 pb-10 border-b-[#565656];
+}
+
+.userReviewProfileCard {
+  @apply flex  flex-col border border-transparent items-center gap-2 p-5 rounded-4xl h-[230px];
+  background:
+    linear-gradient(#16161a, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #996515) border-box;
+}
+
+.userReviewProfileCard h2 {
+  @apply text-white font-normal text-lg;
+}
+
+.userProfileImage {
+  @apply w-[150px] h-[150px] overflow-hidden rounded-full border-4 border-white;
+}
+
+.userReviewContentCard {
+  @apply flex flex-1 flex-col  justify-between py-10 border border-transparent p-5 rounded-4xl h-auto min-h-[230px];
+  background:
+    linear-gradient(#16161a, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #996515) border-box;
+}
+
+.userReviewContentCard span {
+  @apply flex mt-2;
+}
+
+.userReviewContentCard h1 {
+  @apply text-white font-semibold text-3xl my-5;
+}
+
+.userReviewContentCard p {
+  @apply text-white text-[18px] font-normal;
+}
+</file>
+
+<file path="src/components/gamepage/Gamepage.tsx">
+import classes from "./Gamepage.module.css";
+
+import { Header } from "../mainpage/Header.tsx";
+import { VideoPlayer } from "./videoplayer/VideoPlayer.tsx";
+import { GameCard } from "./gamecard/GameCard.tsx";
+import { GameInfoSection } from "./gameinfosection/GameInfoSection.tsx";
+
+import { ProgressBar } from "./progressbar/ProgressBar.tsx";
+import { CircularProgressbar } from "react-circular-progressbar";
+import "react-circular-progressbar/dist/styles.css";
+import { Star } from "lucide-react";
+
+import { useState } from "react";
+
+import { RECOMMENDED_GAMES, type Game } from "../../recommendedGames.tsx";
+
+export default function Gamepage() {
+  const game = {
+    banner:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_hero.jpg",
+
+    wallpaper:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_hero.jpg",
+  };
+
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const trailerUrl =
+    "https://video.akamai.steamstatic.com/store_trailers/1593500/407499/b52ca4e830b9763bb0a54b7d2aa8fcc266c575c1/1750708238/hls_264_master.m3u8?t=1634742053";
+
+  return (
+    <>
+      <button
+        onClick={() => setIsVideoOpen(true)}
+        className={classes.playButton}
+        title="Assistir Trailer"
+      >
+        <span className={classes.playButtonPulse} />
+        <svg className={classes.playButtonIcon} viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
+      <main className={classes.gamePage}>
+        <Header />
+        <VideoPlayer
+          isOpen={isVideoOpen}
+          onClose={() => setIsVideoOpen(false)}
+          videoUrl={trailerUrl}
+        />
+        <section className={classes.gameBanner}>
+          <img src={game.banner} />
+        </section>
+        <GameInfoSection />
+
+        <section className={classes.criticsRatingSection}>
+          <div className={classes.criticsRatings}>
+            <div className={classes.criticsRatingsTitle}>
+              <h1>Critics Reviews</h1>
+              <div></div>
+            </div>
+            <div className={classes.criticsScores}>
+              <div className={classes.criticsScoresItem}>
+                <div className={classes.ratingCircle}>
+                  <CircularProgressbar value={94} text="94" />
+                </div>
+                <span>Top Critic Average</span>
+              </div>
+              <div className={classes.criticsScoresItem}>
+                <div className={classes.ratingCircle}>
+                  <CircularProgressbar value={98} text="98" />
+                </div>
+                <span>Top Critic Average</span>
+              </div>
+              <div className={classes.criticsScoresItem}>
+                <div className={classes.ratingCircle}>
+                  <img
+                    className={classes.criticsRatingImage}
+                    src="https://images.gog.com/e04a84869d6949930a2a21b1d6e3a2a10da03be6c76b96a58b83566ece38a6e6.webp"
+                  />
+                </div>
+                <span>Top Critic Average</span>
+              </div>
+            </div>
+            <div className={classes.criticsCards}>
+              <div className={classes.criticCard}>
+                <div className={classes.criticCardTitle}>
+                  <h1>Game Rant</h1>
+                  <p>by Anthony Taormina</p>
+                </div>
+                <p className={classes.criticCardReview}>
+                  Despite eye-catching changes, the heart of this series remains
+                  gloriously unaltered.
+                </p>
+              </div>
+              <div className={classes.criticCard}>
+                <div className={classes.criticCardTitle}>
+                  <h1>Eurogamer</h1>
+                  <p>By Christian Donlan</p>
+                </div>
+                <p className={classes.criticCardReview}>
+                  Despite eye-catching changes, the heart of this series remains
+                  gloriously unaltered.
+                </p>
+              </div>
+              <div className={classes.criticCard}>
+                <div className={classes.criticCardTitle}>
+                  <h1>IGN</h1>
+                  <p>By Jonathon Dornbush</p>
+                </div>
+                <p className={classes.criticCardReview}>
+                  Despite eye-catching changes, the heart of this series remains
+                  gloriously unaltered.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className={classes.productsRecommendationsSection}>
+          <div className={classes.productsRecommendations}>
+            <div className={classes.productsRecommendationsTitle}>
+              <h1>You may like these products</h1>
+              <div></div>
+            </div>
+            <div className={classes.productsRecommendationsList}>
+              {RECOMMENDED_GAMES.map((game: Game) => (
+                <GameCard
+                  key={game.id}
+                  title={game.title}
+                  price={game.price}
+                  coverUrl={game.coverUrl}
+                  trailerUrl={game.trailerUrl}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className={classes.usersRatingsSection}>
+          <div className={classes.usersRatings}>
+            <div className={classes.usersRatingsHeader}>
+              <div className={classes.usersRatingsTitle}>
+                <h1>Users reviews</h1>
+                <div></div>
+              </div>
+            </div>
+            <div className={classes.overallGameRating}>
+              <div className={classes.gameReviews}>
+                <div className={classes.gameScoreInfo}>
+                  <div className={classes.gameScoreContainer}>
+                    <Star className={classes.starIcon} />
+                    <div className={classes.gameScore}>4.5</div>
+                    <div className={classes.gameMaxScore}>/5</div>
+                  </div>
+                  <h1>Based on 1,234 reviews</h1>
+                </div>
+                <button className={classes.addReviewButton}>
+                  add your review
+                </button>
+              </div>
+              <div className={classes.gameProgressBars}>
+                <div className={classes.progressBarContainer}>
+                  <Star className={classes.starIcon} />
+                  <ProgressBar value={70} /> <h1>70%</h1>
+                </div>{" "}
+                <div className={classes.progressBarContainer}>
+                  <Star className={classes.starIcon} />
+                  <ProgressBar value={12} />
+                  <h1>12%</h1>
+                </div>{" "}
+                <div className={classes.progressBarContainer}>
+                  <Star className={classes.starIcon} />
+                  <ProgressBar value={9} />
+                  <h1>9%</h1>
+                </div>{" "}
+                <div className={classes.progressBarContainer}>
+                  <Star className={classes.starIcon} />
+                  <ProgressBar value={5} />
+                  <h1>5%</h1>
+                </div>{" "}
+                <div className={classes.progressBarContainer}>
+                  <Star className={classes.starIcon} />
+                  <ProgressBar value={4} />
+                  <h1>4%</h1>
+                </div>
+              </div>
+            </div>
+            <div className={classes.usersReviews}>
+              <div className={classes.userReview}>
+                <div className={classes.userReviewProfileCard}>
+                  <img
+                    src="/gatin.jfif"
+                    alt="Descrição"
+                    className={classes.userProfileImage}
+                  />
+                  <h2>Mariana Fernandes</h2>
+                </div>
+                <div className={classes.userReviewContentCard}>
+                  <p>Posted on: January 14, 2026</p>
+                  <span>
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                  </span>
+                  <h1>Excelente, mas com ressalvas</h1>
+                  <p>
+                    A ambientação e a jogabilidade são incríveis, passei horas
+                    presa no jogo desde o primeiro minuto. No entanto, dou
+                    quatro estrelas porque encontrei alguns bugs visuais nas
+                    missões secundárias que interromperam meu progresso, embora
+                    nada grave que estrague a experiência completa.
+                  </p>
+                </div>
+              </div>
+
+              {/* Review 2: 3 Estrelas */}
+              <div className={classes.userReview}>
+                <div className={classes.userReviewProfileCard}>
+                  <img
+                    src="/gatin.jfif"
+                    alt="Descrição"
+                    className={classes.userProfileImage}
+                  />
+                  <h2>Carlos Mendoza</h2>
+                </div>
+                <div className={classes.userReviewContentCard}>
+                  <p>Posted on: November 08, 2025</p>
+                  <span>
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                  </span>
+                  <h1>Divertido, mas bem repetitivo</h1>
+                  <p>
+                    O design das fases é muito bonito e a trilha sonora é uma
+                    verdadeira obra de arte. O problema é que, depois de umas
+                    dez horas de jogo, você sente que está fazendo exatamente a
+                    mesma coisa repetidamente. Eu recomendo se você encontrar em
+                    uma boa promoção como eu achei, mas não pelo preço cheio.
+                  </p>
+                </div>
+              </div>
+
+              {/* Review 3: 5 Estrelas */}
+              <div className={classes.userReview}>
+                <div className={classes.userReviewProfileCard}>
+                  <img
+                    src="/gatin.jfif"
+                    alt="Descrição"
+                    className={classes.userProfileImage}
+                  />
+                  <h2>Ana Schmidt</h2>
+                </div>
+                <div className={classes.userReviewContentCard}>
+                  <p>Posted on: March 02, 2026</p>
+                  <span>
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                  </span>
+                  <h1>Uma obra-prima absoluta</h1>
+                  <p>
+                    Fazia anos que eu não me divertia tanto com uma história tão
+                    bem construída e personagens que te fazem ter empatia desde
+                    o começo. Graficamente é um espetáculo técnico e está
+                    otimizado com perfeição. Valeu cada centavo investido e já
+                    estou planejando começar minha segunda campanha para
+                    desbloquear todas as conquistas.
+                  </p>
+                </div>
+              </div>
+
+              {/* Review 4: 2 Estrelas */}
+              <div className={classes.userReview}>
+                <div className={classes.userReviewProfileCard}>
+                  <img
+                    src="/gatin.jfif"
+                    alt="Descrição"
+                    className={classes.userProfileImage}
+                  />
+                  <h2>Lucas Silva</h2>
+                </div>
+                <div className={classes.userReviewContentCard}>
+                  <p>Posted on: September 19, 2025</p>
+                  <span>
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                  </span>
+                  <h1>Desempenho decepcionante</h1>
+                  <p>
+                    Estava com as expectativas muito altas devido ao marketing,
+                    mas infelizmente o desempenho atual está péssimo. Sofro com
+                    quedas constantes na taxa de quadros por segundo, mesmo
+                    deixando os gráficos no mínimo. A história parece ter
+                    potencial, mas não posso recomendar até que lancem uma
+                    atualização que corrija a otimização.
+                  </p>
+                </div>
+              </div>
+
+              {/* Review 5: 5 Estrelas */}
+              <div className={classes.userReview}>
+                <div className={classes.userReviewProfileCard}>
+                  <img
+                    src="/gatin.jfif"
+                    alt="Descrição"
+                    className={classes.userProfileImage}
+                  />
+                  <h2>David Vance</h2>
+                </div>
+                <div className={classes.userReviewContentCard}>
+                  <p>Posted on: April 25, 2026</p>
+                  <span>
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                    <Star className={classes.starIcon} />
+                  </span>
+                  <h1>Superou as expectativas</h1>
+                  <p>
+                    Eu não esperava muito porque esse gênero geralmente não
+                    chama minha atenção, mas achei o jogo mecanicamente
+                    perfeito. Os comandos respondem super bem, o modo
+                    multijogador é incrivelmente divertido para jogar com os
+                    amigos e os desenvolvedores estão constantemente adicionando
+                    novos conteúdos gratuitos toda semana. Recomendo muito.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}
+</file>
+
+<file path="src/components/mainpage/Header.module.css">
+@reference "tailwindcss";
+
+.bg-store-header {
+  @apply fixed top-0 left-0 z-50 flex h-[80px] px-100 w-full items-center justify-between bg-[#16181C]/90  backdrop-blur-md shadow-[0_4px_6px_0_rgba(255,255,255,0.2)];
+}
+
+.auth-store-header {
+  @apply flex px-2 py-1 items-center justify-center mt-5 mx-100;
+}
+
+.store-title {
+  color: #ffffff;
+  font-size: 25px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  text-align: left;
+}
+
+.header-nav {
+  @apply flex gap-5
+    text-white
+    font-medium
+    items-center
+    font-["Roboto"];
+}
+
+.search-bar {
+  @apply flex items-center;
+  @apply h-10 w-70;
+  @apply overflow-hidden rounded-md;
+  @apply border border-gray-600;
+  @apply bg-[#22252a];
+}
+
+.search-bar input {
+  @apply h-full flex-1;
+  @apply bg-transparent;
+  @apply px-3;
+  @apply text-white;
+  @apply outline-none;
+}
+
+.search-bar input::placeholder {
+  @apply text-gray-400;
+}
+
+.search-bar button {
+  @apply flex h-full w-10;
+  @apply items-center justify-center;
+  @apply border-l border-gray-600;
+  @apply bg-transparent;
+  @apply text-gray-400;
+  @apply cursor-pointer;
+}
+
+.search-bar button:hover {
+  @apply text-white;
+}
+</file>
+
+<file path="src/components/mainpage/Header.tsx">
+import classes from "./Header.module.css";
+import { useLocation } from "react-router";
+
+export function Header() {
+  const location = useLocation();
+  const isAuthPage =
+    location.pathname === "/login" || location.pathname === "/register";
+  return (
+    <>
+      <header
+        className={`${
+          isAuthPage ? classes["auth-store-header"] : classes["bg-store-header"]
+        }`}
+      >
+        <h1 className={classes["store-title"]}>FT Gamestore</h1>
+        {!isAuthPage && (
+          <nav className={classes["header-nav"]}>
+            <a>Log In</a>
+            <a>Register</a>
+            <a>Games</a>
+
+            <div className={classes["search-bar"]}>
+              <input type="search" placeholder="Search" aria-label="Search" />
+
+              <button type="button" aria-label="Pesquisar">
+                🔍
+              </button>
+            </div>
+          </nav>
+        )}
+      </header>
+    </>
+  );
+}
+</file>
+
+<file path="src/pages/Auth/Login.module.css">
+@reference "tailwindcss";
+
+.login-title {
+  @apply text-[50px] font-light text-center text-white;
+}
+
+.login-form {
+  @apply flex flex-col gap-4
+   w-130
+   mx-auto
+   mt-10
+   items-start;
+}
+
+.login-form input {
+  @apply w-full
+  h-10 
+  px-4
+  border-2 border-gray-400
+  rounded-lg
+  bg-[#272C37]
+  text-white;
+}
+
+.login-form button {
+  @apply w-full
+  h-8
+  px-4
+  rounded-lg
+  text-white
+  bg-[#4F46E5];
+}
+</file>
+
+<file path="src/pages/Auth/Login.tsx">
+import { Header } from "../../components/mainpage/Header";
+import classes from "./Login.module.css";
+
+function Login() {
+  return (
+    <div>
+      <Header />
+      <h1 className={classes["login-title"]}>Welcome back</h1>
+      <form className={classes["login-form"]}>
+        <input type="email" placeholder="Email" />
+        <input type="password" placeholder="Password" />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  );
+}
+
+export default Login;
+</file>
+
+<file path="src/pages/Store/Games.module.css">
+@reference "tailwindcss";
+
+.store-content {
+  @apply mt-20 mx-65 grid grid-cols-6 justify-items-center gap-5;
+}
+
+.card {
+  @apply w-50  border border-solid border-gray-500 overflow-hidden rounded-lg;
+}
+
+.card img {
+  @apply block w-full;
+}
+</file>
+
+<file path="src/pages/Store/Games.tsx">
+import classes from "./Games.module.css";
+import { Header } from "../../components/mainpage/Header";
+
+function Home() {
+  return (
+    <>
+      <Header />
+      <section className={classes["store-content"]}>
+        <div className={classes.card}>
+          <img
+            src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co66nd.jpg"
+            alt="Game"
+          />
+        </div>
+        <div className={classes.card}>
+          <img
+            src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co66nd.jpg"
+            alt="Game"
+          />
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default Home;
+</file>
+
+<file path="src/App.tsx">
+import { Routes, Route } from "react-router";
+import Home from "./pages/Store/Games";
+import Login from "./pages/Auth/Login";
+import GamePage from "./components/gamepage/Gamepage";
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/gamepage/:gameid" element={<GamePage />} />
+    </Routes>
+  );
+}
+
+export default App;
+
+// www.redgifs.com/users/mu_lan
+</file>
+
+<file path="src/index.css">
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  color: #ffffff;
+  background-color: #16181c;
+}
+</file>
+
+<file path="src/main.tsx">
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import App from "./App.tsx";
+import "./index.css";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>,
+);
+</file>
+
+<file path="src/recommendedGames.tsx">
+export interface Game {
+  id: number;
+  appId: number;
+  title: string;
+  price: string;
+  coverUrl: string;
+  trailerUrl: string;
+}
+
+export const RECOMMENDED_GAMES: Game[] = [
+  {
+    id: 1,
+    appId: 1174180,
+    title: "Red Dead Redemption 2",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/1174180/254563/79de952994da538dc962467273d56d54337a77a7/1750634092/hls_264_master.m3u8?t=1574881616",
+  },
+  {
+    id: 2,
+    appId: 1593500,
+    title: "God Of War",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/capsule_616x353.jpg",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/1593500/423179/503f509cd6c9964f790867e6cda8542789136b85/1750704708/hls_264_master.m3u8?t=1639001817",
+  },
+  {
+    id: 3,
+    appId: 367520,
+    title: "Hollow Knight",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/capsule_616x353.jpg",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/367520/89922/b71b6a50e9aa2334fddca8fa2197cb26a3640832/1750517691/hls_264_master.m3u8?t=1497589417  ",
+  },
+  {
+    id: 4,
+    appId: 3240220,
+    title: "Grand Theft Auto Enhanced",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/3240220/478153532/b74a7322cbaece3aac7ef4f5a07d498d92d1633b/1765478654/hls_264_master.m3u8?t=1765479639",
+  },
+  {
+    id: 5,
+    appId: 2369900,
+    title: "Castlevania Dominus Collection",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2369900/header.jpg?t=1745815495",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/2369900/735669/123ba0fcdd61963d2b0e04168d28ec10709d24cf/1750837072/hls_264_master.m3u8?t=1724770975",
+  },
+  {
+    id: 6,
+    appId: 1693980,
+    title: "Dead Space",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/header.jpg?t=1777396576",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/1693980/536887/4bc39903cb1de775b3a2a9bc3b536f54da93ba32/1750726170/hls_264_master.m3u8?t=1675772698",
+  },
+  {
+    id: 7,
+    appId: 1245620,
+    title: "Elden Ring",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/f0b19c231f86fa0e633ff88a1a63459443017728/header_alt_assets_3.jpg?t=1790290043",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/1245620/468149/7d588828f80907ca97efdcb1e6ef72b4ce2b1d0d/1750650511/hls_264_master.m3u8?t=1654109241",
+  },
+  {
+    id: 8,
+    appId: 1715130,
+    title: "Crysis Remastered",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1715130/0c28c46e93f734d31b035e13057472b51b377936/header.jpg?t=1785838535",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/1715130/393158/428a18de4658f82579393042596ff75e41cbe254/1750728534/hls_264_master.m3u8?t=1629813668",
+  },
+  {
+    id: 9,
+    appId: 3764200,
+    title: "Resident Evil Requiem",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1779840172",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/3764200/155566138/879b61e376cb06061b529063d9dfe98261df745d/1771907979/hls_264_master.m3u8?t=1772168373",
+  },
+  {
+    id: 10,
+    appId: 2531310,
+    title: "The Last of Us Part II Remastered",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2531310/header.jpg?t=1750959180",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/2531310/800007/f4247443e3dd24f8397b6cc66da0e2d453000ced/1750816617/hls_264_master.m3u8?t=1734374609",
+  },
+  {
+    id: 11,
+    appId: 1364780,
+    title: "Street Fighter 6",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/header.jpg?t=1789611360",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/1364780/574060/acace936344ec737668cb6d25eed6d71e171b451/1750678470/hls_264_master.m3u8?t=1685677608",
+  },
+  {
+    id: 12,
+    appId: 292030,
+    title: "The Witcher 3: Wild Hunt",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/e8afc4252e3fee8ed2525ab2fd7675cca39aa38d/header_alt_assets_1.jpg?t=1790845156",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/292030/1018852715/bf5e4c4a6409b1714754e691e778ae9f66ab9907/1790683068/hls_264_master.m3u8?t=1790693333",
+  },
+  {
+    id: 13,
+    appId: 883710,
+    title: "Resident evil 2: Remake",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/header.jpg?t=1779433152",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/883710/207160/f075c2135178d3f702993fa8ec9e27e1a96f9470/1750593183/hls_264_master.m3u8?t=15489209793",
+  },
+  {
+    id: 14,
+    appId: 2050650,
+    title: "Resident evil 4: Remake",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg?t=1772502922",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/2050650/657548/d66cd4cfb24cc35f67d237b146e00ffd2df5f6bd/1750745210/hls_264_master.m3u8?t=1730246640",
+  },
+  {
+    id: 15,
+    appId: 1091500,
+    title: "Cyberpunk 2077",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/1091500/798578/0d0c54b81225b2b7760d1a99b6c5950cb85a1767/1750617872/hls_264_master.m3u8?t=1734434783",
+  },
+  {
+    id: 16,
+    appId: 582010,
+    title: "Monster Hunter: World",
+    price: "R$ 99,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582010/header.jpg",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/582010/256093/bfd68b8de9543f413783c6110b0057f817be3c71/1750555302/hls_264_master.m3u8?t=1578590997",
+  },
+  {
+    id: 17,
+    appId: 1086940,
+    title: "Baldur's Gate 3",
+    price: "R$ 199,90",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/1086940/637951/59ca25b847b0e471638d1e2474acf71b068d57f0/1750615003/hls_264_master.m3u8?t=1702007645",
+  },
+  {
+    id: 18,
+    appId: 814380,
+    title: "Sekiro: Shadows Die Twice",
+    price: "R$ 274,00",
+    coverUrl:
+      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg",
+    trailerUrl:
+      "https://video.akamai.steamstatic.com/store_trailers/814380/322401/63cf1fdf9c16536f04b08a5b1939909f7a99a340/1750586450/hls_264_master.m3u8?t=1603837979",
+  },
+];
+</file>
+
+<file path="src/screenshots.tsx">
+// export const screenshots: string[] = [
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_6eccc970b5de2943546d93d319be1b5c0618f21b.1920x1080.jpg?t=1763059412",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_f1bff24d3967a21d303d95e11ed892e3d9113057.1920x1080.jpg?t=1763059412",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_3670ba72c7e3e9c3c3225547ef2c1053504e62b8.1920x1080.jpg?t=1763059412",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_93a3ca63aa2cd8c675bbb6430324ee3f2d44b845.1920x1080.jpg?t=1763059412",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_1bd99270dcbd4ff9fe9c94b0d9c8ffc50ebb42c7.1920x1080.jpg?t=1763059412",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_0858b868ea51d53f73bd805ba7382f027dd33dca.1920x1080.jpg?t=1763059412",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_1351cb512d008f7e47fc50b74197f4f8eb6f3419.1920x1080.jpg?t=1763059412",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_8db3de5b5d611e50945268848de2889e1ed4ba84.600x338.jpg?t=1763059412",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_190a972a5bd3144d8944dcdfd7759bb1149017c0.1920x1080.jpg?t=1763059412",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/ss_e0edce62c590bc063a90a1296184392d0a9521da.1920x1080.jpg?t=1763059412",
+// ];
+
+// export const screenshots: string[] = [
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_b4b02766216117747640523bb6e258d44053e355.1920x1080.jpg?t=1777396576",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_179cb4f80343d464ea2d7712b5982555271ad707.1920x1080.jpg?t=1777396576",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_06f8cc8ad27e53078b09df03c5c3fb1c75459960.1920x1080.jpg?t=1777396576",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_a7a0bceba764978d54ff0bb7ba0f0aa08487cd05.1920x1080.jpg?t=1777396576",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_973768134ba80cf0d591a4f0a834b8ae10ddca93.1920x1080.jpg?t=1777396576",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_ac858a049e79f21d4578a24f345fbc3bc26b6669.1920x1080.jpg?t=1777396576",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_fb95fcf0b3f44661b938f75bc4de118e307cb7b3.1920x1080.jpg?t=1777396576",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_da53dddf36e4272641074f4eea62ad229c556f46.1920x1080.jpg?t=1777396576",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_142a5aa7369ba583049c96dd7b77c62c2bb610d1.1920x1080.jpg?t=1777396576",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/ss_1c0e661de11eb270181fca3d37cfacac954587b2.1920x1080.jpg?t=1777396576",
+// ];
+
+// export const screenshots: string[] = [
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_2f649b68d579bf87011487d29bc4ccbfdd97d34f.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_0e64170751e1ae20ff8fdb7001a8892fd48260e7.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_af2804aa4bf35d4251043744412ce3b359a125ef.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_7924f64b6e5d586a80418c9896a1c92881a7905b.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_4eb068b1cf52c91b57157b84bed18a186ed7714b.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_b529b0abc43f55fc23fe8058eddb6e37c9629a6a.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_8640d9db74f7cad714f6ecfb0e1aceaa3f887e58.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_9284d1c5b248726760233a933dbb83757d7d5d95.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_4bda6f67580d94832ed2d5814e41ebe018ba1d9e.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_e5a94665dbfa5a30931cff2f45cdc0ebea9fcebb.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_429db1d013a0366417d650d84f1eff02d1a18c2d.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_872822c5e50dc71f345416098d29fc3ae5cd26c1.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_ae4465fa8a44dd330dbeb7992ba196c2f32cabb1.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_f79fda81e6f3a37e0978054102102d71840f8b57.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_bb1a60b8e5061caef7208369f42c5c9d574c9ac4.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_a0c4e4015b5cf766d19bf97eee8b086183510e04.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_b20689e73e3ac19bcc5fad2c18d0353c769de144.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_ff3d920e254d18aa2a25d3765ac2ebe845efd208.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_284ba40590de8f604ae693631c751a0aefdc452e.1920x1080.jpg?t=1784714077",
+//   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/ss_9beef14102f164fa1163536d0fb3a51d0a2e4a3f.1920x1080.jpg?t=1784714077",
+// ];
+
+export const screenshots: string[] = [
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_59d1b19964cc532213df92c8287b75a0bffeb33c.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_ab807f8ad9e968a620777caf483cb6020367b9ee.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_0442f7fb4327d79802c2db8ea8d23d228a28d896.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_69810f4cd155912fdfdd21da70181df7d454c874.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_0596bac955340495562f3ff2538756ebd9a7f073.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_0554b945aafc847d55f780f7968de00aafa968a3.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_29ffb23060c862bcbe1d1434e83d41ab10484d8e.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_22d21ef8c4e54cc5f8418f9b233178bf7869ee01.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_5a4297e594297a13f1f4c665966eb3d88d37b58d.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_440756cbcb0231dd325991d38b85d3b60d976b95.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_72888d13c9e3995f05a2886a51f0dc8791e28afa.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_d90819dc43141eee26b69a6cab43be00164adcb0.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_b9fbb8b2d7e1204a074033e9bb9a19fa54f765fb.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_d8967ced32ccbbd94f852b3843a5b76febf3ef16.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_98d9687b6acf5feff600b483d9f30e52079091e9.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_82cef99075c8e19ec71d2aae8b0a19815695c5a7.1920x1080.jpg?t=1772502922",
+  "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/ss_2f026b10ab2facd11820737453512b3b88c5a863.1920x1080.jpg?t=1772502922",
+];
+</file>
+
+</files>

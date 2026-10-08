@@ -1,0 +1,43 @@
+@reference "tailwindcss";
+/* --- SEUS ESTILOS ORIGINAIS (MANTIDOS E REUTILIZADOS) --- */
+
+.sliderContainer {
+  @apply flex items-center gap-3 w-full;
+}
+
+.prevSlideBtn,
+.nextSlideBtn {
+  @apply shrink-0 w-10 h-10 rounded-full bg-[#101012]/80 border border-[#D4AF37]/40 text-[#D4AF37] flex items-center justify-center hover:bg-[#D4AF37] hover:text-black transition shadow-lg cursor-pointer z-10;
+}
+
+/* Slider Principal (Imagem Grande) */
+.mainSwiper {
+  @apply relative w-full rounded-xl overflow-hidden border border-zinc-800 bg-[#101012];
+}
+
+.mainSlideImage {
+  @apply block h-160 w-full rounded-xl object-cover;
+}
+
+/* --- NOVOS ESTILOS PARA AS MINIATURAS (ESTEIRA STEAM) --- */
+
+.thumbsContainer {
+  @apply w-full mt-3 px-13;
+}
+
+.thumbsSwiper {
+  @apply w-full py-1;
+}
+
+.thumbWrapper {
+  @apply rounded-lg overflow-hidden cursor-pointer border-2 border-transparent transition-all duration-200 opacity-40 hover:opacity-100 bg-[#101012];
+}
+
+.thumbImage {
+  @apply block h-30 w-full object-cover rounded-md;
+}
+
+/* Destaque Ouro na Miniatura Selecionada */
+.thumbsSwiper :global(.swiper-slide-thumb-active) .thumbWrapper {
+  @apply border-[#D4AF37] opacity-100 shadow-[0_0_12px_rgba(212,175,55,0.35)];
+}
