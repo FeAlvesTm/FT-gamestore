@@ -1,32 +1,24 @@
 import classes from "./Home.module.css";
-import { Header } from "../../../components/mainpage/Header";
-import { PromotionalGameSection } from "../../../components/home/promotionalgamesection/PromotionalGameSection";
-import { FeaturedGamesSection } from "../../../components/home/featuresgamessection/FeaturedGamesSection";
-import { CategoriesSection } from "../../../components/home/categoriesSection/CategoriesSection";
-import { WeekOffersSection } from "../../../components/home/weekofferssection/WeekOffersSection";
-import { PromotionalGameSection2 } from "../../../components/home/promotionalGameSection2/PromotionalGameSection2";
-import { BenefitsSection } from "../../../components/home/benefitssection/BenefitsSection";
-import { Footer } from "../../../components/mainpage/Footer";
+import { Layout } from "../../layout/Layout";
+import { PromotionalGameSection } from "../../../components/store/home/promotionalgamesection/PromotionalGameSection";
+import { FeaturedGamesSection } from "../../../components/store/home/featuresgamessection/FeaturedGamesSection";
+import { CategoriesSection } from "../../../components/store/home/categoriesSection/CategoriesSection";
+import { WeekOffersSection } from "../../../components/store/home/weekofferssection/WeekOffersSection";
+import { PromotionalGameSection2 } from "../../../components/store/home/promotionalGameSection2/PromotionalGameSection2";
+import { BenefitsSection } from "../../../components/store/home/benefitssection/BenefitsSection";
 
-function Home() {
+export function Home() {
   return (
-    <>
-      <Header />
+    <Layout>
       <main className={classes.storeContent}>
         <PromotionalGameSection />
         <FeaturedGamesSection />
         <CategoriesSection />
         <WeekOffersSection />
         <PromotionalGameSection2 />
-        <PromotionalGameSection2 />
-        <PromotionalGameSection2 />
-        <PromotionalGameSection2 />
-        <PromotionalGameSection2 />
+
         <BenefitsSection />
-        <Footer />
       </main>
-    </>
+    </Layout>
   );
 }
-
-export default Home;

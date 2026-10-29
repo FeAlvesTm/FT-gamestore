@@ -1,0 +1,44 @@
+@reference "./../../../index.css";
+
+.storeTeamSection {
+  @apply w-full flex justify-center items-center mt-30 pb-20 bg-[#1C1D1F] py-10 border-y border-white/40;
+}
+
+.storeTeamContent {
+  @apply flex flex-col w-[75%] gap-10;
+}
+
+.storeTeamTitle {
+  @apply w-full border-b border-white/50;
+}
+
+.storeTeamTitle h1 {
+  @apply border-b border-white w-fit pr-10 text-3xl font-bold font-montserrat;
+}
+
+.teamMembersWrapper {
+  @apply flex justify-between items-center py-5 px-10 gap-5;
+}
+
+.teamMemberItem {
+  @apply flex flex-col w-[350px] h-[350px] items-center justify-between gap-2 bg-[#121316] rounded-4xl py-5 px-15 border-2 border-transparent shadow-[0_5px_40px_0_rgba(255,255,255,0.2)] transition-all duration-300 hover:-translate-y-3;
+  background:
+    linear-gradient(#1c1d1f, #1f1f24) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #976301) border-box;
+}
+
+.teamMemberItem h1 {
+  @apply font-montserrat text-2xl font-semibold max-w-[200px] text-center;
+}
+
+.teamMemberItem span {
+  @apply text-[#d4af37] font-medium text-center;
+}
+
+.teamMemberItem p {
+  @apply text-white/50 font-medium text-center;
+}
+
+.teamMemberImage {
+  @apply w-30 h-30 rounded-full border-3 border-white/80;
+}

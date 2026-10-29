@@ -1,0 +1,274 @@
+@reference "../../../index.css";
+
+.gameInfoSection {
+  @apply relative w-full z-20 h-auto;
+}
+
+/*
+ * Fundo em degradê em vez de cor sólida: o banner do jogo é `fixed` e
+ * fica atrás do conteúdo. Com o topo transparente, a arte aparece ao
+ * rolar; conforme desce, o fundo solidifica para o texto ficar legível.
+ */
+.gameContentWrapper {
+  @apply relative z-10 min-h-300 w-full bg-[#16181C]/80;
+}
+
+.gameContent {
+  @apply mx-auto min-h-300 w-[80%] pb-12.5;
+}
+
+.gameInfo {
+  @apply px-16 pt-30;
+}
+
+.gameInfo h1 {
+  @apply mb-6 text-8xl font-medium text-white max-w-2xl;
+}
+
+.gameGenres {
+  @apply flex gap-3;
+}
+
+.gameGenres span {
+  @apply px-2 py-0.5 font-medium text-white  rounded-[5px] border border-transparent;
+  background:
+    linear-gradient(#16161a, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #996515) border-box;
+}
+
+.gameRating {
+  @apply mt-5 mb-10;
+}
+
+.gameRating span {
+  @apply text-white text-lg font-semibold;
+}
+
+.gameLogoBox {
+  @apply absolute left-100 -top-75 z-20 h-75 w-75 rounded-lg;
+}
+
+.gameLogoBox img {
+  @apply h-full w-full object-contain scale-150;
+}
+
+.gamePriceBox {
+  @apply absolute right-100 -top-50 z-20 h-75 w-130 rounded-lg bg-[#303030]/20 shadow-[0px_2px_10px_0px_rgba(0,0,0,1)]  backdrop-blur-md flex flex-col justify-center items-center gap-5;
+}
+
+.discountBadge {
+  @apply absolute flex flex-col items-center justify-center
+    left-0 top-15 h-20 w-40
+    rounded-r-2xl
+     text-5xl font-extrabold text-green-200
+    border border-white/20
+    shadow-[0_4px_18px_rgba(52,211,153,0.25)];
+
+  background: linear-gradient(135deg, #10b981 0%, #058147 50%, #7dd3fc 100%);
+}
+
+.initialPrice {
+  @apply text-white/75 text-4xl font-semibold line-through;
+}
+
+.price,
+.priceWithDiscount {
+  @apply text-green-300 text-5xl font-bold;
+}
+
+.initialPrice,
+.priceWithDiscount {
+  @apply ml-30;
+}
+@keyframes rotateBorder {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.addToCartButton {
+  @apply relative inline-flex items-center justify-center overflow-hidden rounded-full p-20 py-6 font-semibold text-white z-0 cursor-pointer border-none outline-none w-[80%] mt-5;
+}
+
+.addToCartButton::before {
+  content: "";
+  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
+  @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 180deg,
+    #ffffff 270deg,
+    #ffe17d 320deg,
+    transparent 360deg
+  );
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+.addToCartButton::after {
+  content: "";
+  @apply absolute inset-0.5 rounded-full bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
+}
+
+.gameDescriptionSection {
+  @apply mt-10 grid grid-cols-[3fr_2fr] gap-20;
+}
+
+.gameDescriptionWrapper {
+  @apply flex flex-col gap-7;
+}
+
+.gameDescription {
+  @apply flex flex-col gap-10 w-full pr-20;
+}
+
+/*
+ * Descrição recolhida: altura máxima + fade no rodapé.
+ * O gradiente aponta para a mesma cor do fundo (#16181C), então o texto
+ * "dissolve" em vez de ser cortado a faca.
+ */
+.descricaoRecolhida {
+  @apply relative max-h-[420px] overflow-hidden;
+}
+
+.descricaoRecolhida::after {
+  content: "";
+  @apply absolute inset-x-0 bottom-0 h-28 pointer-events-none;
+  background: linear-gradient(to top, #16181c 15%, transparent);
+}
+
+/* Botão "Mostrar mais" — mesmo dourado dos outros CTAs da loja */
+.descricaoToggle {
+  @apply mt-4 inline-flex items-center gap-2 text-[#d4af37] text-sm font-semibold bg-transparent border-none cursor-pointer underline underline-offset-4 transition-colors hover:text-[#ffdf00];
+}
+
+.gameDescriptionTitle {
+  @apply w-full flex justify-between h-9 items-center;
+}
+
+.gameDescriptionTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.gameDescriptionTitle div {
+  @apply flex-1 border-b h-9 border-[#4C4C4C];
+}
+
+.gameDetails {
+  @apply flex flex-col gap-6 w-full;
+}
+
+.gameDetailsTitle {
+  @apply w-full flex justify-between h-9 items-center;
+}
+
+.gameDetailsTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.gameDetailsTitle div {
+  @apply flex-1 border-b h-9 border-[#4C4C4C];
+}
+
+.detailItem {
+  @apply flex  gap-2 text-white px-4 py-2 transition-all duration-100 hover:bg-black/50 hover:border-l-4 border-amber-300;
+}
+
+.detailItem strong {
+  @apply text-white font-semibold;
+}
+
+.detailLinks {
+  @apply flex flex-wrap gap-1 text-white;
+}
+
+.detailLinks span {
+  @apply text-white font-semibold;
+}
+
+.remainingTagsButton {
+  @apply w-full text-left cursor-pointer;
+}
+
+.remainingTagsButton span {
+  @apply border-b border-white;
+}
+
+.systemRequirementsTitle {
+  @apply w-full flex justify-between h-9 items-center;
+}
+
+.systemRequirementsTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.systemRequirementsTitle div {
+  @apply flex-1 border-b h-9 border-[#4C4C4C];
+}
+
+.requirementsGrid {
+  @apply grid grid-cols-2 gap-x-8 gap-y-5 mt-10;
+}
+
+.requirementBox {
+  @apply flex flex-col;
+}
+
+.requirementItem {
+  @apply mt-5 text-white/50 space-y-2 gap-10 text-sm;
+}
+
+.requirementItem ul {
+  @apply flex flex-col gap-2;
+}
+
+.minimum {
+  grid-column: 1 / 3;
+}
+
+.recommended {
+  grid-column: 3;
+}
+
+.requirementsGrid strong {
+  @apply text-white;
+}
+
+.requirementsGrid span {
+  @apply text-white/70;
+}
+
+.gameFeaturesTitle {
+  @apply w-full flex justify-between h-9 items-center;
+}
+
+.gameFeaturesTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.gameFeaturesTitle div {
+  @apply flex-1 border-b h-9 border-[#4C4C4C];
+}
+
+.languagesTitle {
+  @apply w-full flex justify-between h-9 items-center;
+}
+
+.languagesTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.languagesTitle div {
+  @apply flex-1 border-b h-9 border-[#4C4C4C];
+}
+
+.languagesList {
+  @apply grid grid-cols-2 gap-x-8 gap-y-3;
+}
+
+.languagesListItem {
+  @apply text-white text-lg font-medium font-montserrat flex items-center;
+}

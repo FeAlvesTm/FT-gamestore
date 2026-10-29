@@ -1,0 +1,22 @@
+@reference "../../../index.css";
+
+.gameBanner {
+  @apply fixed top-20 left-0 h-140 w-full overflow-hidden flex justify-center items-center;
+}
+
+.gameBanner img {
+  @apply absolute h-full w-full object-cover brightness-125;
+}
+
+.promotionalBannerOverlay {
+  @apply absolute inset-0 z-10 pointer-events-none;
+  background:
+    linear-gradient(
+      to right,
+      #16181c 0%,
+      rgb(22 24 28 / 0.7) 20%,
+      transparent 70%,
+      rgb(22 24 28 / 0.7) 90%
+    ),
+    linear-gradient(to top, #16181c 0%, transparent 35%);
+}

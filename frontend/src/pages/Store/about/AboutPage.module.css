@@ -1,0 +1,5 @@
+@reference "./../../../index.css";
+
+.aboutPage {
+  @apply flex flex-col w-full pt-20 items-center;
+}

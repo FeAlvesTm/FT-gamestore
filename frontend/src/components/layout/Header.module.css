@@ -1,0 +1,65 @@
+@reference "tailwindcss";
+@reference "./../../index.css";
+
+.bgStoreHeader {
+  @apply fixed top-0 left-0 z-200 flex h-[80px] px-100 w-full items-center justify-between bg-[#16181C]/90 backdrop-blur-md shadow-[0_4px_6px_0_rgba(255,255,255,0.2)];
+}
+
+.authStoreHeader {
+  @apply flex px-2 py-1 items-center justify-center mt-5 mx-[100px];
+}
+
+.storeTitle {
+  @apply flex items-start gap-2 text-2xl font-semibold font-montserrat text-left w-50;
+}
+
+@keyframes goldShine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.goldText {
+  @apply bg-clip-text text-transparent;
+
+  background-image: linear-gradient(
+    110deg,
+    #976301 0%,
+    #d4af37 25%,
+    #ffffff 50%,
+    #ffdf00 75%,
+    #976301 100%
+  );
+
+  background-size: 200% auto;
+
+  animation: goldShine 3s linear infinite;
+}
+
+.headerNav {
+  @apply flex gap-5 text-white items-center;
+}
+
+.headerNav a {
+  @apply text-[18px] font-medium font-sans transition-all duration-200 hover:scale-110 cursor-pointer hover:bg-linear-to-r hover:from-[#f5de93] hover:via-[#ffdf00] hover:to-[#d4af37] hover:bg-clip-text hover:text-transparent;
+}
+
+.searchBar {
+  @apply flex h-10 items-center overflow-hidden rounded-md border border-gray-600 bg-[#22252a] w-56 lg:w-70;
+}
+
+.searchBar input {
+  @apply h-full min-w-0 flex-1 bg-transparent px-4 text-sm text-white outline-none font-semibold;
+}
+
+.searchBar input::placeholder {
+  @apply text-gray-400;
+}
+
+.registerButton,
+.loginButton {
+  @apply rounded-md border border-[#d4af37]/60 px-4 py-2 text-sm font-medium text-[#d4af37] transition-all hover:bg-[#d4af37] hover:text-black duration-200 hover:scale-110;
+}

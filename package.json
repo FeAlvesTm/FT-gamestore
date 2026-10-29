@@ -1,5 +1,17 @@
 {
-  "dependencies": {
-    "lucide-react": "^1.52.0"
+  "name": "ft-gamestore",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,green \"npm -w backend run dev\" \"npm -w frontend run dev\"",
+    "build": "npm -w backend run build && npm -w frontend run build",
+    "start": "npm -w backend run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
   }
 }

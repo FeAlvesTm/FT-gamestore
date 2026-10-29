@@ -1,9 +1,0 @@
-@reference "tailwindcss";
-
-.gameBanner {
-  @apply fixed top-20 left-0 z-0 h-150 w-full overflow-hidden flex justify-center items-center;
-}
-
-.gameBanner img {
-  @apply absolute h-full w-full object-cover brightness-125;
-}
