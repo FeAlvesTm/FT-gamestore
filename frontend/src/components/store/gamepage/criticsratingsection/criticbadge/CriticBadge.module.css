@@ -1,0 +1,50 @@
+@reference "../../../../index.css";
+.selo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 92px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 2px solid currentColor;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.seloRotulo {
+  font-size: 0.62rem;
+}
+
+.seloNota {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.aclamado {
+  color: #6abe30;
+  background-color: rgba(106, 190, 48, 0.12);
+}
+
+.muitoBom {
+  color: #4fa3d1;
+  background-color: rgba(79, 163, 209, 0.12);
+}
+
+.recomendado {
+  color: #c9a227;
+  background-color: rgba(201, 162, 39, 0.12);
+}
+
+.misto {
+  color: #b8860b;
+  background-color: rgba(184, 134, 11, 0.12);
+}
+
+.desfavoravel {
+  color: #c0392b;
+  background-color: rgba(192, 57, 43, 0.12);
+}

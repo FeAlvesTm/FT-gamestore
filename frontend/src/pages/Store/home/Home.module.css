@@ -1,5 +1,5 @@
 @reference "./../../../index.css";
 
 .storeContent {
-  @apply w-full h-dvh;
+  @apply w-full min-h-screen;
 }

@@ -1,0 +1,62 @@
+@reference "./../../../index.css";
+
+.ctaSection {
+  @apply w-full flex justify-center items-center mt-30 pb-20 bg-[#16181C];
+}
+
+.ctaContent {
+  @apply flex flex-col w-full justify-center items-center gap-5;
+}
+
+.ctaHeader {
+  @apply flex flex-col justify-center items-center gap-5;
+}
+
+.ctaHeader h1 {
+  @apply text-center text-5xl font-bold font-montserrat;
+}
+
+.ctaHeader p {
+  @apply text-center font-medium text-white/80;
+}
+
+.ctaButtons {
+  @apply flex gap-5;
+}
+
+@keyframes rotateBorder {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.ctaButton {
+  @apply relative inline-flex items-center justify-center overflow-hidden rounded-full px-10 py-4 font-semibold text-white z-0 cursor-pointer border-none outline-none transition-all duration-300 hover:-translate-y-1;
+}
+
+.ctaButton::before {
+  content: "";
+  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
+  @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 180deg,
+    #ffffff 270deg,
+    #ffe17d 320deg,
+    transparent 360deg
+  );
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+.ctaButton::after {
+  content: "";
+  @apply absolute inset-0.5 rounded-full bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
+}
+
+.createAccountButton {
+  @apply flex rounded-full border-2 border-white/40 px-6 py-3 font-semibold text-white items-center transition-all duration-300 hover:border-[#d4af37] hover:text-[#d4af37] cursor-pointer hover:-translate-y-1;
+}

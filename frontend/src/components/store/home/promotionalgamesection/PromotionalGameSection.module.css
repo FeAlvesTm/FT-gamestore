@@ -1,0 +1,106 @@
+@reference "./../../../index.css";
+
+.promotionalGameSection {
+  @apply flex flex-col pt-20 w-full bg-[#16181c];
+}
+
+.promotionalBannerContainer {
+  @apply relative isolate w-full pt-25 pb-[50px] overflow-hidden;
+}
+
+.promotionalBanner {
+  @apply absolute inset-0 -z-10  brightness-150  w-full object-scale-down;
+}
+
+.promotionalBannerOverlay {
+  @apply absolute inset-0 -z-10 pointer-events-none;
+  background:
+    linear-gradient(
+      to right,
+      #16181c 0%,
+      rgb(22 24 28 / 0.7) 40%,
+      transparent 60%,
+      rgb(22 24 28 / 0.7) 90%
+    ),
+    linear-gradient(to top, #16181c 0%, transparent 35%);
+}
+
+.promotionalGameInfoContainer {
+  @apply relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-center gap-6 px-8;
+}
+
+.promotionalGameTitle {
+  @apply font-bold text-7xl;
+}
+
+.gameShortDescription {
+  @apply max-w-3xl font-medium text-left;
+}
+
+.genresContainer {
+  @apply flex flex-wrap gap-2;
+}
+
+.goldButton {
+  /* Utilitários do Tailwind para espaçamento e texto */
+  @apply rounded-[5px] w-fit px-2 py-0.5 text-sm font-medium text-white;
+
+  /* Configuração exata do seu gradiente de borda */
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#18181b, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #976301) border-box;
+}
+
+.gameInfo {
+  @apply flex flex-wrap gap-10 items-center;
+}
+
+.gamePriceWrapper {
+  @apply flex flex-col;
+}
+
+.initialPrice {
+  @apply font-light text-xl text-white/70;
+}
+
+.price {
+  @apply font-medium text-4xl text-green-300;
+}
+
+@keyframes rotateBorder {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.addToCartButton {
+  @apply relative inline-flex items-center justify-center overflow-hidden rounded-full px-10 py-4 font-semibold text-white z-0 cursor-pointer border-none outline-none;
+}
+
+.addToCartButton::before {
+  content: "";
+  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
+  @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 180deg,
+    #ffffff 270deg,
+    #ffe17d 320deg,
+    transparent 360deg
+  );
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+.addToCartButton::after {
+  content: "";
+  @apply absolute inset-0.5 rounded-full bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
+}
+
+.viewDetailsButton {
+  @apply rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-all duration-300 hover:border-[#d4af37] hover:text-[#d4af37] cursor-pointer;
+}

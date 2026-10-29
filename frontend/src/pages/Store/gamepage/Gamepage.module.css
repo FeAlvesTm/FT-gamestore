@@ -22,5 +22,5 @@
 }
 
 .gamePage {
-  @apply flex flex-col relative z-20 w-full bg-transparent pt-[680px];
+  @apply flex flex-col relative z-20 w-full  bg-transparent pt-[640px];
 }

@@ -1,0 +1,49 @@
+@reference "./../../../index.css";
+
+.valuesSection {
+  @apply w-full flex justify-center items-center mt-30 pb-20;
+}
+
+.valuesContent {
+  @apply flex flex-col w-[75%] gap-10;
+}
+
+.valuesTitle {
+  @apply w-full border-b border-white/50;
+}
+
+.valuesTitle h1 {
+  @apply border-b border-white w-fit pr-10 text-3xl font-bold font-montserrat;
+}
+
+.valuesWrapper {
+  @apply w-full grid grid-cols-2 justify-items-center items-center gap-10;
+}
+
+/* A caixa externa que controla a borda/fundo e o espaçamento */
+.valueIconWrapper {
+  @apply flex items-center justify-center w-12 h-12 p-2 rounded-xl border border-[#ffdf00]/30 bg-[#ffdf00]/10;
+}
+
+/* O ícone interno que mantém seu tamanho real */
+.valueItemIcon {
+  @apply w-10 h-10 text-[#b88830] fill-[#fcf96b] stroke-2;
+}
+.valueItem {
+  @apply flex gap-5 px-5 border-2 border-transparent py-10 rounded-3xl;
+  background:
+    linear-gradient(#1c1d1f, #1f1f24) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #976301) border-box;
+}
+
+.valueItemContent {
+  @apply flex flex-col gap-2;
+}
+
+.valueItemContent h1 {
+  @apply font-semibold font-montserrat text-2xl;
+}
+
+.valueItemContent p {
+  @apply font-normal font-montserrat  text-[16px];
+}

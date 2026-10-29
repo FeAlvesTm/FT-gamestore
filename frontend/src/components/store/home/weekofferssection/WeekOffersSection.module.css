@@ -1,0 +1,21 @@
+@reference "./../../../index.css";
+
+.weekOffersSection {
+  @apply flex bg-[#16181C] pb-[20px] mt-20 justify-center;
+}
+
+.weekOffersWrapper {
+  @apply w-full flex flex-col gap-10;
+}
+
+.weekOffersTitleContainer {
+  @apply border-b border-b-white/30 w-[80%] self-center;
+}
+
+.weekOffersTitle {
+  @apply w-fit border-b border-b-white pr-6 pb-2 text-xl font-bold font-montserrat;
+}
+
+.weekOffersContainer {
+  @apply grid grid-cols-4 place-items-center w-[90%] self-center gap-y-15;
+}

@@ -1,0 +1,249 @@
+@reference "../../index.css";
+
+.pagina {
+  @apply w-full flex-1 bg-[#16181C] px-4 py-10 md:px-8 md:py-14;
+}
+
+.wrap {
+  @apply mx-auto mt-20 w-full max-w-[1080px];
+}
+
+.hero {
+  @apply flex flex-col gap-5 rounded-xl border border-[#2A2F3A]
+         bg-linear-to-br from-[#1F232B] to-[#1B1E25] p-6
+         sm:flex-row sm:items-center md:p-8;
+}
+
+.avatar {
+  @apply flex size-16 shrink-0 items-center justify-center rounded-full
+         font-montserrat text-2xl font-semibold text-[#1a1206]
+         md:size-20 md:text-3xl;
+  background: linear-gradient(135deg, #976301 0%, #d4af37 55%, #f5de93 100%);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
+}
+
+.heroTexto {
+  @apply min-w-0 flex-1;
+}
+
+.heroSaudacao {
+  @apply text-xs font-medium uppercase tracking-[0.18em] text-gray-500;
+}
+
+.heroNome {
+  @apply mt-1 truncate font-montserrat text-2xl font-semibold text-white md:text-3xl;
+}
+
+.heroEmail {
+  @apply mt-1 truncate text-sm text-gray-400;
+}
+
+.heroAcoes {
+  @apply flex items-center gap-3 sm:flex-col sm:items-end;
+}
+
+.badge {
+  @apply rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-3 py-1
+         text-xs font-medium uppercase tracking-wider text-[#d4af37];
+}
+
+.btnSair {
+  @apply rounded-md border border-gray-600 px-5 py-2 text-sm font-medium
+         text-gray-400 transition-colors;
+}
+
+.btnSair:hover {
+  @apply cursor-pointer border border-black/80 bg-red-500 text-black font-bold;
+}
+
+.btnSair:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.grid {
+  @apply mt-6 grid gap-6 md:mt-8;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.menu {
+  @apply flex gap-2 overflow-x-auto rounded-xl border border-[#2A2F3A]
+         bg-[#1B1E25] p-2  md:top-24 md:flex-col md:overflow-visible;
+}
+
+.menuItem {
+  @apply flex shrink-0 items-center gap-3 rounded-lg px-4 py-3 text-left
+         text-sm font-medium text-gray-400 transition-colors;
+}
+
+.menuItem:hover {
+  @apply bg-[#22262E] text-white;
+}
+
+.menuItem.menuItemAtivo {
+  @apply bg-[#d4af37]/15 text-[#d4af37];
+}
+
+.menuIcone {
+  @apply flex size-5 shrink-0 items-center justify-center;
+}
+
+.menuIcone svg {
+  @apply size-5;
+}
+
+.painel {
+  @apply min-w-0;
+}
+
+.card {
+  @apply rounded-xl border border-[#2A2F3A] bg-[#1B1E25] p-6 md:p-8;
+}
+
+.cardTitulo {
+  @apply font-montserrat text-xl font-semibold text-white md:text-2xl;
+}
+
+.cardTexto {
+  @apply mt-2 text-sm leading-relaxed text-gray-400;
+}
+
+.cardTexto code {
+  @apply rounded bg-[#272C37] px-1.5 py-0.5 text-[0.8em] text-[#f5de93];
+}
+
+.campos {
+  @apply mt-6 grid gap-4 sm:grid-cols-2;
+}
+
+.campo {
+  @apply flex flex-col gap-2;
+}
+
+.rotulo {
+  @apply text-xs font-medium uppercase tracking-wider text-gray-500;
+}
+
+.input {
+  @apply h-11 w-full rounded-lg border-2 border-[#2A2F3A] bg-[#272C37]
+         px-4 text-sm text-white outline-none;
+}
+
+.input::placeholder {
+  @apply text-gray-600;
+}
+
+.input:disabled {
+  @apply cursor-not-allowed opacity-70;
+}
+
+.btnPrimario {
+  @apply mt-6 rounded-md bg-[#d4af37] px-6 py-3 text-sm font-semibold
+         uppercase tracking-wider text-black transition-all duration-200;
+}
+
+.btnPrimario:hover:not(:disabled) {
+  @apply scale-[1.02] bg-[#f5de93];
+}
+
+.btnPrimario:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.vazio {
+  @apply mt-6 flex flex-col items-center justify-center rounded-lg
+         border border-dashed border-[#3A414D] bg-[#181B21] px-6 py-12 text-center;
+}
+
+.vazioIcone {
+  @apply mb-4 flex size-12 items-center justify-center rounded-full
+         bg-[#272C37] text-[#d4af37];
+}
+
+.vazioIcone svg {
+  @apply size-6;
+}
+
+.vazioTitulo {
+  @apply font-montserrat text-base font-semibold text-white;
+}
+
+.vazioTexto {
+  @apply mt-1 max-w-[42ch] text-sm leading-relaxed text-gray-500;
+}
+
+.gridJogos {
+  @apply mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4;
+}
+
+.jogoFantasma {
+  @apply overflow-hidden rounded-lg border border-[#2A2F3A] bg-[#181B21] p-2;
+}
+
+.jogoCapa {
+  @apply mb-3 w-full rounded bg-[#272C37];
+  aspect-ratio: 3 / 2;
+}
+
+.jogoLinha {
+  @apply mb-2 h-2.5 w-full rounded bg-[#272C37];
+}
+
+.jogoLinhaCurta {
+  @apply h-2.5 w-1/2 rounded bg-[#22262E];
+}
+
+.tabela {
+  @apply mt-6 overflow-hidden rounded-lg border border-[#2A2F3A];
+}
+
+.tabelaCabecalho {
+  @apply grid gap-4 border-b border-[#2A2F3A] bg-[#181B21] px-4 py-3
+         text-xs font-medium uppercase tracking-wider text-gray-500;
+  grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+}
+
+.tabelaLinha {
+  @apply grid items-center gap-4 px-4 py-4;
+  grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+}
+
+.tabelaLinha + .tabelaLinha {
+  @apply border-t border-[#22262E];
+}
+
+.esqueletoLinha {
+  @apply h-2.5 w-full rounded bg-[#272C37];
+}
+
+.esqueletoLinhaCurta {
+  @apply h-2.5 w-2/3 rounded bg-[#22262E];
+}
+
+.rodape {
+  @apply mt-8 text-center text-xs text-gray-600;
+}
+
+@media (max-width: 640px) {
+  .tabelaCabecalho {
+    display: none;
+  }
+
+  .tabelaLinha {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnPrimario,
+  .menuItem,
+  .btnSair {
+    transition: none;
+  }
+}

@@ -1,0 +1,58 @@
+@reference "./../../../index.css";
+
+.gamecard {
+  @apply relative flex flex-col gap-5  cursor-pointer;
+}
+
+.gamecard:hover .cardImageContainer {
+  @apply scale-110 shadow-[0px_10px_30px_0_rgba(212,175,55,0.75)];
+}
+
+.promoBadge {
+  @apply absolute bg-linear-to-r from-[#ff8a15] to-[#ff3131] z-100 px-2 py-0.5 rounded-xl top-5 left-5 font-bold transition-all duration-500;
+}
+
+.gamecard:hover .promoBadge {
+  @apply scale-110 -translate-x-5  -translate-y-2;
+}
+
+.cardImageContainer {
+  @apply relative flex items-center justify-center overflow-hidden rounded-2xl w-[360px] h-[160px] transition-all duration-500;
+
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#18181b, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #976301) border-box;
+}
+
+.gameInfoWrapper {
+  @apply flex justify-between;
+}
+
+.gameInfo {
+  @apply flex flex-col;
+}
+
+.gameTitle {
+  @apply text-2xl font-semibold truncate max-w-[200px];
+}
+
+.gameGenres {
+  @apply flex gap-2;
+}
+
+.gameGenres p {
+  @apply text-[16px] font-medium text-gray-300/75;
+}
+
+.gamePrice {
+  @apply flex flex-col items-end justify-around;
+}
+
+.gamePrice span {
+  @apply text-2xl font-montserrat font-semibold text-green-300;
+}
+
+.gamePrice p {
+  @apply text-gray-300/75 font-montserrat line-through;
+}

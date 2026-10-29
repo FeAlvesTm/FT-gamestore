@@ -1,0 +1,9 @@
+@reference "../../index.css";
+
+.layout {
+  @apply min-h-dvh flex flex-col;
+}
+
+.main {
+  @apply flex flex-col flex-1;
+}

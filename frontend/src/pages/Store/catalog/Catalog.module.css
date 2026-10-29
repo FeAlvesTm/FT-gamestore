@@ -1,0 +1,324 @@
+@reference "./../../../index.css";
+
+.catalogPage {
+  @apply flex flex-col py-20 w-full px-20 justify-self-center;
+}
+
+.catalogTitleContainer {
+  @apply flex justify-between items-center h-fit border-b border-white/50 mt-20;
+}
+
+.catalogTitleContainer h1 {
+  @apply border-b border-white  pb-2 pr-5 text-3xl font-montserrat font-bold;
+}
+
+.catalogContainer {
+  @apply grid grid-cols-[350px_1fr] mt-20;
+}
+
+.catalogFiltersContainer {
+  @apply flex flex-col bg-[#22222c] px-4 py-2 rounded-xl;
+}
+
+.catalogFiltersContainer hr {
+  @apply opacity-50;
+}
+
+.promoSwitchContainer {
+  @apply flex items-center justify-between p-4 rounded-xl border border-white/50 font-montserrat font-medium;
+}
+
+.promoSwitchContainer * {
+  cursor: pointer;
+}
+
+.promoSwitch {
+  @apply bg-[#3E4045]! transition-colors duration-200;
+}
+
+.promoSwitch :global(span) {
+  @apply bg-black/75! transition-transform duration-200;
+}
+
+/* Quando estiver ATIVADO, o Base UI injeta o atributo data-checked */
+.promoSwitch[data-checked] {
+  @apply bg-[#D4AF37]!;
+}
+
+.promoSwitch[data-checked] :global(span) {
+  @apply bg-black!;
+}
+
+.filterGroup {
+  @apply flex flex-col pb-5 mt-5;
+}
+
+.filterGroup h3 {
+  @apply text-amber-500 text-xl uppercase font-montserrat font-bold;
+}
+
+.filterItemWrapper {
+  @apply flex flex-col mt-5;
+}
+
+.filterItem {
+  @apply flex items-center justify-start gap-5  font-medium w-fit pr-5 py-1 cursor-pointer;
+}
+
+.filterCheckbox {
+  @apply bg-[#3E4045]  transition-colors duration-200;
+}
+
+.filterCheckbox[data-checked] {
+  @apply bg-[#D4AF37]! border-transparent;
+}
+
+.filterCheckbox[data-checked] svg {
+  @apply text-black!;
+}
+
+.filterItem:has([data-checked]) p {
+  @apply text-[#D4AF37];
+}
+
+.catalogGamesContainer {
+  @apply flex flex-col px-10;
+}
+
+.catalogGamesHeader {
+  @apply flex justify-between items-center gap-5;
+}
+
+/*
+ * Envelope do input de busca.
+ *
+ * `relative` porque o botão de limpar (✕) é posicionado em absoluto
+ * dentro dele. `flex-1` faz o campo ocupar o espaço disponível ao lado
+ * do select de ordenação.
+ */
+.searchWrapper {
+  @apply relative flex-1 flex items-center;
+}
+
+.catalogGamesSearchBar {
+  @apply w-full py-2 border border-gray-600 bg-[#22252a] rounded-md px-4 pr-10 outline-none focus:border-2 focus:border-[#d4af37] transition-all;
+}
+
+.catalogGamesSearchBar::placeholder {
+  @apply text-white font-medium;
+}
+
+/*
+ * Esconde o ✕ nativo do `type="search"`.
+ *
+ * Chrome, Edge e Safari desenham seu próprio botão de limpar em inputs
+ * de busca. Como temos um customizado (`.limparBusca`), sem isso o campo
+ * mostraria DOIS ✕ lado a lado.
+ */
+.catalogGamesSearchBar::-webkit-search-cancel-button,
+.catalogGamesSearchBar::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/*
+ * Botão de limpar a busca.
+ *
+ * Sem ele, o usuário teria que apagar letra por letra. `pr-10` no input
+ * reserva o espaço para não sobrepor o texto digitado.
+ */
+.limparBusca {
+  @apply absolute right-2 flex items-center justify-center w-7 h-7 rounded-full
+         bg-white/10 text-white/70 text-xs cursor-pointer border-none
+         transition-colors hover:bg-white/20 hover:text-white;
+}
+
+/*
+ * O select de ordenação agora usa o componente Select do shadcn (Base UI).
+ * A pele dele (fundo, borda, ouro no hover) fica no próprio
+ * `components/ui/select.tsx` — aqui não há mais CSS de <select> nativo.
+ */
+
+.catalogGamesWrapper {
+  @apply grid grid-cols-3 place-items-center gap-y-10 gap-x-5 mt-10;
+}
+
+/*
+ * O card agora é um <Link> (âncora). Precisa neutralizar o estilo padrão
+ * de link: sem isso o texto fica sublinhado.
+ */
+.gamecard {
+  @apply relative flex flex-col gap-5 cursor-pointer no-underline text-inherit;
+}
+
+.cardImageContainer:hover {
+  @apply scale-110 shadow-[0px_10px_30px_0_rgba(212,175,55,0.75)];
+}
+
+.promoBadge {
+  @apply absolute bg-linear-to-r from-[#ff8a15] to-[#ff3131] z-100 px-2 py-0.5 rounded-md top-5 left-5 font-bold transition-all duration-500;
+}
+
+.cardImageContainer:hover .promoBadge {
+  @apply scale-110 -translate-x-1 -translate-y-1;
+}
+
+.cardImageContainer {
+  @apply relative flex items-center justify-center overflow-hidden rounded-2xl  h-[200px] transition-all duration-500;
+
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#18181b, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #976301) border-box;
+}
+
+.cardImageContainer img {
+  @apply h-full;
+}
+
+/*
+ * Reserva altura para DUAS linhas de texto (título + gêneros), garantindo
+ * que todos os cards da linha tenham a mesma altura — sem isso, um nome
+ * curto deixava o card mais baixo que o vizinho.
+ *
+ * Cálculo: título 1 linha (2rem) + gêneros 1 linha (~1.5rem) = 3.5rem.
+ * Com o título agora em UMA linha, 4.5rem deixava ~1rem de folga visível.
+ */
+.gameInfoWrapper {
+  @apply flex justify-between gap-3;
+  min-height: 3.75rem;
+}
+
+.gameInfo {
+  @apply flex flex-col min-w-0;
+}
+
+/*
+ * Título do card: UMA linha, cortada com "..." a 300px.
+ *
+ * Por que não `-webkit-line-clamp: 1` aqui: o line-clamp depende de
+ * `overflow-wrap: anywhere`, que quebra palavras longas no meio em vez de
+ * mostrar reticências. Para uma linha só, o trio `nowrap + overflow +
+ * text-overflow` é mais previsível — sempre termina em "...".
+ */
+.gameInfo h1 {
+  @apply text-2xl font-semibold;
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gameInfo p {
+  @apply text-[16px] font-medium text-gray-300/75;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gamePrice {
+  @apply flex flex-col items-end justify-around shrink-0;
+  /* Reserva o espaço do preço para o título nunca encostar nele */
+  min-width: 6.5rem;
+}
+
+/* Contagem ao lado do nome do gênero no filtro */
+.filterCount {
+  @apply text-white/40 text-sm font-normal;
+}
+
+/* Texto de lista vazia / carregando dentro dos filtros */
+.filterEmpty {
+  @apply text-white/50 text-sm italic;
+}
+
+.gamePrice span {
+  @apply text-2xl font-montserrat font-semibold;
+}
+
+.gamePrice p {
+  @apply text-gray-300/75 font-montserrat;
+}
+
+.inCartButton {
+  @apply flex items-center justify-center gap-4 text-[#25DE6A] font-semibold border border-[#25DE6A] rounded-md bg-[#172A22] h-12 cursor-pointer transition-all duration-300  hover:-translate-y-1;
+}
+
+.addToCartButton {
+  @apply flex items-center justify-center gap-4 text-[#d4af37] font-semibold border border-[#d4af37] rounded-md  h-12 cursor-pointer transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:bg-[#d4af37] hover:text-black;
+}
+
+/* ============================================================
+ * PAGINAÇÃO DO CATÁLOGO
+ * ============================================================ */
+
+.pagination {
+  @apply flex flex-wrap items-center justify-center gap-2 mt-16 mb-4;
+}
+
+/*
+ * Base compartilhada: número, número ativo e seta têm a mesma ALTURA.
+ * Sem isso os botões "serrilham" e a barra fica torta.
+ */
+.paginationButton,
+.paginationActive,
+.paginationArrow {
+  @apply flex items-center justify-center h-10 rounded-lg
+         font-montserrat font-semibold text-sm border
+         transition-all duration-200 cursor-pointer;
+}
+
+/* Número inativo: discreto, só o contorno */
+.paginationButton {
+  @apply w-10 text-gray-300 border-white/15 bg-transparent
+         hover:border-[#d4af37] hover:text-[#d4af37];
+}
+
+/* Número ativo: preenchido em ouro, texto escuro para contraste */
+.paginationActive {
+  @apply w-10 text-black border-[#d4af37] bg-[#d4af37];
+}
+
+/*
+ * Setas com rótulo: mais largas que os números, com padding horizontal.
+ * `gap-2` separa o ícone do texto.
+ */
+.paginationArrow {
+  @apply gap-2 px-4 text-gray-300 border-white/15 bg-transparent
+         hover:border-[#d4af37] hover:text-[#d4af37];
+}
+
+/*
+ * Primeira/última página: o clique não leva a lugar nenhum.
+ * `pointer-events-none` impede o clique; a opacidade comunica o estado.
+ */
+.paginationArrow:disabled {
+  @apply opacity-25 cursor-not-allowed pointer-events-none;
+}
+
+/* ============================================================
+ * FILTROS — preço e limpar
+ * ============================================================ */
+
+.priceFilterLabel {
+  @apply block mb-3 text-white font-montserrat font-semibold;
+}
+
+/*
+ * Slider de preço. `accent-color` pinta polegar e trilha em navegadores
+ * modernos sem precisar de `::-webkit-slider-thumb` separado.
+ */
+.priceRange {
+  @apply w-full cursor-pointer;
+  accent-color: #d4af37;
+}
+
+.limparFiltros {
+  @apply mt-4 w-full py-2 rounded-md
+         text-[#d4af37] text-sm font-montserrat font-semibold
+         bg-transparent border border-[#d4af37]/50 cursor-pointer
+         transition-colors
+         hover:bg-[#d4af37] hover:text-black hover:border-[#d4af37];
+}

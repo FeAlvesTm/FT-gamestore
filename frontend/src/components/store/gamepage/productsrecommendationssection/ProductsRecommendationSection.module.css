@@ -1,0 +1,25 @@
+@reference "tailwindcss";
+
+.productsRecommendationsSection {
+  @apply relative z-20 w-full  flex justify-center items-center bg-[#16181C]/80;
+}
+
+.productsRecommendations {
+  @apply w-[80%] h-auto flex flex-col  justify-center  py-8;
+}
+
+.productsRecommendationsTitle {
+  @apply w-full flex justify-between h-9 items-center px-20;
+}
+
+.productsRecommendationsTitle h1 {
+  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+}
+
+.productsRecommendationsTitle div {
+  @apply flex-1 border-b h-9 border-[#4C4C4C];
+}
+
+.productsRecommendationsList {
+  @apply w-[90%] self-center grid grid-cols-3 mt-10 gap-10 justify-items-center;
+}
