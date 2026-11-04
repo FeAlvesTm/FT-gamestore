@@ -1,4 +1,4 @@
-@reference "./../../../index.css";
+@reference "../../../../index.css";
 
 .ctaSection {
   @apply w-full flex justify-center items-center mt-30 pb-20 bg-[#16181C];

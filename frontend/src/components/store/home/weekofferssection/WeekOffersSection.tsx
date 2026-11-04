@@ -5,6 +5,7 @@ import {
   type GameOffer,
 } from "../../../../services/gamesService";
 import { WeekOfferGameCard } from "./WeekOfferGamecard";
+import { Placeholder } from "../../../ui/Placeholder";
 
 type Status = "carregando" | "ok" | "erro";
 
@@ -40,9 +41,14 @@ export function WeekOffersSection() {
           <h1 className={classes.weekOffersTitle}>Ofertas Da Semana</h1>
         </div>
 
-        {status === "carregando" && <p className="text-white">Carregando...</p>}
+        {status === "carregando" && (
+          <Placeholder titulo="Carregando ofertas..." carregando />
+        )}
         {status === "erro" && (
-          <p className="text-white">Não foi possível carregar as ofertas.</p>
+          <Placeholder
+            titulo="Não foi possível carregar as ofertas."
+            detalhe="Tente novamente mais tarde"
+          />
         )}
 
         {status === "ok" && (

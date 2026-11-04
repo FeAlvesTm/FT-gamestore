@@ -10,6 +10,7 @@ import {
   ProgressTrack,
   ProgressIndicator,
 } from "../../../ui/Progress";
+import { Placeholder } from "../../../ui/Placeholder";
 
 import {
   Select,
@@ -208,7 +209,7 @@ export function UsersRatingsSection({ gameId }: UsersRatingsSectionProps) {
   if (!resultado || resultado.gameId !== gameId) {
     return (
       <section className={classes.usersRatingsSection}>
-        <p className="text-white p-10">Carregando avaliações...</p>
+        <Placeholder titulo="Carregando avaliações..." carregando />
       </section>
     );
   }
@@ -216,9 +217,10 @@ export function UsersRatingsSection({ gameId }: UsersRatingsSectionProps) {
   if (resultado.situacao === "erro") {
     return (
       <section className={classes.usersRatingsSection}>
-        <p className="text-white p-10">
-          Não foi possível carregar as avaliações dos jogadores.
-        </p>
+        <Placeholder
+          titulo="Não foi possível carregar as avaliações dos jogadores."
+          detalhe="Tente novamente mais tarde"
+        />
       </section>
     );
   }
@@ -241,9 +243,7 @@ export function UsersRatingsSection({ gameId }: UsersRatingsSectionProps) {
               <div></div>
             </div>
           </div>
-          <p className="text-white p-10">
-            Ainda não há avaliações em português para este jogo.
-          </p>
+          <Placeholder titulo="Ainda não há avaliações em português para este jogo." />
         </div>
       </section>
     );

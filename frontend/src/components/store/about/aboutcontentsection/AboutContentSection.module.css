@@ -1,4 +1,4 @@
-@reference "./../../../index.css";
+@reference "../../../../index.css";
 
 .aboutContentSection {
   @apply flex flex-col w-[80%] items-start gap-10;

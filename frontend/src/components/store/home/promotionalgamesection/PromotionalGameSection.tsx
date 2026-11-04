@@ -15,8 +15,11 @@ export function PromotionalGameSection() {
 
     getBestOffers()
       .then((data) => {
+        // `data[0]` pode não existir: o backend devolve [] quando todas as
+        // ofertas foram descartadas (Steam indisponível, sem desconto ativo,
+        // ou bloqueio de rate limit). Sem o `?? null` e sem guarda, ler
+        // `.shortDescription` de undefined quebra o efeito.
         if (ativo) setGame(data[0] ?? null);
-        console.log(data[0].shortDescription);
       })
       .catch((err) => console.error("Erro ao carregar destaque:", err));
 
@@ -57,9 +60,9 @@ export function PromotionalGameSection() {
             }}
           ></p>
           <div className={classes.genresContainer}>
-            {game.genres?.map((genre) => (
-              <span key={genre.id} className={classes.goldButton}>
-                {genre.description}
+            {game.tags?.map((tag) => (
+              <span key={tag.id} className={classes.goldButton}>
+                {tag.description}
               </span>
             ))}
           </div>

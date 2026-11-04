@@ -1,0 +1,83 @@
+@reference "../../../../index.css";
+
+.catalogFiltersContainer {
+  @apply flex flex-col bg-[#22222c] px-4 py-2 rounded-xl;
+}
+
+.catalogFiltersContainer hr {
+  @apply opacity-50;
+}
+
+.promoSwitchContainer {
+  @apply flex items-center justify-between p-4 rounded-xl border border-white/50 font-montserrat font-medium;
+}
+
+.promoSwitchContainer * {
+  cursor: pointer;
+}
+
+.promoSwitch {
+  @apply bg-[#3E4045]! transition-colors duration-200;
+}
+
+.promoSwitch :global(span) {
+  @apply bg-black/75! transition-transform duration-200;
+}
+
+/* Quando estiver ATIVADO, o Base UI injeta o atributo data-checked */
+.promoSwitch[data-checked] {
+  @apply bg-[#D4AF37]!;
+}
+
+.promoSwitch[data-checked] :global(span) {
+  @apply bg-black!;
+}
+
+.filterGroup {
+  @apply flex flex-col pb-5 mt-5;
+}
+
+.filterGroup h3 {
+  @apply text-amber-500 text-xl uppercase font-montserrat font-bold;
+}
+
+.filterItemWrapper {
+  @apply flex flex-col mt-5;
+}
+
+.filterItem {
+  @apply flex items-center justify-start gap-5  font-medium w-fit pr-5 py-1 cursor-pointer;
+}
+
+.filterCheckbox {
+  @apply bg-[#3E4045]  transition-colors duration-200;
+}
+
+.filterCheckbox[data-checked] {
+  @apply bg-[#D4AF37]! border-transparent;
+}
+
+.filterCheckbox[data-checked] svg {
+  @apply text-black!;
+}
+
+.filterItem:has([data-checked]) p {
+  @apply text-[#D4AF37];
+}
+
+.priceFilterLabel {
+  @apply block mb-3 text-white font-montserrat font-semibold;
+}
+
+.priceRange {
+  @apply w-full cursor-pointer;
+  accent-color: #d4af37;
+}
+
+.limparFiltros {
+  @apply mt-4 w-full py-2 rounded-md
+         text-[#d4af37] text-sm font-montserrat font-semibold
+         bg-transparent border border-[#d4af37]/50 cursor-pointer
+         transition-colors
+         hover:bg-[#d4af37] hover:text-black hover:border-[#d4af37];
+}

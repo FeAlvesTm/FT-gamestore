@@ -14,10 +14,10 @@ export function WeekOfferGameCard({ game }: WeekOfferGameCardProps) {
     headerImage,
     initialPrice,
     discountPercent,
-    genres,
+    tags,
   } = game;
 
-  const generosVisiveis = genres.slice(0, 3);
+  const tagsVisiveis = tags.slice(0, 3);
 
   return (
     <Link to={`/games/gamepage/${id}`} className={classes.gamecard}>
@@ -29,8 +29,8 @@ export function WeekOfferGameCard({ game }: WeekOfferGameCardProps) {
         <div className={classes.gameInfo}>
           <h1 className={classes.gameTitle}>{gameName}</h1>
           <div className={classes.gameGenres}>
-            {generosVisiveis.map((genre) => (
-              <p key={genre.id}>{genre.description}</p>
+            {tagsVisiveis.map((tag) => (
+              <p key={tag.id}>{tag.description}</p>
             ))}
           </div>
         </div>

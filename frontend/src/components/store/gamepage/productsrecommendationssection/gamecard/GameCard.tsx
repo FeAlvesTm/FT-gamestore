@@ -16,7 +16,7 @@ export function GameCard({ game }: GameCardProps) {
     trailerUrl,
     initialPrice,
     discountPercent,
-    genres,
+    tags,
   } = game;
 
   const [isHovered, setIsHovered] = useState(false);
@@ -39,7 +39,7 @@ export function GameCard({ game }: GameCardProps) {
     }
   };
 
-  const generosVisiveis = genres.slice(0, 3);
+  const tagsVisiveis = tags.slice(0, 3);
 
   return (
     <Link to={`/games/gamepage/${id}`} className={classes["grid-item"]}>
@@ -72,10 +72,10 @@ export function GameCard({ game }: GameCardProps) {
         <div className={classes.gameInfo}>
           <h1>{gameName}</h1>
           <span>
-            {generosVisiveis.map((genre, index) => (
-              <p key={genre.id}>
-                {genre.description}
-                {index < generosVisiveis.length - 1 && ", "}
+            {tagsVisiveis.map((tag, index) => (
+              <p key={tag.id}>
+                {tag.description}
+                {index < tagsVisiveis.length - 1 && ", "}
               </p>
             ))}
           </span>

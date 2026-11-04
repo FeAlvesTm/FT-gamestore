@@ -1,4 +1,4 @@
-@reference "./../../../index.css";
+@reference "../../../../index.css";
 
 .weekOffersSection {
   @apply flex bg-[#16181C] pb-[20px] mt-20 justify-center;

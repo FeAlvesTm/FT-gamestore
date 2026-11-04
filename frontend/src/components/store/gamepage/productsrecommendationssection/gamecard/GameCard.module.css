@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "../../../../../index.css";
 
 .grid-item {
   @apply relative flex flex-col w-[420px] h-[300px] rounded-[15px] gap-2 cursor-pointer;

@@ -19,7 +19,7 @@ export function GameInfoSection(props: GameDetails) {
     price,
     genres,
     systemRequirements,
-    tags,
+    categories,
     platforms,
     releaseDate,
     publishers,
@@ -29,8 +29,8 @@ export function GameInfoSection(props: GameDetails) {
     discountPercent,
   } = props;
   const [showAll, setShowAll] = useState(false);
-  const visibleTags = showAll ? tags : tags.slice(0, 5);
-  const remainingTags = tags.length - 3;
+  const visibleCategories = showAll ? categories : categories.slice(0, 5);
+  const remainingCategories = categories.length - 3;
 
   /**
    * A descrição pode ser muito mais alta que a coluna da direita
@@ -57,10 +57,10 @@ export function GameInfoSection(props: GameDetails) {
             </div>
 
             <div className={classes.gameRating}>
-              {visibleTags.map((tag, index) => (
+              {visibleCategories.map((cat, index) => (
                 <span>
-                  {tag.description}
-                  {index < visibleTags.length - 1 && ", "}
+                  {cat.description}
+                  {index < visibleCategories.length - 1 && ", "}
                 </span>
               ))}
             </div>
@@ -181,20 +181,20 @@ export function GameInfoSection(props: GameDetails) {
               </div>
 
               <div className={classes.detailItem}>
-                <strong>Tags:</strong>
+                <strong>Categories:</strong>
                 <div className={classes.detailLinks}>
-                  {visibleTags.map((tag, index) => (
-                    <span key={tag.id}>
-                      {tag.description}
-                      {index < visibleTags.length - 1 && ", "}
+                  {visibleCategories.map((cat, index) => (
+                    <span key={cat.id}>
+                      {cat.description}
+                      {index < visibleCategories.length - 1 && ", "}
                     </span>
                   ))}
-                  {!showAll && remainingTags > 0 && (
+                  {!showAll && remainingCategories > 0 && (
                     <button
                       className={classes.remainingTagsButton}
                       onClick={() => setShowAll(true)}
                     >
-                      <span>show {remainingTags} more...</span>
+                      <span>show {remainingCategories} more...</span>
                     </button>
                   )}
                 </div>

@@ -1,9 +1,16 @@
 import { api } from "./api";
 
-export interface Genre {
+/**
+ * Rótulo genérico — serve para tag no catálogo e para gênero na página
+ * do jogo. A forma é a mesma: `{ id, description }`.
+ */
+export interface Tag {
   id: number;
   description: string;
 }
+
+/** @deprecated use `Tag`. Mantido porque `GameDetails` ainda usa. */
+export type Genre = Tag;
 
 export interface Screenshot {
   id: number;
@@ -24,7 +31,8 @@ export interface GameSummary {
   initialPrice: string;
   discountPercent: number;
   trailerUrl: string;
-  genres: Genre[];
+  /** Tags da comunidade Steam. No catálogo vêm do banco; na home, dos gêneros da API. */
+  tags: Tag[];
 }
 
 export interface GameOffer extends GameSummary {
@@ -50,7 +58,9 @@ export interface GameDetails extends GameSummary {
   publishers: string[];
   languages: string[];
   platforms: string[];
-  tags: Genre[];
+  /** Gêneros da Steam (12 fixos) — a página do jogo os exibe separados das tags. */
+  genres: Tag[];
+  categories: Tag[];
 }
 
 export async function getBestGames(): Promise<GameSummary[]> {

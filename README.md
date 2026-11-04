@@ -25,11 +25,27 @@ O frontend sobe em `http://localhost:5173` e a API em `http://localhost:4000`.
 
 ## Scripts
 
-| Comando         | O que faz                                        |
-| --------------- | ------------------------------------------------ |
-| `npm run dev`   | Sobe frontend e backend ao mesmo tempo           |
-| `npm run build` | Compila backend (`dist/`) e frontend (`dist/`)   |
-| `npm start`     | Roda o backend compilado                         |
+| Comando            | O que faz                                       |
+| ------------------ | ----------------------------------------------- |
+| `npm run dev`      | Sobe frontend e backend ao mesmo tempo          |
+| `npm run build`    | Compila backend (`dist/`) e frontend (`dist/`)  |
+| `npm start`        | Roda o backend compilado                        |
+| `npm run catalogo -w backend` | Popula o banco: descobre jogos, busca preço em BRL e gênero |
+
+### `catalogo`
+
+Único script de carga do projeto. Três fases, cada uma pulando o que já está pronto:
+
+1. **Descoberta** — SteamSpy, quais jogos existem (grava preço em USD, marcado como não sincronizado)
+2. **Preço** — `IStoreBrowseService/GetItems` em lote, converte para BRL
+3. **Gênero** — `appdetails`, 10 appids por request com pausa de 1,5s
+
+```bash
+cd backend && npm run catalogo          # roda só o que falta
+cd backend && npm run catalogo -- --force   # refaz a descoberta
+```
+
+Rodar duas vezes não refaz nada. Se a fase 3 for bloqueada pela Steam, espere 2–4h e rode de novo — retoma de onde parou.
 
 ## Variáveis de ambiente
 

@@ -20,16 +20,23 @@ function urlHeader(appid: number): string {
   return `https://cdn.akamai.steamstatic.com/steam/apps/${appid}/header.jpg`;
 }
 
-function parseGeneros(genre: string | null) {
-  if (!genre || genre.trim() === "") return [];
+/**
+ * Converte a string CSV de tags em array de rótulos.
+ *
+ * O banco guarda `"Indie,Adventure,RPG"`. O front espera
+ * `[{ id, description }]`, no mesmo formato que já usava para gênero —
+ * por isso a troca de fonte não muda o contrato da API.
+ */
+function parseTags(tags: string | null) {
+  if (!tags || tags.trim() === "") return [];
 
-  return genre
+  return tags
     .split(",")
     .map((nome, index) => ({
       id: index,
       description: nome.trim(),
     }))
-    .filter((g) => g.description !== "");
+    .filter((t) => t.description !== "");
 }
 
 export async function getCatalog(req: Request, res: Response) {
@@ -52,7 +59,7 @@ export async function getCatalog(req: Request, res: Response) {
       pool.query<{
         appid: number;
         name: string;
-        genre: string | null;
+        tags: string | null;
         positive: number;
         negative: number;
         price_cents: number;
@@ -60,7 +67,7 @@ export async function getCatalog(req: Request, res: Response) {
         discount: number;
         price_synced_at: Date | null;
       }>(
-        `SELECT appid, name, genre, positive, negative,
+        `SELECT appid, name, tags, positive, negative,
                 price_cents, initial_cents, discount, price_synced_at
            FROM games
           ORDER BY positive DESC
@@ -84,7 +91,7 @@ export async function getCatalog(req: Request, res: Response) {
         initialPrice: formatador.format(row.initial_cents / 100),
         discountPercent: row.discount,
         trailerUrl: "",
-        genres: parseGeneros(row.genre),
+        tags: parseTags(row.tags),
         precoSincronizado: sincronizado,
       };
     });

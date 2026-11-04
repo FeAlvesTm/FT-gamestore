@@ -1,4 +1,4 @@
-@reference "./../../../index.css";
+@reference "../../../../index.css";
 
 .gamecard {
   @apply relative flex flex-col gap-5  cursor-pointer;

@@ -1,4 +1,4 @@
-@reference "../../../index.css";
+@reference "../../../../index.css";
 
 .gameBanner {
   @apply fixed top-20 left-0 h-140 w-full overflow-hidden flex justify-center items-center;

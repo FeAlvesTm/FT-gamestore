@@ -1,0 +1,80 @@
+@reference "../../../../index.css";
+
+.catalogGamesWrapper {
+  @apply grid grid-cols-3 place-items-center gap-y-10 gap-x-5 mt-10;
+}
+
+.gamecard {
+  @apply relative flex flex-col gap-5 cursor-pointer no-underline text-inherit;
+}
+
+.cardImageContainer {
+  @apply relative flex items-center justify-center overflow-hidden rounded-2xl  h-[200px] transition-all duration-500;
+
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#18181b, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #976301) border-box;
+}
+
+.cardImageContainer:hover {
+  @apply scale-110 shadow-[0px_10px_30px_0_rgba(212,175,55,0.75)];
+}
+
+.cardImageContainer img {
+  @apply h-full;
+}
+
+.promoBadge {
+  @apply absolute bg-linear-to-r from-[#ff8a15] to-[#ff3131] z-100 px-2 py-0.5 rounded-md top-5 left-5 font-bold transition-all duration-500;
+}
+
+.cardImageContainer:hover .promoBadge {
+  @apply scale-110 -translate-x-1 -translate-y-1;
+}
+
+.gameInfoWrapper {
+  @apply flex justify-between gap-3;
+  min-height: 3.75rem;
+}
+
+.gameInfo {
+  @apply flex flex-col min-w-0;
+}
+
+.gameInfo h1 {
+  @apply text-2xl font-semibold;
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gameInfo p {
+  @apply text-[16px] font-medium text-gray-300/75;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gamePrice {
+  @apply flex flex-col items-end justify-around shrink-0;
+  min-width: 6.5rem;
+}
+
+.gamePrice span {
+  @apply text-2xl font-montserrat font-semibold;
+}
+
+.gamePrice p {
+  @apply text-gray-300/75 font-montserrat;
+}
+
+.inCartButton {
+  @apply flex items-center justify-center gap-4 text-[#25DE6A] font-semibold border border-[#25DE6A] rounded-md bg-[#172A22] h-12 cursor-pointer transition-all duration-300  hover:-translate-y-1;
+}
+
+.addToCartButton {
+  @apply flex items-center justify-center gap-4 text-[#d4af37] font-semibold border border-[#d4af37] rounded-md  h-12 cursor-pointer transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:bg-[#d4af37] hover:text-black;
+}

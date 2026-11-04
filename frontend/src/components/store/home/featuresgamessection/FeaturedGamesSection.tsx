@@ -5,6 +5,7 @@ import {
   type GameSummary,
 } from "../../../../services/gamesService";
 import { GameCard } from "../../gamepage/productsrecommendationssection/gamecard/GameCard";
+import { Placeholder } from "../../../ui/Placeholder";
 
 type Status = "carregando" | "ok" | "erro";
 
@@ -37,9 +38,14 @@ export function FeaturedGamesSection() {
         <h1>Jogos em destaque</h1>
       </div>
 
-      {status === "carregando" && <p className="text-white">Carregando...</p>}
+      {status === "carregando" && (
+        <Placeholder titulo="Carregando destaques..." carregando />
+      )}
       {status === "erro" && (
-        <p className="text-white">Não foi possível carregar os destaques.</p>
+        <Placeholder
+          titulo="Não foi possível carregar os destaques."
+          detalhe="Tente novamente mais tarde"
+        />
       )}
 
       {status === "ok" && (

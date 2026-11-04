@@ -1,4 +1,4 @@
-@reference "./../../../index.css";
+@reference "../../../../index.css";
 
 .storeTeamSection {
   @apply w-full flex justify-center items-center mt-30 pb-20 bg-[#1C1D1F] py-10 border-y border-white/40;

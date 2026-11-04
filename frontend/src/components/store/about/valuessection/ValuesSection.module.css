@@ -1,4 +1,4 @@
-@reference "./../../../index.css";
+@reference "../../../../index.css";
 
 .valuesSection {
   @apply w-full flex justify-center items-center mt-30 pb-20;

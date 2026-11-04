@@ -1,8 +1,17 @@
 import axios from "axios";
 import { Request, Response } from "express";
 import pLimit from "p-limit";
+import { BloqueadoError } from "../services/steamSync.js";
 
 const TTL = 10 * 60 * 1000; // 10 minutos
+
+/**
+ * Timeout das chamadas ao appdetails.
+ *
+ * Sem isso, uma Steam lenta deixa a requisição pendurada indefinidamente —
+ * o navegador só vê "carregando", e não há erro para diagnosticar.
+ */
+const TIMEOUT_STEAM_MS = 20_000;
 
 // Fila global de concorrência: no máximo 4 requisições simultâneas
 // para a Steam, somando todos os endpoints. Evita bloqueio por IP.
@@ -111,7 +120,13 @@ function normalizarRequisitos(pc: unknown): {
   };
 }
 
-/** Busca os detalhes de um jogo na API da Steam. */
+/**
+ * Busca os detalhes de um jogo na API da Steam.
+ *
+ * LANÇA BloqueadoError em 429/403 — o chamador decide o que fazer com isso.
+ * Devolver null nesses casos faria o jogo parecer inexistente, e o sintoma
+ * seria um 404 enganoso em vez de "Steam bloqueou".
+ */
 async function buscarDetalhesSteam(
   appId: string,
 ): Promise<DetalhesSteam | null> {
@@ -119,9 +134,22 @@ async function buscarDetalhesSteam(
     "https://store.steampowered.com/api/appdetails",
     {
       params: { appids: appId, cc: "BR", l: "brazilian" },
+      timeout: TIMEOUT_STEAM_MS,
       headers: { "User-Agent": USER_AGENT_NAVEGADOR },
+      // Não lançar em 4xx: precisamos ler o status para distinguir
+      // "bloqueou" de "jogo não existe".
+      validateStatus: () => true,
     },
   );
+
+  if (response.status === 429 || response.status === 403) {
+    throw new BloqueadoError(response.status);
+  }
+
+  // Soft block: 200 com HTML no lugar do JSON
+  if (typeof response.data !== "object" || response.data === null) {
+    throw new BloqueadoError(response.status);
+  }
 
   const gameInfo = response.data[appId] as
     | { success?: boolean; data?: DetalhesSteam }
@@ -184,7 +212,12 @@ export async function getBestGames(req: Request, res: Response) {
               data.price_overview.initial / 100,
             ),
             discountPercent: data.price_overview.discount_percent,
-            genres: data.genres ?? [],
+            /**
+             * `appdetails` não devolve tags — só gêneros (os 12 fixos da
+             * Steam). Para o front ter um campo só, a home preenche `tags`
+             * com os gêneros. O catálogo, que lê do banco, tem tags reais.
+             */
+            tags: data.genres ?? [],
             trailerUrl: data.movies?.[0]?.hls_h264 ?? "",
           };
         } catch {
@@ -250,7 +283,7 @@ export async function getGameById(req: Request, res: Response) {
       detailedDescription: data.detailed_description ?? "",
       genres: data.genres ?? [],
       systemRequirements: normalizarRequisitos(data.pc_requirements),
-      tags: data.categories ?? [],
+      categories: data.categories ?? [],
       platforms: platformsArray,
       discountPercent: data.price_overview
         ? data.price_overview.discount_percent
@@ -261,6 +294,15 @@ export async function getGameById(req: Request, res: Response) {
       languages: languagesArray,
     });
   } catch (error) {
+    if (error instanceof BloqueadoError) {
+      console.error(
+        `[games] Steam bloqueou o IP (HTTP ${error.status}) ao buscar jogo ${req.params.gameid}`,
+      );
+      return res.status(503).json({
+        erro: "A Steam está bloqueando nossas consultas. Tente em alguns minutos.",
+      });
+    }
+
     console.error("Erro ao buscar jogo:", error);
     return res.status(500).json({ erro: "Erro ao buscar jogo." });
   }
@@ -320,7 +362,7 @@ export async function getBestOffers(req: Request, res: Response) {
               data.price_overview.initial / 100,
             ),
             discountPercent: data.price_overview.discount_percent,
-            genres: data.genres ?? [],
+            tags: data.genres ?? [],
             detailedDescription: data.detailed_description ?? "",
             shortDescription: data.short_description ?? "",
             screenshots: data.screenshots ?? [],
@@ -339,6 +381,20 @@ export async function getBestOffers(req: Request, res: Response) {
     validOffers.sort((a, b) => b.discountPercent - a.discountPercent);
 
     const finalResults = validOffers.slice(0, 15);
+
+    /**
+     * Lista vazia não é erro — mas é sintoma. As três causas possíveis:
+     * Steam bloqueou, nenhuma promoção passou nos filtros, ou o CheapShark
+     * não devolveu nada. O log separa isso; devolver [] em silêncio faria
+     * a home simplesmente não renderizar o destaque, sem pista.
+     */
+    if (finalResults.length === 0) {
+      console.warn(
+        `[games] best-offers vazio: ${candidateAppIds.length} candidatos do ` +
+          `CheapShark, ${uniqueAppIds.length} appids únicos, ` +
+          `0 sobreviveram aos filtros (Steam bloqueada ou sem promoção ativa)`,
+      );
+    }
 
     cacheBestOffers = { dados: finalResults, expira: Date.now() + TTL };
 

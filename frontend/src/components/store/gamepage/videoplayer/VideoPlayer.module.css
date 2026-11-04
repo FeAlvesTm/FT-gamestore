@@ -1,4 +1,5 @@
 @reference "tailwindcss";
+@reference "../../../../index.css";
 
 /* ==========================================
    ANIMAÇÃO DE ENTRADA SUAVE (FADE + SCALE)

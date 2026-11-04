@@ -1,4 +1,4 @@
-@reference "../../../../index.css";
+@reference "../../../../../index.css";
 .selo {
   display: flex;
   flex-direction: column;

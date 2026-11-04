@@ -7,9 +7,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "crawl": "tsx src/scripts/crawl.ts",
-    "enrich-genres": "tsx src/scripts/enrichGenres.ts",
-    "enrich-genres:steamspy": "tsx src/scripts/enrichGenresSteamSpy.ts"
+    "catalogo": "tsx src/scripts/catalogo.ts"
   },
   "dependencies": {
     "@google/genai": "^2.29.0",

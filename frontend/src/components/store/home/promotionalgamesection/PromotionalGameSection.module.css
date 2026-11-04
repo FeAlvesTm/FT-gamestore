@@ -1,4 +1,4 @@
-@reference "./../../../index.css";
+@reference "../../../../index.css";
 
 .promotionalGameSection {
   @apply flex flex-col pt-20 w-full bg-[#16181c];

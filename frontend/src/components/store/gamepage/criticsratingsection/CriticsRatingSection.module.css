@@ -1,4 +1,4 @@
-@reference "../../../index.css";
+@reference "../../../../index.css";
 
 .criticsRatingSection {
   @apply relative z-20 w-full  flex justify-center items-center bg-[#16181C]/80;

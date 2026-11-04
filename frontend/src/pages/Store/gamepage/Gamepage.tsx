@@ -9,6 +9,7 @@ import { UsersRatingsSection } from "../../../components/store/gamepage/usersRat
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { getGameById, type GameDetails } from "../../../services/gamesService";
+import { Placeholder } from "../../../components/ui/Placeholder";
 
 /**
  * Resultado da última busca, guardando junto o `gameid` que o produziu.
@@ -52,7 +53,13 @@ export function GamePage() {
   if (!resultado || resultado.gameid !== gameid) {
     return (
       <Layout>
-        <p className="text-white p-10">Carregando dados do jogo...</p>
+        <div className="w-full px-20 pt-40">
+          <Placeholder
+            titulo="Carregando dados do jogo..."
+            carregando
+            className="min-h-[600px]"
+          />
+        </div>
       </Layout>
     );
   }
@@ -60,9 +67,13 @@ export function GamePage() {
   if (resultado.situacao === "erro") {
     return (
       <Layout>
-        <p className="text-white p-10">
-          Não foi possível carregar este jogo. Verifique o ID na URL.
-        </p>
+        <div className="w-full px-20 pt-40">
+          <Placeholder
+            titulo="Não foi possível carregar este jogo."
+            detalhe="Verifique o ID na URL"
+            className="min-h-[600px]"
+          />
+        </div>
       </Layout>
     );
   }

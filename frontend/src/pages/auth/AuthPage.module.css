@@ -41,8 +41,6 @@
   transition: transform 0.6s ease-in-out;
 }
 
-.signupContainer,
-.signinContainer,
 .messageLogin,
 .messageCadastro {
   @apply flex h-full shrink-0 flex-1;
@@ -64,11 +62,6 @@
   transform: translateX(-50%);
 }
 
-.signupContainer,
-.signinContainer {
-  @apply items-center justify-center bg-[#1B1E25] px-6 md:px-12;
-}
-
 .messageLogin,
 .messageCadastro {
   @apply flex-col items-center justify-center px-8 text-center md:px-12;
@@ -79,14 +72,6 @@
       transparent 48%
     ),
     linear-gradient(135deg, #976301 0%, #d4af37 55%, #f5de93 100%);
-}
-
-.authTitle {
-  @apply font-montserrat text-2xl font-semibold leading-tight text-white md:text-3xl;
-}
-
-.authSubtitle {
-  @apply mt-2 text-sm font-medium text-gray-300;
 }
 
 .messagesTitle {
@@ -102,86 +87,4 @@
   @apply mb-6 font-montserrat text-xs font-semibold uppercase;
   letter-spacing: 0.28em;
   color: rgba(26, 18, 6, 0.6);
-}
-
-.authForm {
-  @apply flex w-full max-w-[340px] flex-col gap-3;
-}
-
-.authField {
-  @apply flex flex-col gap-1 text-left;
-}
-
-.authLabel {
-  @apply text-xs font-medium uppercase tracking-wider text-gray-400;
-}
-
-.authInput {
-  @apply h-11 w-full rounded-lg border-2 border-gray-600 bg-[#272C37]
-         px-4 text-sm text-white outline-none transition-colors;
-}
-
-.authInput::placeholder {
-  @apply text-gray-500;
-}
-
-.authInput:focus {
-  @apply border-[#d4af37] bg-[#2E3440];
-}
-
-.btnPrimary {
-  @apply mt-1 h-11 w-full rounded-md bg-[#d4af37] text-sm font-semibold
-         uppercase tracking-wider text-black transition-all duration-200 hover:cursor-pointer;
-}
-
-.btnPrimary:hover:not(:disabled) {
-  @apply scale-[1.02] bg-[#f5de93];
-}
-
-.btnPrimary:disabled {
-  @apply cursor-not-allowed opacity-60;
-}
-
-.btnLink {
-  @apply mt-4 text-sm text-gray-400 transition-colors;
-}
-
-.btnLink:hover {
-  @apply text-[#d4af37] cursor-pointer scale-120 transition-all duration-300;
-}
-
-.formErro {
-  @apply text-xs;
-  color: #ff6b6b;
-  min-height: 16px;
-}
-
-@media (max-width: 768px) {
-  .authContainer {
-    @apply max-w-none;
-    min-height: unset;
-  }
-
-  .formsContainer,
-  .messagesContainer {
-    @apply relative w-full;
-    transform: none;
-  }
-
-  .signupContainer,
-  .signinContainer,
-  .messageLogin,
-  .messageCadastro {
-    @apply w-full;
-    min-height: 420px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .formsContainer,
-  .messagesContainer,
-  .formsSlider,
-  .messagesSlider {
-    transition: none;
-  }
 }

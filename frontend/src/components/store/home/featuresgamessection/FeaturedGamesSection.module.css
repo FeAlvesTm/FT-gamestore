@@ -1,4 +1,4 @@
-@reference "./../../../index.css";
+@reference "../../../../index.css";
 
 .featuredGamesSection {
   @apply flex flex-col w-[75%] mx-auto pb-[50px] gap-10;
