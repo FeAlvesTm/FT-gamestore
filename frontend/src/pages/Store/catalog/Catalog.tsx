@@ -12,6 +12,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { janelaDePaginas, ordenarJogos } from "./catalogUtils";
 import { useCatalogGames } from "./useCatalogGames";
 import { useCatalogFilters } from "./useCatalogFilters";
+import { useAdicionarAoCarrinho } from "@/hooks/useAdicionarAoCarrinho";
+import { useCart } from "@/context/useCart";
 import type { Ordem } from "./catalogTypes";
 
 import { GamesWrapper } from "@/components/store/catalog/gamesWrapper/GamesWrapper";
@@ -36,8 +38,8 @@ export function Catalog() {
   const [pagina, setPagina] = useState(1);
 
   // --- carrinho (não é filtro nem paginação) ---
-  const [carrinho, setCarrinho] = useState<number[]>([]);
-
+  const { items } = useCart();
+  const adicionarAoCarrinho = useAdicionarAoCarrinho();
   // --- filtros ---
   const {
     filtros,
@@ -64,11 +66,6 @@ export function Catalog() {
   const jogosDaPagina = ordenados.slice(inicio, inicio + POR_PAGINA);
 
   // --- ações ---
-  const alternarCarrinho = (id: number) => {
-    setCarrinho((atual) =>
-      atual.includes(id) ? atual.filter((x) => x !== id) : [...atual, id],
-    );
-  };
 
   const irParaPagina = (nova: number) => {
     setPagina(nova);
@@ -178,8 +175,8 @@ export function Catalog() {
               <>
                 <GamesWrapper
                   jogosDaPagina={jogosDaPagina}
-                  carrinho={carrinho}
-                  alternarCarrinho={alternarCarrinho}
+                  carrinho={items.map((i) => i.id)}
+                  alternarCarrinho={adicionarAoCarrinho}
                 />
 
                 {totalPaginas > 1 && (

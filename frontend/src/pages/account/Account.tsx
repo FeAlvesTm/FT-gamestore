@@ -1,8 +1,7 @@
-import { useState, useEffect, type ReactNode } from "react";
 import { Layout } from "../layout/Layout";
 import classes from "./Account.module.css";
-import { getUser, logout, type User } from "@/services/authService";
-import { useNavigate } from "react-router";
+import { useState, type ReactNode } from "react";
+import { useUser } from "@/context/useUser";
 
 type Aba = "visao" | "biblioteca" | "pedidos";
 
@@ -102,22 +101,7 @@ function EstadoVazio({
 
 export function Account() {
   const [aba, setAba] = useState<Aba>("visao");
-  const [user, setUser] = useState<User | null>(null);
-  const navigate = useNavigate();
-
-  const sair = async () => {
-    try {
-      await logout();
-    } finally {
-      navigate("/login");
-    }
-  };
-
-  useEffect(() => {
-    getUser()
-      .then(setUser)
-      .catch(() => setUser(null));
-  }, []);
+  const { user, sair } = useUser();
 
   return (
     <Layout>

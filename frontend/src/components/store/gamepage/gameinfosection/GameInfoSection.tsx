@@ -6,6 +6,8 @@ import React from "react";
 import { useState } from "react";
 import DOMPurify from "dompurify";
 import type { GameDetails } from "../../../../services/gamesService.ts";
+import { useCart } from "@/context/useCart";
+import { useAdicionarAoCarrinho } from "@/hooks/useAdicionarAoCarrinho";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -31,6 +33,10 @@ export function GameInfoSection(props: GameDetails) {
   const [showAll, setShowAll] = useState(false);
   const visibleCategories = showAll ? categories : categories.slice(0, 5);
   const remainingCategories = categories.length - 3;
+
+  const { verify } = useCart();
+  const adicionarAoCarrinho = useAdicionarAoCarrinho();
+  const noCarrinho = verify(id);
 
   /**
    * A descrição pode ser muito mais alta que a coluna da direita
@@ -92,8 +98,14 @@ export function GameInfoSection(props: GameDetails) {
               <span className={classes.price}>Por {price}</span>
             )}
 
-            <button className={classes.addToCartButton}>
-              Adicionar ao carrinho
+            <button
+              type="button"
+              onClick={() => adicionarAoCarrinho(props)}
+              className={`${classes.addToCartButton} ${
+                noCarrinho ? classes.inCartButton : ""
+              }`}
+            >
+              {noCarrinho ? "No carrinho" : "Adicionar ao carrinho"}
             </button>
           </div>
 

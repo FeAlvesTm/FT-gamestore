@@ -2,11 +2,12 @@ import classes from "./GamesWrapper.module.css";
 import { Link } from "react-router";
 import { Check, ShoppingCart } from "lucide-react";
 import type { GameSummary } from "../../../../services/gamesService";
+import { useUser } from "@/context/useUser";
 
 interface GamesWrapperProps {
   jogosDaPagina: GameSummary[];
   carrinho: number[];
-  alternarCarrinho: (id: number) => void;
+  alternarCarrinho: (jogo: GameSummary) => void;
 }
 
 export function GamesWrapper({
@@ -14,6 +15,8 @@ export function GamesWrapper({
   carrinho,
   alternarCarrinho,
 }: GamesWrapperProps) {
+  const { user } = useUser();
+
   return (
     <div className={classes.catalogGamesWrapper}>
       {jogosDaPagina.map((jogo) => {
@@ -54,13 +57,19 @@ export function GamesWrapper({
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                alternarCarrinho(jogo.id);
+                alternarCarrinho(jogo);
               }}
               className={
-                noCarrinho ? classes.inCartButton : classes.addToCartButton
+                !user
+                  ? classes.addToCartButton
+                  : noCarrinho
+                    ? classes.inCartButton
+                    : classes.addToCartButton
               }
             >
-              {noCarrinho ? (
+              {!user ? (
+                <>Entre para comprar</>
+              ) : noCarrinho ? (
                 <>
                   <Check /> No carrinho
                 </>

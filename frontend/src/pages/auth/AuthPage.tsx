@@ -1,9 +1,9 @@
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate, Navigate } from "react-router";
 import { Layout } from "../layout/Layout";
 import classes from "./AuthPage.module.css";
 import { useState, type FormEvent } from "react";
 import axios from "axios";
-import { login, register } from "../../services/authService";
+import { useUser } from "@/context/useUser";
 
 import { SignupForm, SigninForm } from "@/components/auth/AuthForms";
 
@@ -12,6 +12,7 @@ export type Modo = "login" | "cadastro";
 export function AuthPage() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, carregando: verificandoSessao, entrar, cadastrar } = useUser();
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [signupName, setSignupName] = useState<string>("");
@@ -27,9 +28,9 @@ export function AuthPage() {
 
     try {
       if (modo === "cadastro") {
-        await register(signupName, signupEmail, signupPassword);
+        await cadastrar(signupName, signupEmail, signupPassword);
       } else {
-        await login(email, password);
+        await entrar(email, password);
       }
       navigate("/account");
     } catch (error) {
@@ -54,6 +55,10 @@ export function AuthPage() {
       navigate(rota, { replace: true });
     }
   };
+
+  if (verificandoSessao) return null;
+
+  if (user) return <Navigate to="/account" replace />;
 
   return (
     <Layout>

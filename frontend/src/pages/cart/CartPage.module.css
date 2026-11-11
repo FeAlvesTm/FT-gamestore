@@ -1,0 +1,103 @@
+@reference "../../index.css";
+
+.cartPage {
+  @apply flex flex-col w-full px-20 py-30;
+}
+
+.titulo {
+  @apply flex items-center justify-between h-fit border-b border-white/50;
+}
+
+.titulo h1 {
+  @apply border-b border-white pb-2 pr-5 font-montserrat text-3xl font-bold;
+}
+
+.titulo p {
+  @apply text-sm text-white/60;
+}
+
+.conteudo {
+  @apply mt-12 grid grid-cols-[1fr_360px] items-start gap-10;
+}
+
+.lista {
+  @apply flex flex-col gap-4;
+}
+
+.item {
+  @apply flex items-center gap-5 rounded-xl bg-[#22222c] p-4;
+}
+
+.item img {
+  @apply h-20 w-36 shrink-0 rounded-lg object-cover;
+}
+
+.info {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+.info h2 {
+  @apply truncate font-montserrat text-lg font-semibold text-white;
+}
+
+.info p {
+  @apply text-sm text-white/50;
+}
+
+.precos {
+  @apply flex flex-col items-end gap-1;
+}
+
+.precoOriginal {
+  @apply font-montserrat text-sm text-white/40 line-through;
+}
+
+.preco {
+  @apply font-montserrat text-xl font-bold text-[#d4af37];
+}
+
+.remover {
+  @apply flex items-center justify-center w-9 h-9 rounded-full bg-transparent
+         text-white/40 cursor-pointer border-none transition-colors
+         hover:bg-[#ff3131]/15 hover:text-[#ff6b6b];
+}
+
+.resumo {
+  @apply flex flex-col gap-5 rounded-xl bg-[#22222c] p-6;
+}
+
+.resumoTitulo {
+  @apply font-montserrat text-lg font-bold text-white;
+}
+
+.linha {
+  @apply flex items-center justify-between text-sm text-white/60;
+}
+
+.linhaTotal {
+  @apply flex items-center justify-between border-t border-white/10 pt-4 font-montserrat;
+}
+
+.linhaTotal span {
+  @apply text-sm uppercase tracking-wider text-white/60;
+}
+
+.linhaTotal strong {
+  @apply text-3xl font-bold text-[#d4af37];
+}
+
+.finalizar {
+  @apply flex items-center justify-center w-full rounded-md bg-[#d4af37] py-3
+         font-montserrat text-sm font-bold uppercase tracking-wider text-black
+         cursor-not-allowed opacity-50;
+}
+
+.aviso {
+  @apply text-center text-xs text-white/40;
+}
+
+.limpar {
+  @apply rounded-md border border-white/20 bg-transparent py-2
+         font-montserrat text-xs font-semibold uppercase tracking-wider text-white/60
+         cursor-pointer transition-colors hover:border-[#ff6b6b] hover:text-[#ff6b6b];
+}

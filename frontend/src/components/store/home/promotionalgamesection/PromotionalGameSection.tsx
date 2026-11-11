@@ -6,9 +6,13 @@ import {
   type GameOffer,
 } from "../../../../services/gamesService";
 import DOMPurify from "dompurify";
+import { useCart } from "@/context/useCart";
+import { useAdicionarAoCarrinho } from "@/hooks/useAdicionarAoCarrinho";
 
 export function PromotionalGameSection() {
   const [game, setGame] = useState<GameOffer | null>(null);
+  const { verify } = useCart();
+  const adicionarAoCarrinho = useAdicionarAoCarrinho();
 
   useEffect(() => {
     let ativo = true;
@@ -31,6 +35,8 @@ export function PromotionalGameSection() {
   // Sem jogo carregado não há como montar a URL: renderizar agora
   // geraria uma requisição para ".../apps/undefined/library_hero_2x.jpg"
   if (!game) return null;
+
+  const noCarrinho = verify(game.id);
 
   const imgUrl2x = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.id}/library_hero_2x.jpg`;
   const imgUrlFallback = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.id}/library_hero.jpg`;
@@ -73,8 +79,12 @@ export function PromotionalGameSection() {
               </span>
               <span className={classes.price}>Por {game.price}</span>
             </div>
-            <button className={classes.addToCartButton} type="button">
-              Adicionar ao carrinho
+            <button
+              type="button"
+              onClick={() => adicionarAoCarrinho(game)}
+              className={classes.addToCartButton}
+            >
+              {noCarrinho ? "No carrinho" : "Adicionar ao carrinho"}
             </button>
             <Link
               to={`/games/gamepage/${game.id}`}

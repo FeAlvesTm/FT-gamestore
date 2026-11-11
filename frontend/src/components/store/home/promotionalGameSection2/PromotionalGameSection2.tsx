@@ -1,6 +1,25 @@
 import classes from "./PromotionalGameSection2.module.css";
+import type { GameSummary } from "@/services/gamesService";
+import { useCart } from "@/context/useCart";
+import { useAdicionarAoCarrinho } from "@/hooks/useAdicionarAoCarrinho";
+
+const DESTAQUE: GameSummary = {
+  id: 2322010,
+  gameName: "God of War Ragnarök",
+  headerImage:
+    "https://cdn.akamai.steamstatic.com/steam/apps/2322010/header.jpg",
+  price: "R$ 299,99",
+  initialPrice: "R$ 299,99",
+  discountPercent: 0,
+  trailerUrl: "",
+  tags: [],
+};
 
 export function PromotionalGameSection2() {
+  const { verify } = useCart();
+  const adicionarAoCarrinho = useAdicionarAoCarrinho();
+  const noCarrinho = verify(DESTAQUE.id);
+
   return (
     <section className={classes.promotionalGameSection2}>
       <div className={classes.promotionalBannerContainer2}>
@@ -18,7 +37,13 @@ export function PromotionalGameSection2() {
             Atreus devem escolher entre a própria segurança e o destino dos
             mundos.
           </p>
-          <a className={classes.addToCartButton}>Comprar por R$ 299,99</a>
+          <button
+            type="button"
+            onClick={() => adicionarAoCarrinho(DESTAQUE)}
+            className={classes.addToCartButton}
+          >
+            {noCarrinho ? "No carrinho" : "Comprar por R$ 299,99"}
+          </button>
         </div>
       </div>
     </section>
