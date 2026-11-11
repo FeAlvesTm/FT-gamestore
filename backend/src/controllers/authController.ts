@@ -54,7 +54,10 @@ export async function signup(req: Request, res: Response) {
       maxAge: 30 * 24 * 60 * 60 * 1000,
     });
 
-    return res.status(201).json({ ok: true });
+    return res.status(201).json({
+      ok: true,
+      user: { id: novo.id, name: novo.name, email: novo.email },
+    });
   } catch (erro) {
     console.error("[auth] falha no cadastro:", erro);
     return res.status(500).json({ error: "Não foi possível criar a conta." });
@@ -105,7 +108,10 @@ export async function login(req: Request, res: Response) {
       maxAge: 30 * 24 * 60 * 60 * 1000,
     });
 
-    return res.json({ ok: true });
+    return res.json({
+      ok: true,
+      user: { id: usuario.id, name: usuario.name, email: usuario.email },
+    });
   } catch (erro) {
     console.error("[auth] falha no login:", erro);
     return res.status(500).json({ error: "Não foi possível entrar." });

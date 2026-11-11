@@ -1,7 +1,7 @@
 import type { Filtros, Ordem } from "./catalogTypes";
 import { PRECO_MAX, MAX_TAGS_NA_SIDEBAR } from "./catalogTypes";
 import type { GameSummary } from "../../../services/gamesService";
-
+import { precoNumerico } from "@/lib/preco";
 /** Tags com menos jogos que isto não entram na sidebar. */
 const MIN_JOGOS_POR_TAG = 3;
 
@@ -11,12 +11,6 @@ export function normalizar(texto: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
-}
-
-export function precoNumerico(precoFormatado: string): number {
-  const digitos = precoFormatado.replace(/\D/g, "");
-  const valor = Number(digitos) / 100;
-  return Number.isFinite(valor) ? valor : 0;
 }
 
 export interface TagDisponivel {

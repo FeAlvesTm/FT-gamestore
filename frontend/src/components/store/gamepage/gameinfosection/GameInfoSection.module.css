@@ -113,6 +113,11 @@
   @apply absolute inset-0.5 rounded-full bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
 }
 
+.inCartButton::after {
+  content: "";
+  @apply absolute inset-0.5 rounded-full bg-linear-to-r from-[#25DE6A] to-[#058147] -z-10 pointer-events-none;
+}
+
 .gameDescriptionSection {
   @apply mt-10 grid grid-cols-[3fr_2fr] gap-20;
 }

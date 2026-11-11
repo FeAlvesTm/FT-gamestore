@@ -1,15 +1,16 @@
 import classes from "./Header.module.css";
 import { useLocation, Link, useNavigate } from "react-router";
 import { useState, type FormEvent } from "react";
+import { useUser } from "@/context/useUser";
+import { CartBadge } from "./CartBadge";
 
 export function Header() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, carregando, sair } = useUser();
 
   const isAuthPage =
     location.pathname === "/login" || location.pathname === "/register";
-
-  const isAccountPage = location.pathname === "/account";
 
   const estaNoCatalogo = location.pathname === "/catalog";
 
@@ -85,7 +86,7 @@ export function Header() {
               </button>
             </form>
           )}
-          {!isAccountPage && (
+          {!carregando && !user && (
             <>
               <Link to="/login" className={classes.loginButton}>
                 Entrar
@@ -93,6 +94,22 @@ export function Header() {
               <Link to="/register" className={classes.registerButton}>
                 Criar Conta
               </Link>
+            </>
+          )}
+
+          {user && (
+            <>
+              <CartBadge />
+              <Link to="/account" className={classes.loginButton}>
+                {user.name.split(" ")[0]}
+              </Link>
+              <button
+                type="button"
+                onClick={sair}
+                className={classes.registerButton}
+              >
+                Sair
+              </button>
             </>
           )}
         </div>
