@@ -3,10 +3,11 @@ import express from "express";
 import cors from "cors";
 import { env } from "./config/env.js";
 import { gamesRouter } from "./routes/gamesRouter.js";
+import { authRouter } from "./routes/authRouter.js";
+import { ordersRouter } from "./routes/ordersRouter.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import { testarConexao } from "./pool.js";
 import { verificarSchema } from "./services/steamSync.js";
-import { authRouter } from "./routes/authRouter.js";
 import cookieParser from "cookie-parser";
 
 const app = express();
@@ -21,6 +22,7 @@ app.get("/", (req, res) => {
 
 app.use("/games", gamesRouter);
 app.use("/auth", authRouter);
+app.use("/orders", ordersRouter);
 app.use(errorHandler);
 
 async function iniciar() {

@@ -204,7 +204,7 @@ export async function getBestGames(req: Request, res: Response) {
           if (!data.price_overview) return null;
 
           return {
-            id: appId,
+            id: Number(appId),
             gameName: data.name,
             headerImage: data.header_image,
             price: formatarParaReal.format(data.price_overview.final / 100),
@@ -354,7 +354,7 @@ export async function getBestOffers(req: Request, res: Response) {
           if (totalAvaliacoes < 10000) return null;
 
           return {
-            id: appId,
+            id: Number(appId),
             gameName: data.name,
             headerImage: data.header_image,
             price: formatarParaReal.format(data.price_overview.final / 100),

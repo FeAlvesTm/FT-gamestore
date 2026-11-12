@@ -5,8 +5,28 @@ import { Layout } from "../layout/Layout";
 import { useCart } from "@/context/useCart";
 import { formatarBRL } from "@/lib/preco";
 import { Placeholder } from "@/components/ui/Placeholder";
+import { useState } from "react";
+import { createCheckout } from "../../services/checkoutService";
 
 export function CartPage() {
+  const [sending, setSending] = useState(false);
+  const [errorCheckout, setErrorCheckout] = useState("");
+
+  const checkout = async () => {
+    setSending(true);
+    setErrorCheckout("");
+
+    try {
+      const { checkoutUrl } = await createCheckout(
+        items.map((i) => ({ id: i.id, gameName: i.gameName, price: i.price })),
+      );
+      window.location.assign(checkoutUrl);
+    } catch {
+      setErrorCheckout("Não foi possível iniciar o pagamento.");
+      setSending(false);
+    }
+  };
+
   const { items, total, quantity, removeGame, clean } = useCart();
 
   const economia = items.reduce(
@@ -106,11 +126,18 @@ export function CartPage() {
                 <strong>{formatarBRL(total)}</strong>
               </div>
 
-              <button type="button" disabled className={classes.finalizar}>
-                Finalizar compra
+              <button
+                type="button"
+                onClick={checkout}
+                disabled={sending}
+                className={classes.finalizar}
+              >
+                {sending ? "Abrindo pagamento..." : "Finalizar compra"}
               </button>
 
-              <p className={classes.aviso}>Checkout em implementação</p>
+              {errorCheckout && (
+                <p className={classes.aviso}>{errorCheckout}</p>
+              )}
 
               <button type="button" onClick={clean} className={classes.limpar}>
                 Esvaziar carrinho

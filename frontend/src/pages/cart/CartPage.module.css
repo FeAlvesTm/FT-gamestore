@@ -88,8 +88,7 @@
 
 .finalizar {
   @apply flex items-center justify-center w-full rounded-md bg-[#d4af37] py-3
-         font-montserrat text-sm font-bold uppercase tracking-wider text-black
-         cursor-not-allowed opacity-50;
+         font-montserrat text-sm font-bold uppercase tracking-wider text-black cursor-pointer;
 }
 
 .aviso {
