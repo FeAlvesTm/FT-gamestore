@@ -1,5 +1,5 @@
 import express from "express";
-import * as checkoutController from "../controllers/checkoutControler.js";
+import * as checkoutController from "../controllers/ordersController.js";
 import { requireAuth } from "../middlewares/requireAuth.js";
 
 export const ordersRouter = express.Router();
