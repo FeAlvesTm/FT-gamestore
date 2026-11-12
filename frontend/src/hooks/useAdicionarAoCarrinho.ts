@@ -4,11 +4,13 @@ import { useUser } from "@/context/useUser";
 import { useCart } from "@/context/useCart";
 
 export function useAdicionarAoCarrinho() {
-  const { user } = useUser();
+  const { user, carregando } = useUser();
   const { switchGame } = useCart();
   const navigate = useNavigate();
 
   return (game: GameSummary) => {
+    if (carregando) return;
+
     if (!user) {
       navigate("/login");
       return;

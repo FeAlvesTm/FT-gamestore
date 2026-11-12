@@ -17,6 +17,6 @@ export const env = {
   JWT_SECRET: obrigatoria("JWT_SECRET"),
   STEAM_API_KEY: process.env.STEAM_API_KEY ?? "",
   DATABASE_URL: obrigatoria("DATABASE_URL"),
-
+  MP_ACCESS_TOKEN: obrigatoria("MP_ACCESS_TOKEN"),
   SYNC_SECRET: process.env.SYNC_SECRET ?? "",
 } as const;

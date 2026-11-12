@@ -39,7 +39,7 @@ function readCart(userId: number | undefined): CartItem[] {
 
 function toCartItem(game: GameSummary): CartItem {
   return {
-    id: game.id,
+    id: Number(game.id),
     gameName: game.gameName,
     headerImage: game.headerImage,
     price: precoNumerico(game.price),
@@ -64,22 +64,25 @@ function InternCartProvider({
   }, [items, userId]);
 
   const removeGame = (id: number) => {
-    setItems((atual) => atual.filter((i) => i.id !== id));
+    setItems((atual) => atual.filter((i) => i.id !== Number(id)));
   };
 
   const addGame = (game: GameSummary) => {
     if (!userId) return;
+
+    const id = Number(game.id);
+
     setItems((atual) =>
-      atual.some((i) => i.id === game.id)
-        ? atual
-        : [...atual, toCartItem(game)],
+      atual.some((i) => i.id === id) ? atual : [...atual, toCartItem(game)],
     );
     setCartActive(true);
   };
 
   const switchGame = (game: GameSummary) => {
-    if (items.some((i) => i.id === game.id)) {
-      removeGame(game.id);
+    const id = Number(game.id);
+
+    if (items.some((i) => i.id === id)) {
+      removeGame(id);
       return;
     }
 
@@ -90,7 +93,7 @@ function InternCartProvider({
     setItems([]);
   };
 
-  const verify = (id: number) => items.some((i) => i.id === id);
+  const verify = (id: number) => items.some((i) => i.id === Number(id));
 
   const total = items.reduce((soma, item) => soma + item.price, 0);
 
