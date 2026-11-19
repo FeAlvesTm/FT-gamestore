@@ -1,13 +1,28 @@
 @reference "./../../index.css";
 
 .footer {
-  @apply relative w-full bg-[#121316] text-white pt-16 pb-8 border-t border-white/10 z-50;
+  @apply relative w-auto bg-[#121316] text-white
+  pt-10 pb-8 border-t border-white/10 z-50;
 }
 
 .footerContainer {
-  @apply grid grid-cols-[500px_repeat(3,1fr)] gap-12 w-[75%] mx-auto items-start;
+  @apply grid grid-cols-1
+  gap-8 w-full max-w-[1200px]
+  px-4 mx-auto items-start;
 }
 
+@media (min-width: 640px) {
+  .footerContainer {
+    @apply grid-cols-2 px-6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footerContainer {
+    @apply grid-cols-[500px_repeat(3,minmax(0,1fr))]
+    gap-12 px-8;
+  }
+}
 .storeTitle {
   @apply flex items-start gap-2 text-2xl font-semibold font-montserrat text-left w-50;
 }

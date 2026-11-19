@@ -1,11 +1,13 @@
 @reference "../../../../index.css";
-
 .promotionalGameSection2 {
-  @apply flex bg-[#16181C] pb-[20px] mt-20 justify-center;
+  @apply flex justify-center bg-[#16181C]
+  mt-12 pb-5 px-4 sm:mt-20 sm:px-6;
 }
 
 .promotionalBannerContainer2 {
-  @apply relative w-[75%] h-[500px] rounded-3xl overflow-hidden;
+  @apply relative w-full max-w-[1200px]
+  min-h-[480px] rounded-3xl overflow-hidden;
+
   border: 3px solid transparent;
   background:
     linear-gradient(#18181b, #18181b) padding-box,
@@ -13,23 +15,82 @@
 }
 
 .bannerImage2 {
-  @apply absolute h-full brightness-50;
+  @apply absolute inset-0 w-full h-full object-cover brightness-50;
 }
 
 .bannerInfo {
-  @apply relative flex flex-col py-20 items-start pl-20 z-20 w-[50%] h-full justify-around text-black;
+  @apply relative z-20 flex flex-col
+  items-start justify-center gap-5
+  w-full min-h-[480px] p-6
+  text-black
+  sm:w-[70%] sm:p-10
+  lg:w-[60%] lg:py-16 lg:pl-16;
 }
 
 .bannerInfo h2 {
-  @apply text-2xl font-extrabold font-montserrat uppercase  bg-linear-to-r from-[#f5de93] via-[#ffdf00] to-[#d4af37] bg-clip-text text-transparent;
+  @apply text-lg font-extrabold font-montserrat uppercase
+  bg-linear-to-r from-[#f5de93] via-[#ffdf00] to-[#d4af37]
+  bg-clip-text text-transparent
+  sm:text-2xl;
 }
 
 .bannerInfo h1 {
-  @apply text-6xl max-w-2xl text-white font-semibold font-montserrat;
+  @apply text-3xl max-w-2xl text-white
+  font-semibold font-montserrat
+  sm:text-4xl lg:text-6xl;
 }
 
 .bannerInfo p {
-  @apply text-[16px] font-medium max-w-3xl text-white/60;
+  @apply text-sm font-medium max-w-3xl text-white/60
+  sm:text-base;
+}
+
+.addToCartButton {
+  @apply relative inline-flex items-center justify-center
+  overflow-hidden rounded-full px-7 py-3
+  font-semibold text-white z-0 cursor-pointer
+  border-none outline-none
+  sm:px-10 sm:py-4;
+}
+
+.addToCartButton::before {
+  content: "";
+  @apply absolute top-1/2 left-1/2 w-[200%]
+  aspect-square -z-20 pointer-events-none;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 180deg,
+    #ffffff 270deg,
+    #ffe17d 320deg,
+    transparent 360deg
+  );
+
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+.addToCartButton::after {
+  content: "";
+  @apply absolute inset-0.5 rounded-full
+  bg-linear-to-r from-[#ff8a15] to-[#ff3131]
+  -z-10 pointer-events-none;
+}
+
+.ownedButton::before {
+  content: "";
+  @apply hidden;
+  animation: none;
+}
+
+.ownedButton::after {
+  content: "";
+  @apply absolute inset-0.5 rounded-full
+  bg-[#2A2F3A] -z-10 pointer-events-none;
+}
+
+.ownedButton {
+  @apply opacity-60 cursor-not-allowed text-gray-300;
 }
 
 @keyframes rotateBorder {
@@ -39,28 +100,4 @@
   100% {
     transform: translate(-50%, -50%) rotate(360deg);
   }
-}
-
-.addToCartButton {
-  @apply relative inline-flex items-center justify-center overflow-hidden rounded-full px-10 py-4 font-semibold text-white z-0 cursor-pointer border-none outline-none;
-}
-
-.addToCartButton::before {
-  content: "";
-  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
-  @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 180deg,
-    #ffffff 270deg,
-    #ffe17d 320deg,
-    transparent 360deg
-  );
-  animation: rotateBorder 2.5s linear infinite;
-}
-
-.addToCartButton::after {
-  content: "";
-  @apply absolute inset-0.5 rounded-full bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
 }

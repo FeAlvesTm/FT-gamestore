@@ -1,8 +1,12 @@
-@reference "tailwindcss";
-@reference "./../../index.css";
+@reference "../../index.css";
 
 .bgStoreHeader {
-  @apply fixed top-0 left-0 z-200 flex h-[80px] px-100 w-full items-center justify-between bg-[#16181C]/90 backdrop-blur-md shadow-[0_4px_6px_0_rgba(255,255,255,0.2)];
+  @apply fixed top-0 left-0 z-200
+  flex h-[80px] w-full
+  px-4 sm:px-6 lg:px-12
+  items-center justify-between gap-3
+  bg-[#16181C]/90 backdrop-blur-md
+  shadow-[0_4px_6px_0_rgba(255,255,255,0.2)];
 }
 
 .authStoreHeader {
@@ -10,7 +14,9 @@
 }
 
 .storeTitle {
-  @apply flex items-start gap-2 text-2xl font-semibold font-montserrat text-left w-50;
+  @apply flex items-start gap-2 text-xl sm:text-2xl
+  font-semibold font-montserrat text-left shrink-0
+  no-underline text-white;
 }
 
 @keyframes goldShine {
@@ -40,26 +46,101 @@
 }
 
 .headerNav {
-  @apply flex gap-5 text-white items-center;
+  @apply hidden md:flex flex-1 justify-center gap-5 text-white items-center;
 }
 
 .headerNav a {
-  @apply text-[18px] font-medium font-sans transition-all duration-200 hover:scale-110 cursor-pointer hover:bg-linear-to-r hover:from-[#f5de93] hover:via-[#ffdf00] hover:to-[#d4af37] hover:bg-clip-text hover:text-transparent;
+  @apply text-[18px] font-medium font-sans transition-all duration-200
+  hover:scale-110 cursor-pointer
+  hover:bg-linear-to-r hover:from-[#f5de93] hover:via-[#ffdf00] hover:to-[#d4af37]
+  hover:bg-clip-text hover:text-transparent;
+}
+
+.headerAcoes {
+  @apply flex items-center gap-2 sm:gap-3 shrink-0;
 }
 
 .searchBar {
-  @apply flex h-10 items-center overflow-hidden rounded-md border border-gray-600 bg-[#22252a] w-56 lg:w-70;
+  @apply hidden md:flex h-10 items-center overflow-hidden rounded-md
+  border border-gray-600 bg-[#22252a] w-56 lg:w-70;
 }
 
-.searchBar input {
-  @apply h-full min-w-0 flex-1 bg-transparent px-4 text-sm text-white outline-none font-semibold;
+.searchInput {
+  @apply h-full min-w-0 flex-1 bg-transparent px-4 text-sm text-white
+  outline-none font-semibold;
 }
 
-.searchBar input::placeholder {
+.searchInput::placeholder {
   @apply text-gray-400;
 }
 
-.registerButton,
-.loginButton {
-  @apply rounded-md border border-[#d4af37]/60 px-4 py-2 text-sm font-medium text-[#d4af37] transition-all hover:bg-[#d4af37] hover:text-black duration-200 hover:scale-110;
+.searchButton {
+  @apply flex h-full w-10 items-center justify-center
+  border-l border-gray-600 text-gray-400
+  transition-colors hover:text-white cursor-pointer;
+}
+
+.entrarDesktop {
+  @apply hidden md:block;
+}
+
+.loginButton,
+.registerButton {
+  @apply rounded-md border border-[#d4af37]/60
+  px-2.5 py-1.5 sm:px-4 sm:py-2
+  text-xs sm:text-sm font-medium text-[#d4af37]
+  no-underline whitespace-nowrap
+  transition-all duration-200
+  hover:bg-[#d4af37] hover:text-black hover:scale-110;
+}
+
+.hamburguer {
+  @apply flex md:hidden items-center justify-center
+  w-10 h-10 rounded-md
+  border border-white/15 bg-transparent
+  text-white cursor-pointer
+  transition-colors hover:border-[#d4af37] hover:text-[#d4af37];
+}
+
+.menuOverlay {
+  @apply fixed inset-0 top-20 z-900
+  bg-black/60 opacity-0 pointer-events-none
+  transition-opacity duration-300;
+}
+
+.menuOverlayAberto {
+  @apply opacity-100 pointer-events-auto;
+}
+
+.menuDrawer {
+  @apply fixed top-20 right-0 z-950
+  flex h-[calc(100dvh-80px)] w-64 flex-col gap-1
+  bg-[#1B1E25] border-l border-[#d4af37]/20
+  p-4 pt-6
+  translate-x-full transition-transform duration-300;
+}
+
+.menuDrawerAberto {
+  @apply translate-x-0;
+}
+
+.menuDrawer a,
+.menuDrawer button:not([class*="badge"]) {
+  @apply flex items-center gap-3 w-full rounded-lg
+  px-4 py-3 text-left no-underline
+  text-sm font-medium text-gray-300
+  bg-transparent border-none cursor-pointer
+  transition-colors hover:bg-white/5 hover:text-[#d4af37];
+}
+
+.menuDrawer hr {
+  @apply my-2 border-white/10;
+}
+
+.menuItemCarrinho {
+  @apply flex items-center justify-between w-full rounded-lg
+  px-4 py-3 text-left no-underline
+  text-sm font-medium text-gray-300
+  bg-transparent border-none cursor-pointer
+  transition-colors hover:bg-white/5 hover:text-[#d4af37];
 }

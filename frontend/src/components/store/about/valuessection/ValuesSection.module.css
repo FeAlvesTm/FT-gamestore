@@ -1,11 +1,15 @@
 @reference "../../../../index.css";
 
 .valuesSection {
-  @apply w-full flex justify-center items-center mt-30 pb-20;
+  @apply w-full flex justify-center items-center
+         mt-16 sm:mt-20 lg:mt-30
+         pb-12 sm:pb-16 lg:pb-20;
 }
 
 .valuesContent {
-  @apply flex flex-col w-[75%] gap-10;
+  @apply flex flex-col
+         w-[92%] sm:w-[85%] lg:w-[75%]
+         gap-6 sm:gap-8 lg:gap-10;
 }
 
 .valuesTitle {
@@ -13,37 +17,57 @@
 }
 
 .valuesTitle h1 {
-  @apply border-b border-white w-fit pr-10 text-3xl font-bold font-montserrat;
+  @apply border-b border-white w-fit pr-5 sm:pr-10
+         text-xl sm:text-2xl lg:text-3xl
+         font-bold font-montserrat;
 }
 
 .valuesWrapper {
-  @apply w-full grid grid-cols-2 justify-items-center items-center gap-10;
+  @apply w-full grid grid-cols-1 sm:grid-cols-2
+         justify-items-center items-stretch
+         gap-4 sm:gap-6 lg:gap-10;
 }
 
-/* A caixa externa que controla a borda/fundo e o espaçamento */
+/* Caixa externa do ícone */
 .valueIconWrapper {
-  @apply flex items-center justify-center w-12 h-12 p-2 rounded-xl border border-[#ffdf00]/30 bg-[#ffdf00]/10;
+  @apply flex items-center justify-center
+         w-10 h-10 sm:w-12 sm:h-12
+         shrink-0 p-2 rounded-xl
+         border border-[#ffdf00]/30
+         bg-[#ffdf00]/10;
 }
 
-/* O ícone interno que mantém seu tamanho real */
+/* Ícone interno */
 .valueItemIcon {
-  @apply w-10 h-10 text-[#b88830] fill-[#fcf96b] stroke-2;
+  @apply w-6 h-6 sm:w-10 sm:h-10
+         text-[#b88830] fill-[#fcf96b] stroke-2;
 }
+
 .valueItem {
-  @apply flex gap-5 px-5 border-2 border-transparent py-10 rounded-3xl;
+  @apply flex flex-col sm:flex-row
+         items-start sm:items-center
+         gap-3 sm:gap-5
+         w-full min-w-0
+         px-4 sm:px-5
+         py-6 sm:py-8 lg:py-10
+         border-2 border-transparent
+         rounded-2xl sm:rounded-3xl;
+
   background:
     linear-gradient(#1c1d1f, #1f1f24) padding-box,
     linear-gradient(135deg, #d4af37, #ffdf00, #976301) border-box;
 }
 
 .valueItemContent {
-  @apply flex flex-col gap-2;
+  @apply flex flex-col gap-2 min-w-0;
 }
 
 .valueItemContent h1 {
-  @apply font-semibold font-montserrat text-2xl;
+  @apply font-semibold font-montserrat
+         text-lg sm:text-xl lg:text-2xl;
 }
 
 .valueItemContent p {
-  @apply font-normal font-montserrat  text-[16px];
+  @apply font-normal font-montserrat
+         text-sm sm:text-[15px] lg:text-[16px];
 }

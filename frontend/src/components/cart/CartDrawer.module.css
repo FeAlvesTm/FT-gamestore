@@ -1,7 +1,7 @@
 @reference "../../index.css";
 
 .overlay {
-  @apply fixed inset-0 z-40 bg-black/70 opacity-0 pointer-events-none transition-opacity duration-300;
+  @apply fixed inset-0 z-900 bg-black/70 opacity-0 pointer-events-none transition-opacity duration-300;
 }
 
 .overlayAberto {
@@ -9,7 +9,7 @@
 }
 
 .drawer {
-  @apply fixed top-0 right-0 z-50 flex h-full w-full max-w-[420px] flex-col
+  @apply fixed top-0 right-0 z-950 flex h-full w-full max-w-[420px] flex-col
          bg-[#1B1E25] border-l border-[#d4af37]/20 shadow-[-20px_0_60px_rgba(0,0,0,0.8)]
          translate-x-full transition-transform duration-300;
 }
@@ -27,7 +27,7 @@
 }
 
 .fechar {
-  @apply flex items-center justify-center w-9 h-9 rounded-full bg-white/5 text-white/70
+  @apply flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-white/5 text-white/70
          cursor-pointer border-none transition-colors hover:bg-white/15 hover:text-white;
 }
 

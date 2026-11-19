@@ -1,7 +1,7 @@
 @reference "../../index.css";
 
 .layout {
-  @apply min-h-dvh flex flex-col;
+  @apply min-h-dvh w-auto flex flex-col;
 }
 
 .main {

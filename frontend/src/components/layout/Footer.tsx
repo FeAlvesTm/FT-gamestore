@@ -1,4 +1,5 @@
 import classes from "./Footer.module.css";
+import { Link } from "react-router";
 
 export function Footer() {
   return (
@@ -8,7 +9,7 @@ export function Footer() {
           <a className={classes.storeTitle}>
             FT <span className={classes.goldText}>Gamestore</span>
           </a>
-          <p className="text-sm text-gray-400 max-w-[400px] leading-relaxed">
+          <p className="text-sm text-gray-400 max-w-[200px] leading-relaxed">
             Jogos digitais com entrega instantânea, preços justos e uma
             comunidade que respira games.
           </p>
@@ -17,24 +18,30 @@ export function Footer() {
         <div className={classes.linkColumn}>
           <h3 className={classes.columnTitle}>Loja</h3>
           <ul className={classes.linkList}>
-            <li className={classes.footerLink}>Jogos</li>
-            <li className={classes.footerLink}>Ofertas</li>
-            <li className={classes.footerLink}>Categorias</li>
+            <Link to="/catalog" className={classes.footerLink}>
+              Jogos
+            </Link>
           </ul>
         </div>
 
         <div className={classes.linkColumn}>
           <h3 className={classes.columnTitle}>Empresa</h3>
           <ul className={classes.linkList}>
-            <li className={classes.footerLink}>Sobre Nós</li>
+            <Link to="/about" className={classes.footerLink}>
+              Sobre Nós
+            </Link>
           </ul>
         </div>
 
         <div className={classes.linkColumn}>
           <h3 className={classes.columnTitle}>Conta</h3>
           <ul className={classes.linkList}>
-            <li className={classes.footerLink}>Log In</li>
-            <li className={classes.footerLink}>Register</li>
+            <Link to="/login" className={classes.footerLink}>
+              Log In
+            </Link>
+            <Link to="/register" className={classes.footerLink}>
+              Register
+            </Link>
           </ul>
         </div>
       </div>

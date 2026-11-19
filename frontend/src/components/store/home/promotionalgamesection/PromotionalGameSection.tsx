@@ -4,11 +4,13 @@ import DOMPurify from "dompurify";
 import { useCart } from "@/context/useCart";
 import { useAdicionarAoCarrinho } from "@/hooks/useAdicionarAoCarrinho";
 import { useBestOffers } from "@/hooks/useBestOffers";
+import { useBiblioteca } from "@/hooks/useBiblioteca";
 import type { SyntheticEvent } from "react";
 
 export function PromotionalGameSection() {
   const { offers } = useBestOffers();
   const { verify } = useCart();
+  const { tem } = useBiblioteca();
   const adicionarAoCarrinho = useAdicionarAoCarrinho();
 
   const game = offers[0] ?? null;
@@ -16,6 +18,7 @@ export function PromotionalGameSection() {
   if (!game) return null;
 
   const noCarrinho = verify(game.id);
+  const naBiblioteca = tem(game.id);
 
   const imgUrl2x = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.id}/library_hero_2x.jpg`;
   const imgUrlFallback = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.id}/library_hero.jpg`;
@@ -60,10 +63,17 @@ export function PromotionalGameSection() {
             </div>
             <button
               type="button"
+              disabled={naBiblioteca}
               onClick={() => adicionarAoCarrinho(game)}
-              className={classes.addToCartButton}
+              className={`${classes.addToCartButton} ${
+                naBiblioteca ? classes.ownedButton : ""
+              }`}
             >
-              {noCarrinho ? "No carrinho" : "Adicionar ao carrinho"}
+              {naBiblioteca
+                ? "Na biblioteca"
+                : noCarrinho
+                  ? "No carrinho"
+                  : "Adicionar ao carrinho"}
             </button>
             <Link
               to={`/games/gamepage/${game.id}`}

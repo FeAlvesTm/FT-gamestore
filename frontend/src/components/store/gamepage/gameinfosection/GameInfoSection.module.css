@@ -9,72 +9,84 @@
 }
 
 .gameContent {
-  @apply mx-auto min-h-300 w-[80%] pb-12.5;
+  @apply mx-auto min-h-300 w-[92%] sm:w-[90%] lg:w-[80%] pb-12.5;
 }
 
 .gameInfo {
-  @apply px-16 pt-30;
+  @apply px-0 pt-10 sm:px-6 sm:pt-16 lg:px-16 lg:pt-30;
 }
 
 .gameInfo h1 {
-  @apply mb-6 text-8xl font-medium text-white max-w-2xl;
+  @apply mb-4 text-4xl sm:text-6xl lg:text-8xl
+         font-medium text-white max-w-2xl;
 }
 
 .gameGenres {
-  @apply flex gap-3;
+  @apply flex flex-wrap gap-2 sm:gap-3 justify-center;
 }
 
 .gameGenres span {
-  @apply px-2 py-0.5 font-medium text-white  rounded-[5px] border border-transparent;
+  @apply px-2 py-0.5 font-medium text-white rounded-[5px] border border-transparent;
   background:
     linear-gradient(#16161a, #18181b) padding-box,
     linear-gradient(135deg, #d4af37, #ffdf00, #996515) border-box;
 }
 
 .gameRating {
-  @apply mt-5 mb-10;
+  @apply mt-4 mb-6 sm:mt-5 sm:mb-10 text-center;
 }
 
 .gameRating span {
-  @apply text-white text-lg font-semibold;
+  @apply text-white text-base sm:text-lg font-semibold;
 }
 
 .gameLogoBox {
-  @apply absolute left-100 -top-75 z-20 h-75 w-75 rounded-lg;
+  @apply absolute left-1/2 -translate-x-1/2 -top-20 z-20
+         h-30 w-30  sm:h-28 sm:w-28 sm:-top-24
+         lg:left-1/2 lg:-top-75 lg:h-75 lg:w-75
+         rounded-lg;
 }
 
 .gameLogoBox img {
-  @apply h-full w-full object-contain scale-150;
+  @apply h-full w-full object-contain scale-125 lg:scale-150;
 }
-
 .gamePriceBox {
-  @apply absolute right-100 -top-50 z-20 h-75 w-130 rounded-lg bg-[#303030]/20 shadow-[0px_2px_10px_0px_rgba(0,0,0,1)]  backdrop-blur-md flex flex-col justify-center items-center gap-5;
+  @apply relative right-auto top-0 w-full mx-0 my-6 py-10
+         md:absolute md:right-100 md:-top-50 md:w-130
+         md:mx-0 md:mt-0 
+         rounded-lg bg-[#303030]/20
+         shadow-[0px_2px_10px_0px_rgba(0,0,0,1)]
+         backdrop-blur-md flex flex-col justify-center
+         items-center gap-4 sm:gap-5;
 }
 
 .discountBadge {
   @apply absolute flex flex-col items-center justify-center
-    left-0 top-15 h-20 w-40
-    rounded-r-2xl
-     text-5xl font-extrabold text-green-200
-    border border-white/20
-    shadow-[0_4px_18px_rgba(52,211,153,0.25)];
+         left-0 top-8 sm:top-15
+         h-14 w-28 sm:h-20 sm:w-40
+         rounded-r-2xl text-3xl sm:text-5xl
+         font-extrabold text-green-200
+         border border-white/20
+         shadow-[0_4px_18px_rgba(52,211,153,0.25)];
 
   background: linear-gradient(135deg, #10b981 0%, #058147 50%, #7dd3fc 100%);
 }
 
 .initialPrice {
-  @apply text-white/75 text-4xl font-semibold line-through;
+  @apply text-white/75 text-2xl sm:text-3xl lg:text-4xl
+         font-semibold line-through;
 }
 
 .price,
 .priceWithDiscount {
-  @apply text-green-300 text-5xl font-bold;
+  @apply text-green-300 text-3xl sm:text-4xl lg:text-5xl font-bold;
 }
 
 .initialPrice,
 .priceWithDiscount {
-  @apply ml-30;
+  @apply ml-20 sm:ml-30;
 }
+
 @keyframes rotateBorder {
   0% {
     transform: translate(-50%, -50%) rotate(0deg);
@@ -85,7 +97,10 @@
 }
 
 .addToCartButton {
-  @apply relative inline-flex items-center justify-center overflow-hidden rounded-full p-20 py-6 font-semibold text-white z-0 cursor-pointer border-none outline-none w-[80%] mt-5;
+  @apply relative inline-flex items-center justify-center
+         overflow-hidden rounded-full px-6 py-4
+         font-semibold text-white z-0 cursor-pointer
+         border-none outline-none w-[90%] sm:w-[80%] mt-5;
 }
 
 .addToCartButton::before {
@@ -112,16 +127,33 @@
   @apply absolute inset-0.5 rounded-full bg-linear-to-r from-[#25DE6A] to-[#058147] -z-10 pointer-events-none;
 }
 
+.ownedButton::before {
+  content: "";
+  @apply hidden;
+  animation: none;
+}
+
+.ownedButton::after {
+  content: "";
+  @apply absolute inset-0.5 rounded-full bg-[#2A2F3A] -z-10 pointer-events-none;
+}
+
+.ownedButton {
+  @apply opacity-60 cursor-not-allowed;
+}
+
 .gameDescriptionSection {
-  @apply mt-10 grid grid-cols-[3fr_2fr] gap-20;
+  @apply mt-8 grid grid-cols-1 lg:grid-cols-[3fr_2fr]
+         gap-8 lg:gap-20;
 }
 
 .gameDescriptionWrapper {
-  @apply flex flex-col gap-7;
+  @apply flex flex-col gap-7 min-w-0;
 }
 
 .gameDescription {
-  @apply flex flex-col gap-10 w-full pr-20;
+  @apply flex min-w-0 flex-col gap-6 lg:gap-10
+         w-full pr-0 lg:pr-20;
 }
 
 .descricaoRecolhida {
@@ -151,7 +183,7 @@
 }
 
 .gameDetails {
-  @apply flex flex-col gap-6 w-full;
+  @apply flex min-w-0 flex-col gap-6 w-full;
 }
 
 .gameDetailsTitle {
@@ -203,7 +235,8 @@
 }
 
 .requirementsGrid {
-  @apply grid grid-cols-2 gap-x-8 gap-y-5 mt-10;
+  @apply grid grid-cols-1 sm:grid-cols-2
+         gap-x-4 sm:gap-x-8 gap-y-5 mt-6 sm:mt-10;
 }
 
 .requirementBox {
@@ -219,11 +252,17 @@
 }
 
 .minimum {
-  grid-column: 1 / 3;
+  grid-column: 1 / -1;
 }
 
 .recommended {
-  grid-column: 3;
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  .recommended {
+    grid-column: 2;
+  }
 }
 
 .requirementsGrid strong {
@@ -259,9 +298,11 @@
 }
 
 .languagesList {
-  @apply grid grid-cols-2 gap-x-8 gap-y-3;
+  @apply grid grid-cols-1 sm:grid-cols-2
+         gap-x-4 sm:gap-x-8 gap-y-3;
 }
 
 .languagesListItem {
-  @apply text-white text-lg font-medium font-montserrat flex items-center;
+  @apply text-white text-base sm:text-lg
+         font-medium font-montserrat flex items-center;
 }

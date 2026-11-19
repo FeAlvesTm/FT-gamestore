@@ -47,9 +47,9 @@ export async function signup(req: Request, res: Response) {
       { expiresIn: "30d" },
     );
 
-    res.cookie("token", token, {
+    res.cookie("ftg_token", token, {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite: "none",
       secure: process.env.NODE_ENV === "production",
       maxAge: 30 * 24 * 60 * 60 * 1000,
     });
@@ -101,9 +101,9 @@ export async function login(req: Request, res: Response) {
       { expiresIn: "30d" },
     );
 
-    res.cookie("token", token, {
+    res.cookie("ftg_token", token, {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite: "none",
       secure: process.env.NODE_ENV === "production",
       maxAge: 30 * 24 * 60 * 60 * 1000,
     });
@@ -126,6 +126,6 @@ export async function getUser(req: Request, res: Response) {
 }
 
 export async function logout(req: Request, res: Response) {
-  res.clearCookie("token");
+  res.clearCookie("ftg_token");
   res.json({ ok: true });
 }

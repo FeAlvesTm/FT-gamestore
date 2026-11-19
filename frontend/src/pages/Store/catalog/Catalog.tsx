@@ -76,7 +76,7 @@ export function Catalog() {
     <Layout>
       <main className={classes.catalogPage}>
         <div className={classes.catalogTitleContainer}>
-          <h1>Catálogo de Jogos</h1>
+          <h1>Catálogo </h1>
           <p>
             {status === "pronto"
               ? `${ordenados.length.toLocaleString("pt-BR")} jogos`

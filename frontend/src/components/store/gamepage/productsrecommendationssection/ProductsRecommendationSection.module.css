@@ -2,19 +2,26 @@
 @reference "../../../../index.css";
 
 .productsRecommendationsSection {
-  @apply relative z-20 w-full  flex justify-center items-center bg-[#16181C]/80;
+  @apply relative z-20 w-full
+         flex justify-center items-center
+         bg-[#16181C]/80;
 }
 
 .productsRecommendations {
-  @apply w-[80%] h-auto flex flex-col  justify-center  py-8;
+  @apply w-[92%] sm:w-[90%] lg:w-[80%]
+         h-auto flex flex-col justify-center
+         py-6 sm:py-8;
 }
 
 .productsRecommendationsTitle {
-  @apply w-full flex justify-between h-9 items-center px-20;
+  @apply w-full flex justify-between
+         h-9 items-center px-0 sm:px-4 lg:px-20;
 }
 
 .productsRecommendationsTitle h1 {
-  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+  @apply flex font-bold border-b pr-3 sm:pr-5
+         h-full items-center border-white
+         text-white text-sm sm:text-base lg:text-xl;
 }
 
 .productsRecommendationsTitle div {
@@ -22,5 +29,9 @@
 }
 
 .productsRecommendationsList {
-  @apply w-[90%] self-center grid grid-cols-3 mt-10 gap-10 justify-items-center;
+  @apply w-full self-center grid
+         grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
+         mt-6 sm:mt-10
+         gap-5 sm:gap-6 lg:gap-10
+         justify-items-center;
 }

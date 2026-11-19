@@ -1,15 +1,25 @@
 @reference "tailwindcss";
 @reference "../../index.css";
-
 .authSection {
-  @apply flex w-full flex-1 items-center justify-center px-4 py-20 md:px-10;
+  @apply flex w-full flex-1
+         items-center justify-center
+         px-3 py-10
+         sm:px-4 sm:py-16
+         md:px-10 md:py-20;
+
   background-image: url("auth-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .authContainer {
-  @apply relative flex w-full max-w-[980px] overflow-hidden rounded-xl
-         border border-[#d4af37]/20 bg-[#1B1E25]
+  @apply relative flex w-full max-w-[980px]
+         overflow-hidden rounded-xl
+         border border-[#d4af37]/20
+         bg-[#1B1E25]
          shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)];
+
   min-height: 560px;
 }
 
@@ -43,7 +53,18 @@
 
 .messageLogin,
 .messageCadastro {
-  @apply flex h-full shrink-0 flex-1;
+  @apply flex h-full flex-1 shrink-0
+         flex-col items-center justify-center
+         px-5 sm:px-8 md:px-12
+         text-center;
+
+  background:
+    radial-gradient(
+      circle at 22% 12%,
+      rgba(255, 255, 255, 0.38),
+      transparent 48%
+    ),
+    linear-gradient(135deg, #976301 0%, #d4af37 55%, #f5de93 100%);
 }
 
 .formsSliderLogin {
@@ -62,29 +83,61 @@
   transform: translateX(-50%);
 }
 
-.messageLogin,
-.messageCadastro {
-  @apply flex-col items-center justify-center px-8 text-center md:px-12;
-  background:
-    radial-gradient(
-      circle at 22% 12%,
-      rgba(255, 255, 255, 0.38),
-      transparent 48%
-    ),
-    linear-gradient(135deg, #976301 0%, #d4af37 55%, #f5de93 100%);
-}
-
 .messagesTitle {
-  @apply font-montserrat text-4xl text-[#1a1206] font-bold leading-tight;
+  @apply font-montserrat
+         text-2xl sm:text-3xl md:text-4xl
+         text-[#1a1206]
+         font-bold leading-tight;
 }
 
 .messagesText {
-  @apply mt-3 max-w-[300px] text-sm font-medium leading-relaxed;
+  @apply mt-3
+         max-w-[300px]
+         text-xs sm:text-sm
+         font-medium leading-relaxed;
+
   color: #3d2c05;
 }
 
 .marca {
-  @apply mb-6 font-montserrat text-xs font-semibold uppercase;
-  letter-spacing: 0.28em;
+  @apply mb-4 sm:mb-6
+         font-montserrat
+         text-[10px] sm:text-xs
+         font-semibold uppercase;
+
+  letter-spacing: 0.2em;
   color: rgba(26, 18, 6, 0.6);
+}
+
+/* Ajustes para celular */
+@media (max-width: 767px) {
+  .authSection {
+    @apply items-start;
+  }
+
+  .authContainer {
+    min-height: 620px;
+  }
+
+  .formsContainer,
+  .messagesContainer {
+    @apply w-1/2;
+  }
+
+  .messageLogin,
+  .messageCadastro {
+    @apply px-3;
+  }
+}
+
+/* Telas muito estreitas */
+@media (max-width: 380px) {
+  .authSection {
+    @apply px-2 py-8;
+  }
+
+  .authContainer {
+    min-height: 600px;
+    border-radius: 10px;
+  }
 }

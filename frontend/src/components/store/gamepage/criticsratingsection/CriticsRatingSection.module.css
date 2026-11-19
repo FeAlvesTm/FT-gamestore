@@ -1,19 +1,26 @@
 @reference "../../../../index.css";
-
 .criticsRatingSection {
-  @apply relative z-20 w-full  flex justify-center items-center bg-[#16181C]/80;
+  @apply relative z-20 w-full
+         flex justify-center items-center
+         bg-[#16181C]/80;
 }
 
 .criticsRatings {
-  @apply w-[70%] h-auto flex flex-col  justify-center  py-8;
+  @apply w-[92%] sm:w-[90%] lg:w-[70%]
+         h-auto flex flex-col justify-center
+         py-6 sm:py-8 min-w-0;
 }
 
 .criticsRatingsTitle {
-  @apply w-full flex justify-between h-9 items-center;
+  @apply w-full flex justify-between
+         h-9 items-center;
 }
 
 .criticsRatingsTitle h1 {
-  @apply flex font-bold border-b pr-5 h-full items-center border-white   text-white;
+  @apply flex font-bold border-b
+         pr-3 sm:pr-5 h-full items-center
+         border-white text-white
+         text-base sm:text-xl;
 }
 
 .criticsRatingsTitle div {
@@ -21,23 +28,27 @@
 }
 
 .criticsScores {
-  @apply flex flex-1  border-b border-[#4C4C4C]  justify-between px-30 py-5;
+  @apply flex flex-col sm:flex-row
+         flex-1 border-b border-[#4C4C4C]
+         justify-between items-start md:items-center 
+         gap-6 sm:gap-8
+         px-2 sm:px-8 lg:px-30
+         py-5 sm:py-6;
 }
 
 .criticsScoresItem {
-  @apply flex justify-between items-center gap-10;
+  @apply flex justify-between items-center
+         gap-4 sm:gap-6 lg:gap-10;
 }
 
-/*
- * Apenas filhos DIRETOS: um seletor `span` descendente também atingiria
- * os <span> internos do CriticBadge, deformando o selo.
- */
 .criticsScoresItem > span {
-  @apply text-white  text-2xl font-medium;
+  @apply text-white text-lg sm:text-xl lg:text-2xl
+         font-medium;
 }
 
 .ratingCircle {
-  @apply w-25 h-25;
+  @apply w-20 h-20 sm:w-24 sm:h-24 lg:w-25 lg:h-25
+         shrink-0;
 }
 
 .ratingCircle :global(.CircularProgressbar-text) {
@@ -56,33 +67,47 @@
 }
 
 .criticsRatingImage {
-  @apply w-25 h-25 overflow-hidden;
+  @apply w-20 h-20 sm:w-24 sm:h-24 lg:w-25 lg:h-25
+         shrink-0 overflow-hidden;
+}
+
+.criticsRatingImage img {
+  @apply w-full h-full object-contain;
 }
 
 .criticsCards {
-  @apply w-full  flex  gap-5 overflow-x-auto px-5 py-5;
+  @apply w-full flex gap-4 sm:gap-5
+         overflow-x-auto
+         px-2 sm:px-5 py-5 flex-col items-center;
 }
 
 .criticCard {
-  @apply flex-1 h-55 bg-[#2e2e2efa] rounded-[5px] p-3 shadow-[0px_2px_10px_0_rgba(255,255,255,0.5)];
+  @apply flex-none
+         w-[260px] sm:w-[300px] lg:flex-1
+         min-w-0 h-55
+         bg-[#2e2e2efa]
+         rounded-[5px] p-3
+         shadow-[0px_2px_10px_0_rgba(255,255,255,0.5)];
 }
 
 .criticCardTitle {
-  @apply flex flex-col border-b border-[#4C4C4C] pb-2;
+  @apply flex flex-col
+         border-b border-[#4C4C4C] pb-2;
 }
 
 .criticCardTitle h1 {
-  @apply text-white  font-medium;
+  @apply text-white font-medium
+         text-sm sm:text-base;
 }
 
 .criticCardTitle p {
-  @apply text-white  text-[12px];
+  @apply text-white text-[12px];
 }
 
 .criticCardReview {
-  @apply text-white  text-[15px] mt-2;
+  @apply text-white text-sm sm:text-[15px] mt-2;
 }
 
 .criticsDisclaimer {
-  @apply text-[#9a9a9a] text-[12px] mt-4;
+  @apply text-[#9a9a9a] text-[11px] sm:text-[12px] mt-4;
 }

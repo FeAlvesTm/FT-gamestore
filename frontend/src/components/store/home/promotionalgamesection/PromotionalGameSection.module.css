@@ -1,40 +1,46 @@
 @reference "../../../../index.css";
 
 .promotionalGameSection {
-  @apply flex flex-col pt-20 w-full bg-[#16181c];
+  @apply flex w-full flex-col bg-[#16181c] pt-16 sm:pt-20;
 }
 
 .promotionalBannerContainer {
-  @apply relative isolate w-full pt-25 pb-[50px] overflow-hidden;
+  @apply relative isolate w-full overflow-hidden
+  pt-16 pb-10 sm:pt-25 sm:pb-[50px];
 }
 
 .promotionalBanner {
-  @apply absolute inset-0 -z-10  brightness-150  w-full object-scale-down;
+  @apply absolute inset-0 -z-10
+  h-full w-full object-cover object-center brightness-150;
 }
 
 .promotionalBannerOverlay {
   @apply absolute inset-0 -z-10 pointer-events-none;
+
   background:
     linear-gradient(
       to right,
       #16181c 0%,
-      rgb(22 24 28 / 0.7) 40%,
-      transparent 60%,
-      rgb(22 24 28 / 0.7) 90%
+      rgb(22 24 28 / 0.75) 40%,
+      rgb(22 24 28 / 0.2) 100%
     ),
-    linear-gradient(to top, #16181c 0%, transparent 35%);
+    linear-gradient(to top, #16181c 0%, transparent 60%);
 }
 
 .promotionalGameInfoContainer {
-  @apply relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-center gap-6 px-8;
+  @apply relative z-10 mx-auto flex h-full w-full
+  max-w-7xl flex-col justify-center gap-5
+  px-5 sm:gap-6 sm:px-8;
 }
 
 .promotionalGameTitle {
-  @apply font-bold text-7xl;
+  @apply text-4xl font-bold
+  sm:text-5xl lg:text-7xl;
 }
 
 .gameShortDescription {
-  @apply max-w-3xl font-medium text-left;
+  @apply max-w-3xl text-left text-sm font-medium
+  sm:text-base;
 }
 
 .genresContainer {
@@ -42,10 +48,9 @@
 }
 
 .goldButton {
-  /* Utilitários do Tailwind para espaçamento e texto */
-  @apply rounded-[5px] w-fit px-2 py-0.5 text-sm font-medium text-white;
+  @apply w-fit rounded-[5px] px-2 py-0.5
+  text-xs font-medium text-white sm:text-sm;
 
-  /* Configuração exata do seu gradiente de borda */
   border: 2px solid transparent;
   background:
     linear-gradient(#18181b, #18181b) padding-box,
@@ -53,7 +58,7 @@
 }
 
 .gameInfo {
-  @apply flex flex-wrap gap-10 items-center;
+  @apply flex flex-wrap items-center gap-5 sm:gap-10;
 }
 
 .gamePriceWrapper {
@@ -61,11 +66,11 @@
 }
 
 .initialPrice {
-  @apply font-light text-xl text-white/70;
+  @apply text-base font-light text-white/70 sm:text-xl;
 }
 
 .price {
-  @apply font-medium text-4xl text-green-300;
+  @apply text-3xl font-medium text-green-300 sm:text-4xl;
 }
 
 @keyframes rotateBorder {
@@ -78,13 +83,18 @@
 }
 
 .addToCartButton {
-  @apply relative inline-flex items-center justify-center overflow-hidden rounded-full px-10 py-4 font-semibold text-white z-0 cursor-pointer border-none outline-none;
+  @apply relative z-0 inline-flex cursor-pointer
+  items-center justify-center overflow-hidden
+  rounded-full border-none px-7 py-3
+  text-sm font-semibold text-white outline-none
+  sm:px-10 sm:py-4 sm:text-base;
 }
 
 .addToCartButton::before {
   content: "";
-  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
-  @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
+  @apply pointer-events-none absolute top-1/2 left-1/2
+  -z-20 aspect-square w-[200%];
+
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
@@ -93,14 +103,38 @@
     #ffe17d 320deg,
     transparent 360deg
   );
+
   animation: rotateBorder 2.5s linear infinite;
 }
 
 .addToCartButton::after {
   content: "";
-  @apply absolute inset-0.5 rounded-full bg-linear-to-r from-[#ff8a15] to-[#ff3131] -z-10 pointer-events-none;
+  @apply pointer-events-none absolute inset-0.5
+  -z-10 rounded-full
+  bg-linear-to-r from-[#ff8a15] to-[#ff3131];
+}
+
+.ownedButton::before {
+  content: "";
+  @apply hidden;
+  animation: none;
+}
+
+.ownedButton::after {
+  content: "";
+  @apply pointer-events-none absolute inset-0.5
+  -z-10 rounded-full bg-[#2A2F3A];
+}
+
+.ownedButton {
+  @apply cursor-not-allowed text-gray-300 opacity-60;
 }
 
 .viewDetailsButton {
-  @apply rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition-all duration-300 hover:border-[#d4af37] hover:text-[#d4af37] cursor-pointer;
+  @apply cursor-pointer rounded-full border
+  border-white/40 px-5 py-3
+  text-sm font-semibold text-white
+  transition-all duration-300
+  hover:border-[#d4af37] hover:text-[#d4af37]
+  sm:px-6 sm:text-base;
 }

@@ -1,6 +1,7 @@
 import { Layout } from "../layout/Layout";
 import classes from "./Account.module.css";
 import { useState, useEffect, type ReactNode } from "react";
+import { User, LayoutGrid, ReceiptText, Box } from "lucide-react";
 import { useUser } from "@/context/useUser";
 import {
   getUserOrders,
@@ -17,76 +18,6 @@ const ABAS: { id: Aba; rotulo: string }[] = [
   { id: "biblioteca", rotulo: "Biblioteca" },
   { id: "pedidos", rotulo: "Pedidos" },
 ];
-
-function IconeUsuario() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-      <circle cx="12" cy="7" r="4" />
-    </svg>
-  );
-}
-
-function IconeBiblioteca() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      <rect x="14" y="14" width="7" height="7" rx="1.5" />
-    </svg>
-  );
-}
-
-function IconeRecibo() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M6 2h12a1 1 0 0 1 1 1v18l-3-2-2 2-2-2-2 2-2-2-3 2V3a1 1 0 0 1 1-1z" />
-      <path d="M9 7h6M9 11h6M9 15h3" />
-    </svg>
-  );
-}
-
-function IconePacote() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-      <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
-    </svg>
-  );
-}
 
 function EstadoVazio({
   icone,
@@ -158,9 +89,9 @@ export function Account() {
                   aria-current={aba === item.id ? "page" : undefined}
                 >
                   <span className={classes.menuIcone}>
-                    {item.id === "visao" && <IconeUsuario />}
-                    {item.id === "biblioteca" && <IconeBiblioteca />}
-                    {item.id === "pedidos" && <IconeRecibo />}
+                    {item.id === "visao" && <User />}
+                    {item.id === "biblioteca" && <LayoutGrid />}
+                    {item.id === "pedidos" && <ReceiptText />}
                   </span>
                   {item.rotulo}
                 </button>
@@ -239,13 +170,12 @@ export function Account() {
                               className={classes.jogoCapa}
                             />
                           )}
-                          <p className={classes.jogoNome}>{jogo.game_name}</p>
                         </div>
                       ))}
                     </div>
                   ) : (
                     <EstadoVazio
-                      icone={<IconeBiblioteca />}
+                      icone={<LayoutGrid />}
                       titulo="Nenhum jogo na biblioteca"
                       texto="Quando você comprar um jogo, ele fica disponível aqui."
                     />
@@ -284,7 +214,7 @@ export function Account() {
                     </div>
                   ) : (
                     <EstadoVazio
-                      icone={<IconePacote />}
+                      icone={<Box />}
                       titulo="Nenhum pedido ainda"
                       texto="Suas compras vão aparecer aqui com data, status e valor."
                     />

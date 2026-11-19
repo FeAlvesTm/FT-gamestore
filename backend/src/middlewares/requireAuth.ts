@@ -17,7 +17,7 @@ declare global {
 }
 
 export function requireAuth(req: Request, res: Response, next: NextFunction) {
-  const token = req.cookies?.token;
+  const token = req.cookies?.ftg_token;
   if (!token) {
     return res.status(401).json({ error: "Não autenticado." });
   }

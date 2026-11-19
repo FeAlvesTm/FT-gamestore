@@ -1,14 +1,15 @@
 import classes from "./GameBanner.module.css";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import type { Screenshot } from "../../../../services/gamesService";
 
 interface GameBannerProps {
   gameId: number;
   screenshots: Screenshot[];
+  children?: ReactNode;
 }
 
-export function GameBanner({ gameId, screenshots }: GameBannerProps) {
+export function GameBanner({ gameId, screenshots, children }: GameBannerProps) {
   const [fallbackStep, setFallbackStep] = useState(0);
 
   const highResSrc = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${gameId}/library_hero_2x.jpg`;
@@ -38,6 +39,7 @@ export function GameBanner({ gameId, screenshots }: GameBannerProps) {
         alt="Game Banner"
       />
       <div className={classes.promotionalBannerOverlay} aria-hidden="true" />
+      {children}
     </section>
   );
 }

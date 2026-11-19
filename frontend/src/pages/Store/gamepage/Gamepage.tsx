@@ -71,29 +71,30 @@ export function GamePage() {
   return (
     <Layout>
       <main className={classes.gamePage}>
-        {game.trailerUrl && (
-          <>
-            <button
-              onClick={() => setIsVideoOpen(true)}
-              className={classes.playButton}
-              title="Assistir Trailer"
-              type="button"
-              aria-label="Assistir trailer"
-            >
-              <span className={classes.playButtonPulse} />
-              <svg className={classes.playButtonIcon} viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </button>
-            <VideoPlayer
-              isOpen={isVideoOpen}
-              onClose={() => setIsVideoOpen(false)}
-              videoUrl={game.trailerUrl}
-            />
-          </>
-        )}
-
-        <GameBanner gameId={game.id} screenshots={game.screenshots} />
+        <GameBanner gameId={game.id} screenshots={game.screenshots}>
+          {" "}
+          {game.trailerUrl && (
+            <>
+              <button
+                onClick={() => setIsVideoOpen(true)}
+                className={classes.playButton}
+                title="Assistir Trailer"
+                type="button"
+                aria-label="Assistir trailer"
+              >
+                <span className={classes.playButtonPulse} />
+                <svg className={classes.playButtonIcon} viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+              <VideoPlayer
+                isOpen={isVideoOpen}
+                onClose={() => setIsVideoOpen(false)}
+                videoUrl={game.trailerUrl}
+              />
+            </>
+          )}
+        </GameBanner>
         <GameInfoSection {...game} />
         <CriticsRatingSection gameId={game.id} gameName={game.gameName} />
         <ProductsRecommendationSection />

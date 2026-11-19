@@ -1,21 +1,26 @@
 @reference "../../../../index.css";
-
 .weekOffersSection {
-  @apply flex bg-[#16181C] pb-[20px] mt-20 justify-center;
+  @apply flex justify-center bg-[#16181C]
+  pb-5 mt-12 sm:mt-20;
 }
 
 .weekOffersWrapper {
-  @apply w-full flex flex-col gap-10;
+  @apply flex w-full flex-col gap-8 sm:gap-10;
 }
 
 .weekOffersTitleContainer {
-  @apply border-b border-b-white/30 w-[80%] self-center;
+  @apply w-[90%] self-center border-b border-b-white/30;
 }
 
 .weekOffersTitle {
-  @apply w-fit border-b border-b-white pr-6 pb-2 text-xl font-bold font-montserrat;
+  @apply w-fit border-b border-b-white
+  pr-4 pb-2 text-lg font-bold font-montserrat
+  sm:pr-6 sm:text-xl;
 }
 
 .weekOffersContainer {
-  @apply grid grid-cols-4 place-items-center w-[90%] self-center gap-y-15;
+  @apply grid w-[90%] self-center
+  grid-cols-1 place-items-center gap-8
+  sm:grid-cols-2 sm:gap-y-10
+  lg:grid-cols-4 lg:gap-y-15;
 }

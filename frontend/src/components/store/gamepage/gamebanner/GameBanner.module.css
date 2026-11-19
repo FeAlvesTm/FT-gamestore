@@ -1,15 +1,22 @@
 @reference "../../../../index.css";
 
 .gameBanner {
-  @apply fixed top-20 left-0 h-140 w-full overflow-hidden flex justify-center items-center;
+  @apply fixed top-20 left-0 z-10
+         w-full h-[240px] sm:h-[320px] md:h-[420px] lg:h-[560px]
+         overflow-hidden
+         flex justify-center items-center;
 }
 
 .gameBanner img {
-  @apply absolute h-full w-full object-cover brightness-125;
+  @apply absolute inset-0
+         w-full h-full
+         object-cover object-center
+         brightness-125;
 }
 
 .promotionalBannerOverlay {
   @apply absolute inset-0 z-10 pointer-events-none;
+
   background:
     linear-gradient(
       to right,

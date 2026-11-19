@@ -1,41 +1,52 @@
 @reference "../../../../index.css";
-
 .benefitsSection {
-  @apply flex bg-[#16181C] pb-[100px] mt-20 justify-center;
+  @apply flex justify-center bg-[#16181C]
+  mt-12 pb-16 sm:mt-20 sm:pb-[100px];
 }
 
 .benefitsContainer {
-  @apply w-full flex flex-col gap-10;
+  @apply flex w-full flex-col gap-8 sm:gap-10;
 }
 
 .benefitsTitleContainer {
-  @apply border-b border-b-white/30 w-[80%] self-center;
+  @apply w-[90%] self-center border-b border-b-white/30;
 }
 
 .benefitsTitle {
-  @apply w-fit border-b border-b-white pr-6 pb-2 text-xl font-bold font-montserrat;
+  @apply w-fit border-b border-b-white
+  pr-4 pb-2 text-lg font-bold font-montserrat
+  sm:pr-6 sm:text-xl;
 }
 
 .benefitsCardsContainer {
-  @apply grid grid-cols-4 gap-15 mx-auto items-center justify-center self-center;
+  @apply grid w-[90%] grid-cols-1
+  gap-5 mx-auto items-center justify-items-center;
+
+  @apply sm:grid-cols-2 sm:gap-6
+  lg:grid-cols-4 lg:gap-8;
 }
 
 .benefitCard {
-  @apply flex flex-col w-80 h-60 px-5 items-start border border-white/50 bg-[#202021] justify-center gap-3 rounded-3xl transition-all duration-300
-        
-        
-         hover:shadow-[0_0_20px_rgba(214,175,55,0.5)]
-         hover:-translate-y-2;
+  @apply flex w-full max-w-80 min-h-60
+  flex-col items-start justify-center gap-3
+  rounded-3xl border border-white/50
+  bg-[#202021] px-5 py-6
+  transition-all duration-300
+  hover:shadow-[0_0_20px_rgba(214,175,55,0.5)]
+  hover:-translate-y-2;
 }
 
 .benefitCardIcon {
-  @apply w-15 h-15  stroke-[#d4af37] mb-2 bg-yellow-300/10 rounded-full p-3 border border-white/50;
+  @apply mb-2 size-15 rounded-full
+  border border-white/50 bg-yellow-300/10
+  p-3 stroke-[#d4af37];
 }
 
 .benefitCard h1 {
-  @apply font-montserrat font-semibold text-2xl;
+  @apply font-montserrat text-xl font-semibold
+  sm:text-2xl;
 }
 
 .benefitCard p {
-  @apply font-sans font-medium text-[14px] text-white/60;
+  @apply font-sans text-[14px] font-medium text-white/60;
 }

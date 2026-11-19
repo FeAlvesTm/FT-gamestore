@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Hls from "hls.js";
 import classes from "./VideoPlayer.module.css";
 
@@ -61,7 +62,7 @@ export function VideoPlayer({ isOpen, onClose, videoUrl }: VideoPlayerProps) {
 
   if (!isOpen || !videoUrl) return null;
 
-  return (
+  return createPortal(
     <div className={classes.overlay} onClick={onClose}>
       <div className={classes.header}>
         <button onClick={onClose} className={classes.closeButton}>
@@ -78,6 +79,7 @@ export function VideoPlayer({ isOpen, onClose, videoUrl }: VideoPlayerProps) {
           Seu navegador não suporta a reprodução deste vídeo.
         </video>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

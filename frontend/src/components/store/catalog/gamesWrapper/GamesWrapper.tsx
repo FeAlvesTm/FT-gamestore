@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Check, ShoppingCart } from "lucide-react";
 import type { GameSummary } from "../../../../services/gamesService";
 import { useUser } from "@/context/useUser";
+import { useBiblioteca } from "@/hooks/useBiblioteca";
 
 interface GamesWrapperProps {
   jogosDaPagina: GameSummary[];
@@ -16,11 +17,14 @@ export function GamesWrapper({
   alternarCarrinho,
 }: GamesWrapperProps) {
   const { user } = useUser();
+  const { tem } = useBiblioteca();
 
   return (
     <div className={classes.catalogGamesWrapper}>
       {jogosDaPagina.map((jogo) => {
         const noCarrinho = carrinho.includes(jogo.id);
+        const naBiblioteca = tem(jogo.id);
+
         return (
           <Link
             key={jogo.id}
@@ -54,20 +58,27 @@ export function GamesWrapper({
 
             <button
               type="button"
+              disabled={naBiblioteca}
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 alternarCarrinho(jogo);
               }}
               className={
-                !user
-                  ? classes.addToCartButton
-                  : noCarrinho
-                    ? classes.inCartButton
-                    : classes.addToCartButton
+                naBiblioteca
+                  ? classes.ownedButton
+                  : !user
+                    ? classes.addToCartButton
+                    : noCarrinho
+                      ? classes.inCartButton
+                      : classes.addToCartButton
               }
             >
-              {!user ? (
+              {naBiblioteca ? (
+                <>
+                  <Check /> Na biblioteca
+                </>
+              ) : !user ? (
                 <>Entre para comprar</>
               ) : noCarrinho ? (
                 <>

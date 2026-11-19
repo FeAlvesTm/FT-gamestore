@@ -206,7 +206,7 @@ export async function getGameById(req: Request, res: Response) {
       price: data.price_overview
         ? formatarParaReal.format(data.price_overview.final / 100)
         : "Grátis",
-      trailerUrl: data.movies?.[0]?.hls_h264 ?? "",
+      trailerUrl: data.movies?.[1]?.hls_h264 ?? "",
       screenshots: data.screenshots ?? [],
       detailedDescription: data.detailed_description ?? "",
       genres: data.genres ?? [],

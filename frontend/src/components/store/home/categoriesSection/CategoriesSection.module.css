@@ -1,11 +1,11 @@
 @reference "../../../../index.css";
 
 .categoriesSection {
-  @apply flex bg-[#1C1D1F] pb-20 justify-center;
+  @apply flex justify-center bg-[#1C1D1F] pb-12 sm:pb-20;
 }
 
 .categoriesContainer {
-  @apply w-[75%]   pt-10;
+  @apply w-[90%] max-w-[1200px] pt-8 sm:pt-10;
 }
 
 .categoryTitleContainer {
@@ -13,19 +13,26 @@
 }
 
 .categoryTitle {
-  @apply w-fit border-b border-b-white pr-6 pb-2 text-xl font-bold font-montserrat;
+  @apply w-fit border-b border-b-white
+  pr-4 pb-2 text-lg font-bold font-montserrat
+  sm:pr-6 sm:text-xl;
 }
 
 .categoriesCardsContainer {
-  @apply grid grid-cols-6 justify-start gap-5 pt-10 px-10;
+  @apply grid grid-cols-2 justify-items-center
+  gap-4 pt-6 px-0
+  sm:grid-cols-3 sm:gap-5 sm:pt-10
+  lg:grid-cols-6 lg:gap-5;
 }
 
 .categoryCard {
-  @apply flex flex-col items-center py-10 gap-3 rounded-3xl transition-all duration-300
-        
-         shadow-[0_4px_12px_rgba(255,255,255,0.2)]
-         hover:shadow-[0_0_20px_rgba(214,175,55,0.5)]
-         hover:-translate-y-2;
+  @apply flex w-full min-w-0 flex-col
+  items-center justify-center gap-3
+  rounded-3xl py-6 px-2
+  transition-all duration-300
+  shadow-[0_4px_12px_rgba(255,255,255,0.2)]
+  hover:shadow-[0_0_20px_rgba(214,175,55,0.5)]
+  hover:-translate-y-2;
 
   border: 2px solid transparent;
   background:
@@ -34,13 +41,15 @@
 }
 
 .cardIcon {
-  @apply w-10 h-10  stroke-[#d4af37];
+  @apply size-10 stroke-[#d4af37];
 }
 
 .categoryCard h1 {
-  @apply font-bold font-montserrat text-xl;
+  @apply text-center text-base font-bold font-montserrat
+  sm:text-xl;
 }
 
 .categoryCard p {
-  @apply text-[12px] text-gray-300/75;
+  @apply text-center text-[11px] text-gray-300/75
+  sm:text-[12px];
 }

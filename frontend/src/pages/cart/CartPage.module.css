@@ -1,35 +1,57 @@
 @reference "../../index.css";
 
 .cartPage {
-  @apply flex flex-col w-full px-20 py-30;
+  @apply flex flex-col w-full min-w-0
+         px-4 py-12
+         sm:px-6 sm:py-16
+         md:px-10 md:py-20
+         lg:px-20 lg:py-30;
 }
 
 .titulo {
-  @apply flex items-center justify-between h-fit border-b border-white/50;
+  @apply flex flex-col sm:flex-row
+         items-start sm:items-center
+         justify-between gap-3
+         h-fit w-full
+         border-b border-white/50;
 }
 
 .titulo h1 {
-  @apply border-b border-white pb-2 pr-5 font-montserrat text-3xl font-bold;
+  @apply border-b border-white
+         pb-2 pr-5
+         font-montserrat
+         text-2xl sm:text-3xl
+         font-bold;
 }
 
 .titulo p {
-  @apply text-sm text-white/60;
+  @apply text-xs sm:text-sm text-white/60;
 }
 
 .conteudo {
-  @apply mt-12 grid grid-cols-[1fr_360px] items-start gap-10;
+  @apply mt-8 sm:mt-12
+         grid grid-cols-1
+         lg:grid-cols-[minmax(0,1fr)_360px]
+         items-start
+         gap-6 sm:gap-8 lg:gap-10
+         w-full min-w-0;
 }
 
 .lista {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-3 sm:gap-4 min-w-0 w-full;
 }
 
 .item {
-  @apply flex items-center gap-5 rounded-xl bg-[#22222c] p-4;
+  @apply flex flex-wrap sm:flex-nowrap
+         items-center gap-3 sm:gap-5
+         rounded-xl bg-[#22222c]
+         p-3 sm:p-4
+         w-full min-w-0;
 }
 
 .item img {
-  @apply h-20 w-36 shrink-0 rounded-lg object-cover;
+  @apply h-16 w-24 sm:h-20 sm:w-36
+         shrink-0 rounded-lg object-cover;
 }
 
 .info {
@@ -37,58 +59,83 @@
 }
 
 .info h2 {
-  @apply truncate font-montserrat text-lg font-semibold text-white;
+  @apply truncate font-montserrat
+         text-sm sm:text-lg
+         font-semibold text-white;
 }
 
 .info p {
-  @apply text-sm text-white/50;
+  @apply text-xs sm:text-sm text-white/50;
 }
 
 .precos {
-  @apply flex flex-col items-end gap-1;
+  @apply flex flex-col items-end gap-1 shrink-0;
 }
 
 .precoOriginal {
-  @apply font-montserrat text-sm text-white/40 line-through;
+  @apply font-montserrat
+         text-xs sm:text-sm
+         text-white/40 line-through;
 }
 
 .preco {
-  @apply font-montserrat text-xl font-bold text-[#d4af37];
+  @apply font-montserrat
+         text-base sm:text-xl
+         font-bold text-[#d4af37];
 }
 
 .remover {
-  @apply flex items-center justify-center w-9 h-9 rounded-full bg-transparent
-         text-white/40 cursor-pointer border-none transition-colors
-         hover:bg-[#ff3131]/15 hover:text-[#ff6b6b];
+  @apply flex items-center justify-center
+         w-8 h-8 sm:w-9 sm:h-9
+         shrink-0 rounded-full
+         bg-transparent text-white/40
+         cursor-pointer border-none
+         transition-colors
+         hover:bg-[#ff3131]/15
+         hover:text-[#ff6b6b];
 }
 
 .resumo {
-  @apply flex flex-col gap-5 rounded-xl bg-[#22222c] p-6;
+  @apply flex flex-col gap-5
+         w-full min-w-0
+         rounded-xl bg-[#22222c]
+         p-4 sm:p-6;
 }
 
 .resumoTitulo {
-  @apply font-montserrat text-lg font-bold text-white;
+  @apply font-montserrat
+         text-lg font-bold text-white;
 }
 
 .linha {
-  @apply flex items-center justify-between text-sm text-white/60;
+  @apply flex items-center justify-between
+         gap-3 text-sm text-white/60;
 }
 
 .linhaTotal {
-  @apply flex items-center justify-between border-t border-white/10 pt-4 font-montserrat;
+  @apply flex items-center justify-between
+         gap-3 border-t border-white/10
+         pt-4 font-montserrat;
 }
 
 .linhaTotal span {
-  @apply text-sm uppercase tracking-wider text-white/60;
+  @apply text-xs sm:text-sm
+         uppercase tracking-wider
+         text-white/60;
 }
 
 .linhaTotal strong {
-  @apply text-3xl font-bold text-[#d4af37];
+  @apply text-2xl sm:text-3xl
+         font-bold text-[#d4af37];
 }
 
 .finalizar {
-  @apply flex items-center justify-center w-full rounded-md bg-[#d4af37] py-3
-         font-montserrat text-sm font-bold uppercase tracking-wider text-black cursor-pointer;
+  @apply flex items-center justify-center
+         w-full rounded-md bg-[#d4af37]
+         py-3 px-3
+         font-montserrat text-sm
+         font-bold uppercase tracking-wider
+         text-black cursor-pointer;
 }
 
 .aviso {
@@ -96,7 +143,12 @@
 }
 
 .limpar {
-  @apply rounded-md border border-white/20 bg-transparent py-2
-         font-montserrat text-xs font-semibold uppercase tracking-wider text-white/60
-         cursor-pointer transition-colors hover:border-[#ff6b6b] hover:text-[#ff6b6b];
+  @apply rounded-md border border-white/20
+         bg-transparent py-2 px-3
+         font-montserrat text-xs
+         font-semibold uppercase tracking-wider
+         text-white/60
+         cursor-pointer transition-colors
+         hover:border-[#ff6b6b]
+         hover:text-[#ff6b6b];
 }

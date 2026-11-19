@@ -196,7 +196,7 @@
 }
 
 .jogoCapa {
-  @apply w-full rounded bg-[#272C37] object-cover;
+  @apply w-full rounded bg-[#272C37];
   aspect-ratio: 1.5 / 1;
 }
 

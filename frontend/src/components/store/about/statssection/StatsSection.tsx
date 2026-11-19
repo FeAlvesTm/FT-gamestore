@@ -14,7 +14,7 @@ export function StatsSection() {
         </div>
         <div className={classes.statItem}>
           <span>4.8/5</span>
-          <p>Avaliação dos clientes</p>
+          <p>Nossa avaliação </p>
         </div>
         <div className={classes.statItem}>
           <span>24/7</span>

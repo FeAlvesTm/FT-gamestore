@@ -2,6 +2,7 @@ import classes from "./PromotionalGameSection2.module.css";
 import type { GameSummary } from "@/services/gamesService";
 import { useCart } from "@/context/useCart";
 import { useAdicionarAoCarrinho } from "@/hooks/useAdicionarAoCarrinho";
+import { useBiblioteca } from "@/hooks/useBiblioteca";
 
 const DESTAQUE: GameSummary = {
   id: 2322010,
@@ -17,8 +18,10 @@ const DESTAQUE: GameSummary = {
 
 export function PromotionalGameSection2() {
   const { verify } = useCart();
+  const { tem } = useBiblioteca();
   const adicionarAoCarrinho = useAdicionarAoCarrinho();
   const noCarrinho = verify(DESTAQUE.id);
+  const naBiblioteca = tem(DESTAQUE.id);
 
   return (
     <section className={classes.promotionalGameSection2}>
@@ -39,10 +42,17 @@ export function PromotionalGameSection2() {
           </p>
           <button
             type="button"
+            disabled={naBiblioteca}
             onClick={() => adicionarAoCarrinho(DESTAQUE)}
-            className={classes.addToCartButton}
+            className={`${classes.addToCartButton} ${
+              naBiblioteca ? classes.ownedButton : ""
+            }`}
           >
-            {noCarrinho ? "No carrinho" : "Comprar por R$ 299,99"}
+            {naBiblioteca
+              ? "Na biblioteca"
+              : noCarrinho
+                ? "No carrinho"
+                : "Comprar por R$ 299,99"}
           </button>
         </div>
       </div>

@@ -8,6 +8,7 @@ import DOMPurify from "dompurify";
 import type { GameDetails } from "../../../../services/gamesService.ts";
 import { useCart } from "@/context/useCart";
 import { useAdicionarAoCarrinho } from "@/hooks/useAdicionarAoCarrinho";
+import { useBiblioteca } from "@/hooks/useBiblioteca";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -40,8 +41,10 @@ export function GameInfoSection(props: GameDetails) {
   const remainingCategories = categories.length - CATEGORIAS_VISIVEIS;
 
   const { verify } = useCart();
+  const { tem } = useBiblioteca();
   const adicionarAoCarrinho = useAdicionarAoCarrinho();
   const noCarrinho = verify(id);
+  const naBiblioteca = tem(id);
 
   const [descricaoExpandida, setDescricaoExpandida] = useState(false);
   const descricaoEhLonga = (detailedDescription ?? "").length > 1200;
@@ -92,12 +95,21 @@ export function GameInfoSection(props: GameDetails) {
 
             <button
               type="button"
+              disabled={naBiblioteca}
               onClick={() => adicionarAoCarrinho(props)}
               className={`${classes.addToCartButton} ${
-                noCarrinho ? classes.inCartButton : ""
+                naBiblioteca
+                  ? classes.ownedButton
+                  : noCarrinho
+                    ? classes.inCartButton
+                    : ""
               }`}
             >
-              {noCarrinho ? "No carrinho" : "Adicionar ao carrinho"}
+              {naBiblioteca
+                ? "Na biblioteca"
+                : noCarrinho
+                  ? "No carrinho"
+                  : "Adicionar ao carrinho"}
             </button>
           </div>
 

@@ -1,16 +1,19 @@
 @reference "../../../../../index.css";
 
 .grid-item {
-  @apply relative flex flex-col w-[420px] h-[300px] rounded-[15px] gap-2 cursor-pointer;
+  @apply relative flex w-full max-w-[420px] min-w-0
+  flex-col h-auto gap-2 cursor-pointer;
 }
 
 .grid-item-media {
-  @apply relative w-full h-[250px] border-2 border-transparent rounded-[15px] overflow-hidden 
-         shadow-[0px_2px_10px_0_rgba(255,255,255,0.5)]
-         /* Transição e efeito de escala aplicados APENAS na mídia */
-         transition-all duration-300 ease-out
-         hover:scale-[1.08] hover:z-20 
-         hover:shadow-[0px_10px_30px_0_rgba(212,175,55,0.3)];
+  @apply relative w-full h-[150px]
+  sm:h-[220px] lg:h-[200px]
+  border-2 border-transparent rounded-[15px]
+  overflow-hidden
+  shadow-[0px_2px_10px_0_rgba(255,255,255,0.5)]
+  transition-all duration-300 ease-out
+  hover:scale-[1.04] hover:z-20
+  hover:shadow-[0px_10px_30px_0_rgba(212,175,55,0.3)];
 
   background:
     linear-gradient(#16161a, #18181b) padding-box,
@@ -18,32 +21,32 @@
 }
 
 .grid-item-media:hover {
-  /* Remove a camada 'border-box' amarela, deixando a borda transparente */
   background: linear-gradient(#16161a, #18181b) padding-box;
 }
 
 .grid-item-media img {
-  @apply w-full h-full object-fill;
+  @apply w-full h-full;
 }
 
 .grid-item-media video {
-  @apply absolute inset-0 w-full h-full object-cover;
+  @apply absolute inset-0 w-full h-full;
 }
 
 .grid-item-info {
-  @apply flex justify-between items-center mt-5  py-2 h-[50px];
+  @apply flex justify-between items-center
+  mt-2 py-2 min-h-[50px] gap-2;
 }
 
 .gameInfo {
-  @apply flex flex-col justify-between;
+  @apply flex min-w-0 flex-1 flex-col justify-between;
 }
 
 .gameInfo h1 {
-  @apply font-montserrat text-white font-bold;
+  @apply font-montserrat text-white font-bold text-sm sm:text-base truncate;
 }
 
 .gameInfo p {
-  @apply text-white/70 text-[14px];
+  @apply text-white/70 text-xs sm:text-[14px];
 }
 
 .gameInfo span {
@@ -51,14 +54,14 @@
 }
 
 .gamePrice {
-  @apply flex flex-col items-end justify-around;
+  @apply flex shrink-0 flex-col items-end justify-around;
 }
 
 .gamePrice span {
-  @apply text-2xl font-montserrat font-semibold;
+  @apply text-lg sm:text-2xl font-montserrat font-semibold;
 }
 
 .gamePrice p {
-  @apply text-gray-300/75 font-montserrat;
+  @apply text-gray-300/75 font-montserrat text-xs sm:text-sm;
   text-decoration: line-through;
 }
