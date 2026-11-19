@@ -11,7 +11,21 @@ import cookieParser from "cookie-parser";
 
 const app = express();
 
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+const ORIGENS = ["http://localhost:5173", env.FRONTEND_URL];
+
+app.use(
+  cors({
+    origin(origem, callback) {
+      if (!origem) return callback(null, true);
+      if (ORIGENS.includes(origem)) return callback(null, true);
+
+      console.warn(`[cors] origem bloqueada: ${origem}`);
+      return callback(null, false);
+    },
+    credentials: true,
+  }),
+);
+
 app.use(express.json());
 app.use(cookieParser());
 

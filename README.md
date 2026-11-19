@@ -24,6 +24,7 @@ Google Gemini (`@google/genai`) · p-limit
 ## Funcionalidades
 
 ### Loja
+
 - **Home** em 6 seções: destaque da semana, jogos em destaque, categorias, ofertas da
   semana, banner promocional e benefícios.
 - **Catálogo** com busca, filtro por tag, filtro por faixa de preço, 5 modos de ordenação
@@ -33,6 +34,7 @@ Google Gemini (`@google/genai`) · p-limit
   recomendações.
 
 ### Conta
+
 - Login e cadastro com JWT assinado no backend e gravado em cookie `httpOnly`
   (o JavaScript do navegador nunca lê o token).
 - `GET /auth/me` no boot restaura a sessão.
@@ -41,6 +43,7 @@ Google Gemini (`@google/genai`) · p-limit
   vêm do banco.
 
 ### Carrinho
+
 - Só para usuário logado.
 - Persistido em `localStorage` com **chave por usuário** (`FTGamestore:CarrinhoDoUsuario<id>`),
   então trocar de conta isola o carrinho.
@@ -48,6 +51,7 @@ Google Gemini (`@google/genai`) · p-limit
 - Jogo já comprado aparece como **"Na biblioteca"** e o botão de compra fica desabilitado.
 
 ### Checkout
+
 - `POST /orders/createOrder` cria uma order na **API de Orders do Mercado Pago**
   (`processing_mode: manual`) e devolve `checkout_url`.
 - O usuário é redirecionado para o ambiente do Mercado Pago.
@@ -55,6 +59,7 @@ Google Gemini (`@google/genai`) · p-limit
 - O `MP_ACCESS_TOKEN` fica apenas no backend.
 
 ### Responsividade
+
 - Header com menu hambúrguer no mobile, mantendo o atalho para a conta fora do menu.
 - Catálogo, cards, carrinho e página do jogo com breakpoints próprios.
 
@@ -81,12 +86,8 @@ CREATE DATABASE "ft-gamestore";
 Depois restaure o schema:
 
 ```bash
-psql -U postgres -d ft-gamestore -f backend/db/dump-ft-gamestore-202611191318.sql
+psql -U postgres -d ft-gamestore -f backend/db/schema.sql
 ```
-
-> O dump foi gerado por `pg_dump` 18 e começa com uma linha `\restrict` e termina com
-> `\unrestrict`. Esses são meta-comandos do `psql`, não SQL. Se for restaurar por DBeaver,
-> driver Node ou PostgreSQL anterior ao 18, remova as duas linhas antes.
 
 Tabelas criadas: `games`, `users`, `orders`, `order_items`.
 
@@ -98,14 +99,14 @@ cp backend/.env.example backend/.env
 
 Preencha `backend/.env`:
 
-| Variável | Obrigatória | Para que serve |
-|---|---|---|
-| `DATABASE_URL` | sim | string de conexão do PostgreSQL |
-| `JWT_SECRET` | sim | assina os tokens de sessão |
-| `GEMINI_API_KEY` | sim | gera a análise da crítica na página do jogo |
-| `MP_ACCESS_TOKEN` | sim | cria as orders de checkout no Mercado Pago |
-| `STEAM_API_KEY` | não | sem ela, as avaliações vêm sem nome e sem avatar do autor |
-| `PORT` | não | porta da API (padrão `4000`) |
+| Variável          | Obrigatória | Para que serve                                            |
+| ----------------- | ----------- | --------------------------------------------------------- |
+| `DATABASE_URL`    | sim         | string de conexão do PostgreSQL                           |
+| `JWT_SECRET`      | sim         | assina os tokens de sessão                                |
+| `GEMINI_API_KEY`  | sim         | gera a análise da crítica na página do jogo               |
+| `MP_ACCESS_TOKEN` | sim         | cria as orders de checkout no Mercado Pago                |
+| `STEAM_API_KEY`   | não         | sem ela, as avaliações vêm sem nome e sem avatar do autor |
+| `PORT`            | não         | porta da API (padrão `4000`)                              |
 
 Gerar um `JWT_SECRET`:
 
@@ -152,13 +153,13 @@ Frontend em `http://localhost:5173`, API em `http://localhost:4000`.
 
 ## Scripts
 
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | sobe API e frontend juntos (`concurrently`) |
-| `npm run build` | compila backend (`dist/`) e frontend (`dist/`) |
-| `npm start` | roda o backend compilado |
-| `npm run catalogo -w backend` | popula o catálogo |
-| `npm run lint -w frontend` | ESLint |
+| Comando                       | O que faz                                      |
+| ----------------------------- | ---------------------------------------------- |
+| `npm run dev`                 | sobe API e frontend juntos (`concurrently`)    |
+| `npm run build`               | compila backend (`dist/`) e frontend (`dist/`) |
+| `npm start`                   | roda o backend compilado                       |
+| `npm run catalogo -w backend` | popula o catálogo                              |
+| `npm run lint -w frontend`    | ESLint                                         |
 
 ---
 
@@ -166,31 +167,31 @@ Frontend em `http://localhost:5173`, API em `http://localhost:4000`.
 
 ### Jogos — `/games`
 
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/games` | jogos populares (SteamSpy + `appdetails`), cache de 10 min |
-| GET | `/games/best-offers` | promoções ativas (CheapShark + validação na Steam) |
-| GET | `/games/catalog` | catálogo paginado, lido do PostgreSQL (`page`, `limit`) |
-| GET | `/games/gamepage-details/:gameid` | detalhes completos de um jogo |
-| GET | `/games/gamepage/critics-reviews/:gameId` | análise da crítica via Gemini, com cache em disco |
-| GET | `/games/reviews/:gameid` | avaliações de jogadores da Steam |
+| Método | Rota                                      | Descrição                                                  |
+| ------ | ----------------------------------------- | ---------------------------------------------------------- |
+| GET    | `/games`                                  | jogos populares (SteamSpy + `appdetails`), cache de 10 min |
+| GET    | `/games/best-offers`                      | promoções ativas (CheapShark + validação na Steam)         |
+| GET    | `/games/catalog`                          | catálogo paginado, lido do PostgreSQL (`page`, `limit`)    |
+| GET    | `/games/gamepage-details/:gameid`         | detalhes completos de um jogo                              |
+| GET    | `/games/gamepage/critics-reviews/:gameId` | análise da crítica via Gemini, com cache em disco          |
+| GET    | `/games/reviews/:gameid`                  | avaliações de jogadores da Steam                           |
 
 ### Autenticação — `/auth`
 
-| Método | Rota | Descrição |
-|---|---|---|
-| POST | `/auth/signup` | cria a conta, já devolve o cookie de sessão |
-| POST | `/auth/login` | autentica e devolve o cookie de sessão |
-| GET | `/auth/me` | usuário da sessão (`requireAuth`) |
-| POST | `/auth/logout` | limpa o cookie |
+| Método | Rota           | Descrição                                   |
+| ------ | -------------- | ------------------------------------------- |
+| POST   | `/auth/signup` | cria a conta, já devolve o cookie de sessão |
+| POST   | `/auth/login`  | autentica e devolve o cookie de sessão      |
+| GET    | `/auth/me`     | usuário da sessão (`requireAuth`)           |
+| POST   | `/auth/logout` | limpa o cookie                              |
 
 ### Pedidos — `/orders` (todas exigem sessão)
 
-| Método | Rota | Descrição |
-|---|---|---|
-| POST | `/orders/createOrder` | cria a order no Mercado Pago e grava o pedido |
-| GET | `/orders/userOrders` | pedidos do usuário |
-| GET | `/orders/library` | jogos comprados pelo usuário |
+| Método | Rota                  | Descrição                                     |
+| ------ | --------------------- | --------------------------------------------- |
+| POST   | `/orders/createOrder` | cria a order no Mercado Pago e grava o pedido |
+| GET    | `/orders/userOrders`  | pedidos do usuário                            |
+| GET    | `/orders/library`     | jogos comprados pelo usuário                  |
 
 ---
 
@@ -200,7 +201,7 @@ Frontend em `http://localhost:5173`, API em `http://localhost:4000`.
 FT gamestore/
 ├── backend/
 │   ├── db/
-│   │   └── dump-ft-gamestore-202611191318.sql
+│   │   └── schema.sql
 │   └── src/
 │       ├── config/env.ts              carrega e valida variáveis de ambiente
 │       ├── controllers/               regras de negócio e integrações externas
@@ -238,16 +239,16 @@ FT gamestore/
 
 ### Rotas do frontend
 
-| Rota | Página | Protegida |
-|---|---|---|
-| `/` | Home | não |
-| `/catalog` | Catálogo | não |
-| `/games/gamepage/:gameid` | Página do jogo | não |
-| `/about` | Sobre | não |
-| `/login` / `/register` | Autenticação | não |
-| `/account` | Área do cliente | **sim** |
-| `/cart` | Carrinho | **sim** |
-| `*` | 404 | não |
+| Rota                      | Página          | Protegida |
+| ------------------------- | --------------- | --------- |
+| `/`                       | Home            | não       |
+| `/catalog`                | Catálogo        | não       |
+| `/games/gamepage/:gameid` | Página do jogo  | não       |
+| `/about`                  | Sobre           | não       |
+| `/login` / `/register`    | Autenticação    | não       |
+| `/account`                | Área do cliente | **sim**   |
+| `/cart`                   | Carrinho        | **sim**   |
+| `*`                       | 404             | não       |
 
 ---
 
@@ -310,9 +311,6 @@ Estas são limitações conscientes, não bugs esquecidos:
 - **Sem webhook.** Não há confirmação assíncrona de pagamento; o fluxo depende do redirect.
 - **Sem `back_urls`.** O Mercado Pago bloqueia `localhost` e HTTP nas URLs de retorno, então
   o retorno ao site só existe depois do deploy em domínio próprio com HTTPS.
-- **Validação de entrada manual.** As rotas validam campo a campo; não há schema de
-  validação (Zod ou equivalente).
-- **Sem testes automatizados.**
 - **`STEAM_API_KEY` opcional.** Sem ela, as avaliações aparecem sem nome e sem avatar.
 
 ---
@@ -321,6 +319,6 @@ Estas são limitações conscientes, não bugs esquecidos:
 
 _Adicionar aqui._ É o que se olha primeiro.
 
-| Home | Catálogo | Página do jogo | Carrinho |
-|---|---|---|---|
-| _a preencher_ | _a preencher_ | _a preencher_ | _a preencher_ |
+| Home          | Catálogo      | Página do jogo | Carrinho      |
+| ------------- | ------------- | -------------- | ------------- |
+| _a preencher_ | _a preencher_ | _a preencher_  | _a preencher_ |

@@ -18,4 +18,5 @@ export const env = {
   STEAM_API_KEY: process.env.STEAM_API_KEY ?? "",
   DATABASE_URL: obrigatoria("DATABASE_URL"),
   MP_ACCESS_TOKEN: obrigatoria("MP_ACCESS_TOKEN"),
+  FRONTEND_URL: process.env.FRONTEND_URL ?? "",
 } as const;
