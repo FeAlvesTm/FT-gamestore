@@ -33,7 +33,6 @@ export function CategoriesSection() {
             <div key={nome} className={classes.categoryCard}>
               <Icone className={`${classes.goldText} ${classes.cardIcon}`} />
               <h1>{nome}</h1>
-              {/* TODO: substituir por contagem real quando houver endpoint de categorias */}
               <p>Ver jogos</p>
             </div>
           ))}

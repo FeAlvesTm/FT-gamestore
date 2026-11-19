@@ -1,76 +1,8 @@
 import axios from "axios";
 import { pool } from "../pool.js";
 
-/**
- * Catálogo completo — descoberta, preço e tags num arquivo só.
- *
- * Uso:
- *   npm run catalogo              → roda as fases que faltam
- *   npm run catalogo -- --force   → força redescoberta (ignora o banco)
- *
- * ─────────────────────────────────────────────────────────────────────────
- * AS TRÊS FASES
- * ─────────────────────────────────────────────────────────────────────────
- * 1. DESCOBERTA (SteamSpy, request=all)  → quais jogos existem
- *    12 páginas, ~30s. Grava price_synced_at = NULL porque o preço do
- *    SteamSpy está em DÓLAR.
- *
- * 2. PREÇO (GetItems)  → preço em BRL
- *    Lote de 50, ~90s para 5.700 jogos. É o endpoint da própria loja.
- *
- * 3. TAGS (SteamSpy, request=tag)  → tags da comunidade
- *    Uma requisição POR TAG, perguntando "quais apps têm esta tag?".
- *    ~70 tags × 1,1s ≈ 80s para cobrir o catálogo inteiro.
- *
- * Cada fase pula o que já está pronto. Rodar duas vezes não refaz nada.
- *
- * ─────────────────────────────────────────────────────────────────────────
- * POR QUE A FASE 3 NÃO USA `request=all`
- * ─────────────────────────────────────────────────────────────────────────
- * Medido em 2026-10-30: `request=all` NÃO devolve o campo `tags`.
- * O diagnóstico da fase 1 confirma na primeira execução ("campo `tags` =
- * ausente"). Tentei ler tags dali e o resultado foram 5.778 jogos com zero
- * tags gravadas.
- *
- * A saída é inverter a pergunta, igual foi feito com gênero:
- *   em vez de "quais as tags do app X?" (5.778 perguntas)
- *   perguntar "quais apps têm a tag Horror?" (~70 perguntas)
- *
- * ─────────────────────────────────────────────────────────────────────────
- * POR QUE TAGS E NÃO GÊNERO
- * ─────────────────────────────────────────────────────────────────────────
- * A Steam só tem 12 gêneros de jogo (Action, RPG, Indie...). O resto dos
- * IDs é software (Blender, FL Studio). Tag é outra escala: centenas, com
- * granularidade real (Horror, Roguelike, Souls-like, Metroidvania).
- *
- * Se o objetivo fosse esconder conteúdo adulto, o campo certo seria
- * `content descriptor` (age gate da Valve), não tag — tag é votada pela
- * comunidade e tem ruído.
- *
- * ─────────────────────────────────────────────────────────────────────────
- * ARMADILHAS QUE JÁ CUSTARAM RODADAS INTEIRAS
- * ─────────────────────────────────────────────────────────────────────────
- * • `request=all` NÃO tem `tags`. Só `request=tag&tag=X` funciona.
- *
- * • GetItems NÃO tem `item.price`. O preço está em `best_purchase_option`,
- *   e os valores vêm como STRING ("3299"), não number.
- *
- * • GetItems NÃO devolve gênero nem tag. O campo `categories` que ele traz
- *   é single-player/co-op/achievements — OUTRA COISA.
- *
- * • A vírgula de `appids=1,2,3` NÃO pode ir via `params` do axios: ele
- *   encoda como `%2C` e a Steam devolve HTTP 400. A URL é montada à mão.
- *
- * • Bloqueio da Steam vem como 429, 403, ou 200 com HTML no lugar do JSON.
- *   HTTP 400 NÃO é bloqueio — é erro de formato.
- *
- * • O SteamSpy bloqueia devolvendo `{}` em vez de 429. Por isso a pausa de
- *   1,1s entre requisições.
- */
-
 const TIMEOUT_MS = 30_000;
 
-// ── Descoberta ────────────────────────────────────────────────────────────
 const PAGINAS_STEAMSPY = 12;
 const PAUSA_STEAMSPY_MS = 1100;
 const MIN_POSITIVAS = 500;
@@ -78,34 +10,13 @@ const MIN_RATIO = 0.65;
 const MIN_OWNERS = 20_000;
 const MIN_PRECO_CENTAVOS = 100;
 
-// ── Preço ─────────────────────────────────────────────────────────────────
 const APPIDS_POR_LOTE_PRECO = 50;
 
-// ── Tags ──────────────────────────────────────────────────────────────────
-/**
- * Quantas tags guardar por jogo.
- *
- * Na consulta reversa a ordem em que a tag aparece é a ordem de
- * TAGS_POPULARES, não a votação da comunidade. Por isso a lista está
- * ordenada do mais definidor para o mais genérico: se um jogo só couber
- * com 10, as 10 primeiras que casarem são as mais descritivas.
- */
 const MAX_TAGS_POR_JOGO = 10;
 
-/** Quantos pares (appid, tags) vão por UPDATE em massa. */
 const TAMANHO_UPDATE_TAGS = 500;
 
-/**
- * Tags consultadas no SteamSpy.
- *
- * A Steam tem centenas; listar todas seriam centenas de requisições. Esta
- * lista cobre o que aparece com frequência e o que serve de filtro útil
- * (inclusive `Nudity` / `Sexual Content`, que o front pode esconder).
- *
- * Acrescentar tag aqui é uma linha — a próxima execução já a inclui.
- */
 const TAGS_POPULARES = [
-  // Gêneros (também são tags)
   "Action",
   "Adventure",
   "RPG",
@@ -119,7 +30,6 @@ const TAGS_POPULARES = [
   "Early Access",
   "Free to Play",
 
-  // Estrutura de jogo
   "Singleplayer",
   "Multiplayer",
   "Co-op",
@@ -133,7 +43,6 @@ const TAGS_POPULARES = [
   "Multiple Endings",
   "Linear",
 
-  // Tom e tema
   "Horror",
   "Psychological Horror",
   "Survival Horror",
@@ -154,7 +63,6 @@ const TAGS_POPULARES = [
   "Cute",
   "Relaxing",
 
-  // Mecânica
   "FPS",
   "Shooter",
   "Third-Person Shooter",
@@ -184,7 +92,6 @@ const TAGS_POPULARES = [
   "Point & Click",
   "Idler",
 
-  // Apresentação
   "2D",
   "3D",
   "Pixel Art",
@@ -194,14 +101,12 @@ const TAGS_POPULARES = [
   "Stylized",
   "Great Soundtrack",
 
-  // Dificuldade e público
   "Difficult",
   "Souls-like",
   "Family Friendly",
   "Violent",
   "Gore",
 
-  // Conteúdo adulto (o front pode filtrar)
   "Nudity",
   "Sexual Content",
 ];
@@ -213,10 +118,6 @@ const USER_AGENT =
   "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
 const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-// ══════════════════════════════════════════════════════════════════════════
-// Tipos
-// ══════════════════════════════════════════════════════════════════════════
 
 interface JogoSteamSpy {
   appid: number;
@@ -247,7 +148,6 @@ interface StoreItem {
   price?: PurchaseOption;
 }
 
-/** Bloqueio da Steam: interrompe tudo, não é retentável. */
 class BloqueadoError extends Error {
   constructor(public status: number) {
     super(`Steam bloqueou (HTTP ${status})`);
@@ -255,11 +155,6 @@ class BloqueadoError extends Error {
   }
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-// Helpers
-// ══════════════════════════════════════════════════════════════════════════
-
-/** "1,000,000 .. 2,000,000" → 1000000 */
 function parseOwners(texto: string | undefined): number {
   if (!texto) return 0;
   const primeiro = texto.split("..")[0];
@@ -287,7 +182,6 @@ async function buscarPaginaSteamSpy(pagina: number): Promise<JogoSteamSpy[]> {
     headers: { "User-Agent": USER_AGENT },
   });
 
-  // Bloqueio do SteamSpy vem como `{}`, não como HTTP 429.
   const valores = Object.values(data ?? {}) as JogoSteamSpy[];
 
   if (valores.length === 0) {
@@ -297,7 +191,6 @@ async function buscarPaginaSteamSpy(pagina: number): Promise<JogoSteamSpy[]> {
   return valores;
 }
 
-/** Busca todos os appids que têm determinada tag. */
 async function buscarAppidsDaTag(tag: string): Promise<number[]> {
   const { data } = await axios.get("https://steamspy.com/api.php", {
     params: { request: "tag", tag },
@@ -315,10 +208,6 @@ async function buscarAppidsDaTag(tag: string): Promise<number[]> {
     .map((j) => j.appid)
     .filter((id): id is number => typeof id === "number");
 }
-
-// ══════════════════════════════════════════════════════════════════════════
-// FASE 1 — Descoberta (SteamSpy)
-// ══════════════════════════════════════════════════════════════════════════
 
 async function faseDescoberta(force: boolean) {
   const { rows } = await pool.query<{ total: number }>(
@@ -378,14 +267,6 @@ async function faseDescoberta(force: boolean) {
     await client.query("BEGIN");
 
     for (const jogo of aprovados.values()) {
-      /**
-       * `price_synced_at = NULL`: o preço do SteamSpy está em DÓLAR.
-       * Marcar NULL faz o catálogo exibir USD (honesto) até a fase 2.
-       *
-       * `tags` NÃO é escrito aqui — `request=all` não devolve tags. Quem
-       * preenche é a fase 3, com `request=tag`. Este UPDATE só preserva o
-       * que já existir.
-       */
       await client.query(
         `INSERT INTO games (
            appid, name, developer, publisher, genre,
@@ -437,10 +318,6 @@ async function faseDescoberta(force: boolean) {
   console.log(`      ${aprovados.size} jogos descobertos\n`);
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-// FASE 2 — Preço em BRL (GetItems, em lote)
-// ══════════════════════════════════════════════════════════════════════════
-
 function paraNumero(valor: string | number | undefined): number | null {
   if (valor === undefined || valor === null) return null;
   const n = typeof valor === "string" ? Number(valor) : valor;
@@ -488,7 +365,9 @@ async function buscarLotePreco(appids: number[]): Promise<StoreItem[]> {
 
   const itens = data?.response?.store_items;
   if (!Array.isArray(itens)) {
-    throw new Error(`Resposta inesperada: ${JSON.stringify(data).slice(0, 200)}`);
+    throw new Error(
+      `Resposta inesperada: ${JSON.stringify(data).slice(0, 200)}`,
+    );
   }
 
   return itens as StoreItem[];
@@ -594,11 +473,6 @@ async function fasePreco() {
   console.log(`      ${comPreco} com preço em BRL\n`);
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-// FASE 3 — Tags (SteamSpy, pergunta invertida)
-// ══════════════════════════════════════════════════════════════════════════
-
-/** Grava pares (appid, tags) em lote, via jsonb_to_recordset. */
 async function gravarTags(
   pares: { appid: number; tags: string }[],
 ): Promise<void> {
@@ -612,10 +486,6 @@ async function gravarTags(
     for (let i = 0; i < pares.length; i += TAMANHO_UPDATE_TAGS) {
       const lote = pares.slice(i, i + TAMANHO_UPDATE_TAGS);
 
-      /**
-       * Um comando por lote de 500, em vez de 500 UPDATEs separados.
-       * A transação é única: ou grava tudo, ou nada.
-       */
       await client.query(
         `UPDATE games SET tags = x.tags
            FROM jsonb_to_recordset($1::jsonb) AS x(appid int, tags text)
@@ -655,7 +525,6 @@ async function faseTags(force: boolean) {
       `(1 por tag)\n`,
   );
 
-  /** appid → tags na ordem em que TAGS_POPULARES foi percorrida */
   const mapa = new Map<number, string[]>();
   let falhas = 0;
 
@@ -670,7 +539,6 @@ async function faseTags(force: boolean) {
         acertos++;
         const atual = mapa.get(appid) ?? [];
 
-        // Evita duplicata (a lista tem "Souls-like" duas vezes)
         if (!atual.includes(tag) && atual.length < MAX_TAGS_POR_JOGO) {
           atual.push(tag);
           mapa.set(appid, atual);
@@ -719,10 +587,6 @@ async function faseTags(force: boolean) {
   );
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-// Main
-// ══════════════════════════════════════════════════════════════════════════
-
 async function main() {
   const force = process.argv.includes("--force");
 
@@ -746,10 +610,6 @@ async function main() {
 
   const r = rows[0];
 
-  /**
-   * As tags são armazenadas como CSV por jogo. Para contar as distintas,
-   * é preciso explodir a string — daí a consulta separada com unnest.
-   */
   const { rows: distintas } = await pool.query<{ total: number }>(
     `SELECT COUNT(DISTINCT TRIM(t))::int AS total
        FROM games, unnest(string_to_array(tags, ',')) AS t

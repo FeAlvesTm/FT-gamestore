@@ -7,6 +7,8 @@ interface GameCardProps {
   game: GameSummary;
 }
 
+const START_OFFSET = 6;
+
 export function GameCard({ game }: GameCardProps) {
   const {
     id,
@@ -21,8 +23,6 @@ export function GameCard({ game }: GameCardProps) {
 
   const [isHovered, setIsHovered] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-
-  const START_OFFSET = 6;
 
   const handleMouseEnter = () => {
     setIsHovered(true);

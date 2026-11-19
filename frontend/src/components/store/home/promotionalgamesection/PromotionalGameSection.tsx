@@ -1,39 +1,18 @@
 import classes from "./PromotionalGameSection.module.css";
-import { useEffect, useState, type SyntheticEvent } from "react";
 import { Link } from "react-router";
-import {
-  getBestOffers,
-  type GameOffer,
-} from "../../../../services/gamesService";
 import DOMPurify from "dompurify";
 import { useCart } from "@/context/useCart";
 import { useAdicionarAoCarrinho } from "@/hooks/useAdicionarAoCarrinho";
+import { useBestOffers } from "@/hooks/useBestOffers";
+import type { SyntheticEvent } from "react";
 
 export function PromotionalGameSection() {
-  const [game, setGame] = useState<GameOffer | null>(null);
+  const { offers } = useBestOffers();
   const { verify } = useCart();
   const adicionarAoCarrinho = useAdicionarAoCarrinho();
 
-  useEffect(() => {
-    let ativo = true;
+  const game = offers[0] ?? null;
 
-    getBestOffers()
-      .then((data) => {
-        // `data[0]` pode não existir: o backend devolve [] quando todas as
-        // ofertas foram descartadas (Steam indisponível, sem desconto ativo,
-        // ou bloqueio de rate limit). Sem o `?? null` e sem guarda, ler
-        // `.shortDescription` de undefined quebra o efeito.
-        if (ativo) setGame(data[0] ?? null);
-      })
-      .catch((err) => console.error("Erro ao carregar destaque:", err));
-
-    return () => {
-      ativo = false;
-    };
-  }, []);
-
-  // Sem jogo carregado não há como montar a URL: renderizar agora
-  // geraria uma requisição para ".../apps/undefined/library_hero_2x.jpg"
   if (!game) return null;
 
   const noCarrinho = verify(game.id);

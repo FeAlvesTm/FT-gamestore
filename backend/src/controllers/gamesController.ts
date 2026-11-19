@@ -1,46 +1,18 @@
 import axios from "axios";
 import { Request, Response } from "express";
 import pLimit from "p-limit";
-import { BloqueadoError } from "../services/steamSync.js";
+import { BloqueadoError } from "../services/steamErrors.js";
 
-const TTL = 10 * 60 * 1000; // 10 minutos
+const TTL = 10 * 60 * 1000;
 
-/**
- * Timeout das chamadas ao appdetails.
- *
- * Sem isso, uma Steam lenta deixa a requisição pendurada indefinidamente —
- * o navegador só vê "carregando", e não há erro para diagnosticar.
- */
 const TIMEOUT_STEAM_MS = 20_000;
 
-// Fila global de concorrência: no máximo 4 requisições simultâneas
-// para a Steam, somando todos os endpoints. Evita bloqueio por IP.
 const limite = pLimit(4);
 
-/**
- * Quantos jogos o catálogo devolve.
- *
- * O SteamSpy `top100forever` devolve no máximo 100 jogos — então este é
- * também o teto físico de candidatos disponíveis.
- */
 const MAX_JOGOS_CATALOGO = 100;
 
-/**
- * Piso de avaliações positivas para considerar um jogo "grande".
- *
- * Antes era 400.000, o que derrubava quase tudo: o Cyberpunk, com 352 mil
- * positivas, ficava de fora do próprio catálogo. 100.000 positivas ainda
- * descreve um jogo grande e permite chegar perto de 100 itens.
- */
 const MIN_POSITIVAS = 10_000;
 
-/**
- * Piso de jogadores simultâneos.
- *
- * Antes era 500, que excluía jogos grandes mas com pico antigo (single
- * player, por exemplo). 50 mantém só o que ainda tem gente jogando agora
- * sem cortar clássico.
- */
 const MIN_JOGADORES_ATIVOS = 50;
 
 let cacheBestGames: { dados: unknown[]; expira: number } | null = null;
@@ -54,13 +26,6 @@ const formatarParaReal = new Intl.NumberFormat("pt-BR", {
 const USER_AGENT_NAVEGADOR =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
-/**
- * Formato (parcial) do objeto devolvido por
- * https://store.steampowered.com/api/appdetails?appids=...
- *
- * Tipar aqui é o que evita que `any` se espalhe pelo controller inteiro.
- * Todos os campos são opcionais porque a Steam varia o payload por jogo.
- */
 interface DetalhesSteam {
   name: string;
   header_image: string;
@@ -85,25 +50,10 @@ interface DetalhesSteam {
   recommendations?: { total: number };
 }
 
-/**
- * Remove `null` de um array preservando o tipo.
- *
- * Necessário porque um type predicate inline
- * (`filter((x): x is NonNullable<typeof x> => ...)`) faz o TypeScript
- * tratar o parâmetro como `any` — ele referencia o próprio parâmetro,
- * o que é circular — e com `strict: true` isso vira
- * "Parameter implicitly has an 'any' type".
- */
 function semNulos<T>(itens: (T | null)[]): T[] {
   return itens.filter((item): item is T => item !== null);
 }
 
-/**
- * A Steam devolve `pc_requirements` em dois formatos:
- *  - objeto { minimum, recommended }  (jogos normais)
- *  - array vazio []                   (jogo sem requisitos de PC)
- * Esta função normaliza os dois casos para o mesmo shape.
- */
 function normalizarRequisitos(pc: unknown): {
   minimum: string;
   recommended: string;
@@ -120,13 +70,6 @@ function normalizarRequisitos(pc: unknown): {
   };
 }
 
-/**
- * Busca os detalhes de um jogo na API da Steam.
- *
- * LANÇA BloqueadoError em 429/403 — o chamador decide o que fazer com isso.
- * Devolver null nesses casos faria o jogo parecer inexistente, e o sintoma
- * seria um 404 enganoso em vez de "Steam bloqueou".
- */
 async function buscarDetalhesSteam(
   appId: string,
 ): Promise<DetalhesSteam | null> {
@@ -136,8 +79,6 @@ async function buscarDetalhesSteam(
       params: { appids: appId, cc: "BR", l: "brazilian" },
       timeout: TIMEOUT_STEAM_MS,
       headers: { "User-Agent": USER_AGENT_NAVEGADOR },
-      // Não lançar em 4xx: precisamos ler o status para distinguir
-      // "bloqueou" de "jogo não existe".
       validateStatus: () => true,
     },
   );
@@ -146,7 +87,6 @@ async function buscarDetalhesSteam(
     throw new BloqueadoError(response.status);
   }
 
-  // Soft block: 200 com HTML no lugar do JSON
   if (typeof response.data !== "object" || response.data === null) {
     throw new BloqueadoError(response.status);
   }
@@ -171,7 +111,6 @@ export async function getBestGames(req: Request, res: Response) {
     );
     const gamesData = steamSpyResponse.data;
 
-    // A API devolve um objeto; convertemos para array para filtrar e ordenar
     const gamesArray = Object.values(gamesData) as {
       appid: string;
       price: number;
@@ -179,8 +118,6 @@ export async function getBestGames(req: Request, res: Response) {
       ccu: number;
     }[];
 
-    // Critérios: jogo pago, com grande volume de avaliações positivas
-    // e jogadores ativos recentemente (ccu = concurrent users)
     const eliteGames = gamesArray.filter(
       (game) =>
         game.positive > MIN_POSITIVAS &&
@@ -200,7 +137,6 @@ export async function getBestGames(req: Request, res: Response) {
           const data = await buscarDetalhesSteam(appId);
           if (!data) return null;
 
-          // Descarta pacotes/bundles: não têm estrutura de preço padrão
           if (!data.price_overview) return null;
 
           return {
@@ -212,11 +148,6 @@ export async function getBestGames(req: Request, res: Response) {
               data.price_overview.initial / 100,
             ),
             discountPercent: data.price_overview.discount_percent,
-            /**
-             * `appdetails` não devolve tags — só gêneros (os 12 fixos da
-             * Steam). Para o front ter um campo só, a home preenche `tags`
-             * com os gêneros. O catálogo, que lê do banco, tem tags reais.
-             */
             tags: data.genres ?? [],
             trailerUrl: data.movies?.[0]?.hls_h264 ?? "",
           };
@@ -254,9 +185,6 @@ export async function getGameById(req: Request, res: Response) {
       (key) => plataformas[key] === true,
     );
 
-    // A Steam entrega os idiomas como HTML com <br> e <strong>.
-    // Removemos o rodapé de asteriscos e quebramos por vírgula
-    // respeitando os parênteses (ex.: "Português - Brasil (Texto)")
     const cleanBaseString = (data.supported_languages ?? "").replace(
       /<br>\s*<strong>\*<\/strong>.*$/i,
       "",
@@ -314,8 +242,6 @@ export async function getBestOffers(req: Request, res: Response) {
   }
 
   try {
-    // CheapShark: maiores promoções ativas na Steam (storeID = 1),
-    // ordenadas por Deal Rating (desconto + relevância do jogo)
     const cheapSharkResponse = await axios.get(
       "https://www.cheapshark.com/api/1.0/deals?storeID=1&sortBy=Deal%20Rating&pageSize=30",
       {
@@ -334,7 +260,6 @@ export async function getBestOffers(req: Request, res: Response) {
       .filter((deal) => deal.steamAppID && Number(deal.savings) > 0)
       .map((deal) => deal.steamAppID as string);
 
-    // Remove duplicados (DLCs ou edições especiais do mesmo jogo)
     const uniqueAppIds = [...new Set(candidateAppIds)].slice(0, 30);
 
     const detailsPromises = uniqueAppIds.map((appId) =>
@@ -343,13 +268,10 @@ export async function getBestOffers(req: Request, res: Response) {
           const data = await buscarDetalhesSteam(appId);
           if (!data) return null;
 
-          // Descarta bundles e jogos sem preço padrão
           if (!data.price_overview) return null;
 
-          // Garante que a promoção ainda está ativa na Steam do Brasil
           if (data.price_overview.discount_percent === 0) return null;
 
-          // Descarta jogos com pouca representatividade
           const totalAvaliacoes = data.recommendations?.total ?? 0;
           if (totalAvaliacoes < 10000) return null;
 
@@ -382,12 +304,6 @@ export async function getBestOffers(req: Request, res: Response) {
 
     const finalResults = validOffers.slice(0, 15);
 
-    /**
-     * Lista vazia não é erro — mas é sintoma. As três causas possíveis:
-     * Steam bloqueou, nenhuma promoção passou nos filtros, ou o CheapShark
-     * não devolveu nada. O log separa isso; devolver [] em silêncio faria
-     * a home simplesmente não renderizar o destaque, sem pista.
-     */
     if (finalResults.length === 0) {
       console.warn(
         `[games] best-offers vazio: ${candidateAppIds.length} candidatos do ` +

@@ -44,7 +44,6 @@ export function Header() {
       {!isAuthPage && (
         <nav className={classes.headerNav}>
           <Link to="/catalog">Jogos</Link>
-          <Link to="/games/gamepage/1091500">Jogo</Link>
           <Link to="/about">Sobre nós</Link>
         </nav>
       )}

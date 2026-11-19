@@ -24,13 +24,6 @@
   @apply flex justify-between items-center gap-5;
 }
 
-/*
- * Envelope do input de busca.
- *
- * `relative` porque o botão de limpar (✕) é posicionado em absoluto
- * dentro dele. `flex-1` faz o campo ocupar o espaço disponível ao lado
- * do select de ordenação.
- */
 .searchWrapper {
   @apply relative flex-1 flex items-center;
 }
@@ -43,13 +36,6 @@
   @apply text-white font-medium;
 }
 
-/*
- * Esconde o ✕ nativo do `type="search"`.
- *
- * Chrome, Edge e Safari desenham seu próprio botão de limpar em inputs
- * de busca. Como temos um customizado (`.limparBusca`), sem isso o campo
- * mostraria DOIS ✕ lado a lado.
- */
 .catalogGamesSearchBar::-webkit-search-cancel-button,
 .catalogGamesSearchBar::-webkit-search-decoration {
   -webkit-appearance: none;
@@ -57,40 +43,20 @@
   display: none;
 }
 
-/*
- * Botão de limpar a busca.
- *
- * Sem ele, o usuário teria que apagar letra por letra. `pr-10` no input
- * reserva o espaço para não sobrepor o texto digitado.
- */
 .limparBusca {
   @apply absolute right-2 flex items-center justify-center w-7 h-7 rounded-full
          bg-white/10 text-white/70 text-xs cursor-pointer border-none
          transition-colors hover:bg-white/20 hover:text-white;
 }
 
-/*
- * O select de ordenação agora usa o componente Select do shadcn (Base UI).
- * A pele dele (fundo, borda, ouro no hover) fica no próprio
- * `components/ui/select.tsx` — aqui não há mais CSS de <select> nativo.
- */
-
 .catalogGamesPagination {
   @apply block;
 }
-
-/* ============================================================
- * PAGINAÇÃO DO CATÁLOGO
- * ============================================================ */
 
 .pagination {
   @apply flex flex-wrap items-center justify-center gap-2 mt-16 mb-4;
 }
 
-/*
- * Base compartilhada: número, número ativo e seta têm a mesma ALTURA.
- * Sem isso os botões "serrilham" e a barra fica torta.
- */
 .paginationButton,
 .paginationActive,
 .paginationArrow {
@@ -99,30 +65,20 @@
          transition-all duration-200 cursor-pointer;
 }
 
-/* Número inativo: discreto, só o contorno */
 .paginationButton {
   @apply w-10 text-gray-300 border-white/15 bg-transparent
          hover:border-[#d4af37] hover:text-[#d4af37];
 }
 
-/* Número ativo: preenchido em ouro, texto escuro para contraste */
 .paginationActive {
   @apply w-10 text-black border-[#d4af37] bg-[#d4af37];
 }
 
-/*
- * Setas com rótulo: mais largas que os números, com padding horizontal.
- * `gap-2` separa o ícone do texto.
- */
 .paginationArrow {
   @apply gap-2 px-4 text-gray-300 border-white/15 bg-transparent
          hover:border-[#d4af37] hover:text-[#d4af37];
 }
 
-/*
- * Primeira/última página: o clique não leva a lugar nenhum.
- * `pointer-events-none` impede o clique; a opacidade comunica o estado.
- */
 .paginationArrow:disabled {
   @apply opacity-25 cursor-not-allowed pointer-events-none;
 }

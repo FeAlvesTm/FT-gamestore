@@ -24,52 +24,24 @@ interface UsersRatingsSectionProps {
   gameId: number;
 }
 
-/**
- * Resultado da última busca, guardando junto o `gameId` que o produziu.
- *
- * Guardar o id permite DERIVAR o estado de carregamento em vez de
- * sincronizá-lo com `setState` dentro do efeito — que dispara renders em
- * cascata e é justamente o que a regra do React reclama.
- */
 type Resultado =
   | { gameId: number; situacao: "ok"; dados: ResultadoReviews }
   | { gameId: number; situacao: "erro"; dados: null };
 
-/** Quantas reviews mostrar de início. O backend devolve até 100. */
 const INICIAL = 5;
 
-/**
- * Set vazio compartilhado. Usado como fallback para não criar um `new Set()`
- * a cada render quando nenhuma review está expandida.
- */
 const NENHUMA_EXPANDIDA: ReadonlySet<string> = new Set();
 
-/**
- * "2026-09-27T21:03:41.000Z" → "27/09/2026"
- *
- * Não usamos `toLocaleDateString` direto no JSX porque ele depende do
- * locale do navegador do visitante. Aqui forçamos pt-BR.
- */
 function formatarData(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
   return d.toLocaleDateString("pt-BR");
 }
 
-/**
- * A Steam não tem nota em estrelas — só recomendação sim/não.
- * Derivamos a nota de 0 a 5 a partir do percentual positivo
- * (89% positivo ≈ 4,5 de 5), que é o mesmo critério que a loja já usava.
- */
 function notaDe0a5(percentualPositivo: number): string {
   return ((percentualPositivo / 100) * 5).toFixed(2);
 }
 
-/**
- * A Steam devolve o idioma por extenso em inglês ("english", "portuguese").
- * Aqui viramos uma sigla curta para caber abaixo do nome no card.
- * O fallback mostra o valor original em maiúsculas — nunca quebra.
- */
 const IDIOMA_SIGLA: Record<string, string> = {
   portuguese: "PT-BR",
   brazilian: "PT-BR",
@@ -131,38 +103,20 @@ function ordenarReviews(reviews: Review[], ordem: OrdemReview): Review[] {
 
 export function UsersRatingsSection({ gameId }: UsersRatingsSectionProps) {
   const [resultado, setResultado] = useState<Resultado | null>(null);
-
-  /**
-   * Guarda PARA QUAL jogo o "ver todas" foi ativado, não um boolean solto.
-   *
-   * Assim o estado é derivado (`mostrarTodasPara === gameId`): ao navegar
-   * para outro jogo, ele volta a "recolhido" sozinho — sem precisar de
-   * `setMostrarTodas(false)` dentro do efeito, que seria outro setState
-   * síncrono.
-   */
   const [mostrarTodasPara, setMostrarTodasPara] = useState<number | null>(null);
-
-  /**
-   * Mesma ideia, agora para as reviews individuais: guarda o `gameId` +
-   * o conjunto de ids expandidos. Trocar de jogo zera sozinho, sem
-   * `setState` dentro do efeito.
-   */
-
   const [ordem, setOrdem] = useState<OrdemReview>("relevancia");
-
-  const reviewsOrdenadas = useMemo(() => {
-    if (!resultado || resultado.situacao !== "ok") return [];
-    return ordenarReviews(resultado.dados.reviews, ordem);
-  }, [resultado, ordem]);
 
   const [expandidas, setExpandidas] = useState<{
     gameId: number;
     ids: Set<string>;
   } | null>(null);
 
+  const reviewsOrdenadas = useMemo(() => {
+    if (!resultado || resultado.situacao !== "ok") return [];
+    return ordenarReviews(resultado.dados.reviews, ordem);
+  }, [resultado, ordem]);
+
   useEffect(() => {
-    // Flag de cleanup: evita setState em componente já desmontado
-    // (o StrictMode do React dispara o efeito duas vezes em dev)
     let ativo = true;
 
     fetchGameReviews(gameId, "brazilian")
@@ -178,12 +132,6 @@ export function UsersRatingsSection({ gameId }: UsersRatingsSectionProps) {
     };
   }, [gameId]);
 
-  /**
-   * Derivação com `&&` em vez de `?.` de propósito: o TypeScript só
-   * consegue estreitar o tipo (provar que `expandidas` não é null) numa
-   * comparação direta. Com `expandidas?.gameId === gameId` ele não
-   * estreita, e `expandidas.ids` falharia como "possibly null".
-   */
   const idsExpandidos: ReadonlySet<string> =
     expandidas && expandidas.gameId === gameId
       ? expandidas.ids
@@ -191,8 +139,6 @@ export function UsersRatingsSection({ gameId }: UsersRatingsSectionProps) {
 
   const alternarReview = (id: string) => {
     setExpandidas((atual) => {
-      // Copy-on-write: clona o Set para o React detectar a mudança,
-      // já que mutar o Set no lugar não dispara re-render.
       const base = atual && atual.gameId === gameId ? atual.ids : null;
       const ids = new Set<string>(base ?? []);
 
@@ -203,9 +149,6 @@ export function UsersRatingsSection({ gameId }: UsersRatingsSectionProps) {
     });
   };
 
-  // Carregando quando ainda não há resultado OU quando o resultado é de
-  // outro jogo (navegar de /games/gamepage/1 para .../2 não remonta o
-  // componente). Nenhum setState síncrono necessário.
   if (!resultado || resultado.gameId !== gameId) {
     return (
       <section className={classes.usersRatingsSection}>
@@ -232,7 +175,6 @@ export function UsersRatingsSection({ gameId }: UsersRatingsSectionProps) {
     : reviewsOrdenadas.slice(0, INICIAL);
   const percentualNegativo = 100 - resumo.percentualPositivo;
 
-  // Sem reviews em PT-BR não há o que mostrar: evita seção vazia na tela.
   if (reviews.length === 0) {
     return (
       <section className={classes.usersRatingsSection}>
@@ -329,8 +271,6 @@ export function UsersRatingsSection({ gameId }: UsersRatingsSectionProps) {
                       className={classes.userProfileImage}
                     />
                   ) : (
-                    // Perfil privado, conta deletada ou STEAM_API_KEY ausente.
-                    // O bloco mantém o tamanho para o layout não pular.
                     <div
                       className={classes.userProfileImage}
                       aria-hidden="true"

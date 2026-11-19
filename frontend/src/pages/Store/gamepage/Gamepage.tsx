@@ -11,13 +11,6 @@ import { useParams } from "react-router";
 import { getGameById, type GameDetails } from "../../../services/gamesService";
 import { Placeholder } from "../../../components/ui/Placeholder";
 
-/**
- * Resultado da última busca, guardando junto o `gameid` que o produziu.
- *
- * Guardar o id permite DERIVAR o estado de carregamento em vez de
- * sincronizá-lo com `setState` dentro do efeito — que dispara renders
- * em cascata e é justamente o que a regra do React reclama.
- */
 type Resultado =
   | { gameid: string; situacao: "ok"; game: GameDetails }
   | { gameid: string; situacao: "erro"; game: null };
@@ -30,8 +23,6 @@ export function GamePage() {
   useEffect(() => {
     if (!gameid) return;
 
-    // Flag de cleanup: evita setState em componente já desmontado
-    // (o StrictMode do React dispara o efeito duas vezes em dev)
     let ativo = true;
 
     getGameById(gameid)
@@ -47,9 +38,6 @@ export function GamePage() {
     };
   }, [gameid]);
 
-  // Carregando quando ainda não há resultado OU quando o resultado é de
-  // outro jogo (caso de navegar de /games/gamepage/1 para .../2, em que o
-  // componente não remonta). Nenhum setState síncrono necessário.
   if (!resultado || resultado.gameid !== gameid) {
     return (
       <Layout>

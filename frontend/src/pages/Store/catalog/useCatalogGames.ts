@@ -19,8 +19,6 @@ export function useCatalogGames() {
   });
 
   useEffect(() => {
-    // Flag de cleanup: evita setState em componente já desmontado
-    // (o StrictMode do React dispara o efeito duas vezes em dev).
     let ativo = true;
 
     getAllCatalogGames((carregados, total) => {

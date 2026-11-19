@@ -5,7 +5,7 @@
 }
 
 .wrap {
-  @apply mx-auto mt-20 w-full max-w-[1080px];
+  @apply mx-auto mt-20 w-full max-w-[1450px];
 }
 
 .hero {
@@ -179,24 +179,29 @@
 }
 
 .gridJogos {
-  @apply mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4;
+  @apply mt-6 grid grid-cols-3 gap-10;
 }
 
 .jogoFantasma {
-  @apply overflow-hidden rounded-lg border border-[#2A2F3A] bg-[#181B21] p-2;
+  @apply overflow-hidden rounded-lg  bg-[#181B21] transition-all duration-300 border-2 border-transparent;
+
+  background:
+    linear-gradient(#18181b, #18181b) padding-box,
+    linear-gradient(135deg, #d4af37, #ffdf00, #976301) border-box;
+}
+
+.jogoFantasma:hover {
+  scale: 1.1;
+  cursor: pointer;
 }
 
 .jogoCapa {
-  @apply mb-3 w-full rounded bg-[#272C37];
-  aspect-ratio: 3 / 2;
+  @apply w-full rounded bg-[#272C37] object-cover;
+  aspect-ratio: 1.5 / 1;
 }
 
-.jogoLinha {
-  @apply mb-2 h-2.5 w-full rounded bg-[#272C37];
-}
-
-.jogoLinhaCurta {
-  @apply h-2.5 w-1/2 rounded bg-[#22262E];
+.jogoNome {
+  @apply truncate px-3 py-2 font-montserrat text-sm font-semibold text-white;
 }
 
 .tabela {
@@ -218,18 +223,6 @@
   @apply border-t border-[#22262E];
 }
 
-.esqueletoLinha {
-  @apply h-2.5 w-full rounded bg-[#272C37];
-}
-
-.esqueletoLinhaCurta {
-  @apply h-2.5 w-2/3 rounded bg-[#22262E];
-}
-
-.rodape {
-  @apply mt-8 text-center text-xs text-gray-600;
-}
-
 @media (max-width: 640px) {
   .tabelaCabecalho {
     display: none;
@@ -237,13 +230,5 @@
 
   .tabelaLinha {
     grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btnPrimario,
-  .menuItem,
-  .btnSair {
-    transition: none;
   }
 }

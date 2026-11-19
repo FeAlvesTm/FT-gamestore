@@ -12,16 +12,13 @@ interface GameNameSliderProps {
 }
 
 export function GameSlider({ gameName, screenshots }: GameNameSliderProps) {
-  // Ref das miniaturas
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperClass | null>(null);
 
-  // Refs dos seus botões customizados
   const [prevEl, setPrevEl] = useState<HTMLButtonElement | null>(null);
   const [nextEl, setNextEl] = useState<HTMLButtonElement | null>(null);
 
   return (
     <div className="w-full">
-      {/* 1. ESTRUTURA PRINCIPAL (USA SEUS BOTÕES E O SLIDERCONTAINER) */}
       <div className={classes.sliderContainer}>
         <button
           ref={setPrevEl}
@@ -64,7 +61,6 @@ export function GameSlider({ gameName, screenshots }: GameNameSliderProps) {
         </button>
       </div>
 
-      {/* 2. ESTEIRA DE MINIATURAS (EMBAIXO DA IMAGEM PRINCIPAL) */}
       <div className={classes.thumbsContainer}>
         <Swiper
           className={classes.thumbsSwiper}

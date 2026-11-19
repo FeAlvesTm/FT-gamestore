@@ -9,3 +9,7 @@ ordersRouter.post(
   requireAuth,
   checkoutController.createMpOrder,
 );
+
+ordersRouter.get("/userOrders", requireAuth, checkoutController.getUserOrders);
+
+ordersRouter.get("/library", requireAuth, checkoutController.getLibrary);
