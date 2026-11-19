@@ -42,6 +42,7 @@
 
 .gameLogoBox {
   @apply absolute inset-x-0 flex justify-center -top-15 z-20 scale-100
+        pointer-events-none
         lg:block lg:left-1/8 lg:-top-80 lg:scale-100;
 }
 
