@@ -2,23 +2,23 @@ import classes from "./AuthForms.module.css";
 import type { Modo } from "@/pages/auth/AuthPage";
 import { type FormEvent } from "react";
 
-interface SignupForm {
+interface SignupFormProps {
   setSignupName: (value: string) => void;
   setSignupEmail: (value: string) => void;
   setSignupPassword: (value: string) => void;
   trocarModo: (value: Modo) => void;
   handleSubmit: (e: FormEvent<HTMLFormElement>) => Promise<void>;
-  modo: string;
+  modo: Modo;
   carregando: boolean;
   erro: string;
 }
 
-interface SigninForm {
+interface SigninFormProps {
   setEmail: (value: string) => void;
   setPassword: (value: string) => void;
   trocarModo: (value: Modo) => void;
   handleSubmit: (e: FormEvent<HTMLFormElement>) => Promise<void>;
-  modo: string;
+  modo: Modo;
   carregando: boolean;
   erro: string;
 }
@@ -32,7 +32,7 @@ export function SignupForm({
   modo,
   carregando,
   erro,
-}: SignupForm) {
+}: SignupFormProps) {
   return (
     <div className={classes.signupContainer}>
       <form className={classes.authForm} onSubmit={handleSubmit}>
@@ -118,7 +118,7 @@ export function SigninForm({
   modo,
   carregando,
   erro,
-}: SigninForm) {
+}: SigninFormProps) {
   return (
     <div className={classes.signinContainer}>
       <form className={classes.authForm} onSubmit={handleSubmit}>

@@ -2,7 +2,7 @@ import type { Filtros, Ordem } from "./catalogTypes";
 import { PRECO_MAX, MAX_TAGS_NA_SIDEBAR } from "./catalogTypes";
 import type { GameSummary } from "../../../services/gamesService";
 import { precoNumerico } from "@/lib/preco";
-/** Tags com menos jogos que isto não entram na sidebar. */
+
 const MIN_JOGOS_POR_TAG = 3;
 
 export function normalizar(texto: string): string {
@@ -18,15 +18,6 @@ export interface TagDisponivel {
   quantidade: number;
 }
 
-/**
- * Conta as tags mais frequentes do catálogo.
- *
- * Duas diferenças em relação à versão de gênero:
- *  - corta em MAX_TAGS_NA_SIDEBAR (a Steam tem centenas de tags; gênero
- *    eram só 12 e cabiam todos)
- *  - ordena por frequência, então a sidebar mostra o que o catálogo tem
- *    de fato, não o que a Steam tem de catálogo global
- */
 export function contarTags(todos: GameSummary[]): TagDisponivel[] {
   const contagem = new Map<string, number>();
 
@@ -107,7 +98,6 @@ export function ordenarJogos(
 
     case "relevancia":
     default:
-      // O backend já devolve em `positive DESC`. Não reordenar preserva.
       return copia;
   }
 }

@@ -9,6 +9,7 @@ interface CheckoutItems {
   id: number;
   gameName: string;
   price: number;
+  headerImage: string;
 }
 
 export async function createCheckout(

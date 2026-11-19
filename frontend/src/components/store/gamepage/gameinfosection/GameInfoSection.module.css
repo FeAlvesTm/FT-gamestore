@@ -4,11 +4,6 @@
   @apply relative w-full z-20 h-auto;
 }
 
-/*
- * Fundo em degradê em vez de cor sólida: o banner do jogo é `fixed` e
- * fica atrás do conteúdo. Com o topo transparente, a arte aparece ao
- * rolar; conforme desce, o fundo solidifica para o texto ficar legível.
- */
 .gameContentWrapper {
   @apply relative z-10 min-h-300 w-full bg-[#16181C]/80;
 }
@@ -95,7 +90,6 @@
 
 .addToCartButton::before {
   content: "";
-  /* O segredo está aqui: w-[250%] + aspect-square garante alcance em botões largos */
   @apply absolute top-1/2 left-1/2 w-[200%] aspect-square -z-20 pointer-events-none;
   background: conic-gradient(
     from 0deg,
@@ -130,11 +124,6 @@
   @apply flex flex-col gap-10 w-full pr-20;
 }
 
-/*
- * Descrição recolhida: altura máxima + fade no rodapé.
- * O gradiente aponta para a mesma cor do fundo (#16181C), então o texto
- * "dissolve" em vez de ser cortado a faca.
- */
 .descricaoRecolhida {
   @apply relative max-h-[420px] overflow-hidden;
 }
@@ -145,7 +134,6 @@
   background: linear-gradient(to top, #16181c 15%, transparent);
 }
 
-/* Botão "Mostrar mais" — mesmo dourado dos outros CTAs da loja */
 .descricaoToggle {
   @apply mt-4 inline-flex items-center gap-2 text-[#d4af37] text-sm font-semibold bg-transparent border-none cursor-pointer underline underline-offset-4 transition-colors hover:text-[#ffdf00];
 }

@@ -12,6 +12,8 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
+const CATEGORIAS_VISIVEIS = 5;
+
 export function GameInfoSection(props: GameDetails) {
   const {
     id,
@@ -30,32 +32,25 @@ export function GameInfoSection(props: GameDetails) {
     initialPrice,
     discountPercent,
   } = props;
+
   const [showAll, setShowAll] = useState(false);
-  const visibleCategories = showAll ? categories : categories.slice(0, 5);
-  const remainingCategories = categories.length - 3;
+  const visibleCategories = showAll
+    ? categories
+    : categories.slice(0, CATEGORIAS_VISIVEIS);
+  const remainingCategories = categories.length - CATEGORIAS_VISIVEIS;
 
   const { verify } = useCart();
   const adicionarAoCarrinho = useAdicionarAoCarrinho();
   const noCarrinho = verify(id);
 
-  /**
-   * A descrição pode ser muito mais alta que a coluna da direita
-   * (requisitos do sistema), desbalanceando o grid. Acima de ~1200
-   * caracteres de HTML, recolhemos para 420px com fade e oferecemos
-   * o botão "Mostrar mais".
-   */
   const [descricaoExpandida, setDescricaoExpandida] = useState(false);
   const descricaoEhLonga = (detailedDescription ?? "").length > 1200;
 
   return (
     <section className={classes.gameInfoSection}>
-      {/* FOLHA DO CONTEÚDO - MESMO TAMANHO DA WALLPAPER */}
       <div className={classes.gameContentWrapper}>
-        {/* CONTEÚDO - 70% */}
         <div className={classes.gameContent}>
           <div className={classes.gameInfo}>
-            {/* <h1>{gameName} </h1> */}
-
             <div className={classes.gameGenres}>
               {genres.map((genre) => (
                 <span key={genre.id}>{genre.description}</span>
@@ -64,7 +59,7 @@ export function GameInfoSection(props: GameDetails) {
 
             <div className={classes.gameRating}>
               {visibleCategories.map((cat, index) => (
-                <span>
+                <span key={cat.id}>
                   {cat.description}
                   {index < visibleCategories.length - 1 && ", "}
                 </span>
@@ -76,9 +71,6 @@ export function GameInfoSection(props: GameDetails) {
               src={`https://cdn.akamai.steamstatic.com/steam/apps/${id}/logo.png`}
               alt={gameName}
               onError={(e) => {
-                // Nem todo jogo tem logo.png no CDN da Steam (é convenção,
-                // não campo da API). Sem logo, o <h1> com o nome acima
-                // já cobre a informação — então só escondemos a imagem.
                 e.currentTarget.style.display = "none";
               }}
             />
@@ -158,7 +150,6 @@ export function GameInfoSection(props: GameDetails) {
                     />
                   </div>
 
-                  {/* Requisitos Recomendados */}
                   <div className={classes.requirementBox}>
                     <strong className={classes.recommended}>
                       Recommended system requirements

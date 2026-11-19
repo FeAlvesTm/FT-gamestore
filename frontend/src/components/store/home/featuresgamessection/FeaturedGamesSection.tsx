@@ -1,36 +1,10 @@
 import classes from "./FeaturedGamesSection.module.css";
-import { useEffect, useState } from "react";
-import {
-  getBestGames,
-  type GameSummary,
-} from "../../../../services/gamesService";
 import { GameCard } from "../../gamepage/productsrecommendationssection/gamecard/GameCard";
 import { Placeholder } from "../../../ui/Placeholder";
-
-type Status = "carregando" | "ok" | "erro";
+import { useBestGames } from "@/hooks/useBestGames";
 
 export function FeaturedGamesSection() {
-  const [games, setGames] = useState<GameSummary[]>([]);
-  const [status, setStatus] = useState<Status>("carregando");
-
-  useEffect(() => {
-    let ativo = true;
-
-    getBestGames()
-      .then((dados) => {
-        if (!ativo) return;
-        setGames(dados);
-        setStatus("ok");
-      })
-      .catch(() => {
-        if (!ativo) return;
-        setStatus("erro");
-      });
-
-    return () => {
-      ativo = false;
-    };
-  }, []);
+  const { games, status } = useBestGames();
 
   return (
     <section className={classes.featuredGamesSection}>
@@ -48,7 +22,7 @@ export function FeaturedGamesSection() {
         />
       )}
 
-      {status === "ok" && (
+      {status === "pronto" && (
         <div className={classes.featuredGamesList}>
           {games.slice(0, 21).map((game) => (
             <GameCard key={game.id} game={game} />

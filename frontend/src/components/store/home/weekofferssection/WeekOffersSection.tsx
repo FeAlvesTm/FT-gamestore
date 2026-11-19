@@ -1,38 +1,12 @@
 import classes from "./WeekOffersSection.module.css";
-import { useEffect, useState } from "react";
-import {
-  getBestOffers,
-  type GameOffer,
-} from "../../../../services/gamesService";
 import { WeekOfferGameCard } from "./WeekOfferGamecard";
 import { Placeholder } from "../../../ui/Placeholder";
-
-type Status = "carregando" | "ok" | "erro";
+import { useBestOffers } from "@/hooks/useBestOffers";
 
 export function WeekOffersSection() {
-  const [games, setGames] = useState<GameOffer[]>([]);
-  const [status, setStatus] = useState<Status>("carregando");
+  const { offers, status } = useBestOffers();
 
-  useEffect(() => {
-    let ativo = true;
-
-    getBestOffers()
-      .then((dados) => {
-        if (!ativo) return;
-        setGames(dados);
-        setStatus("ok");
-      })
-      .catch(() => {
-        if (!ativo) return;
-        setStatus("erro");
-      });
-
-    return () => {
-      ativo = false;
-    };
-  }, []);
-
-  const ofertas = games.filter((game) => game.discountPercent > 0).slice(0, 8);
+  const ofertas = offers.filter((game) => game.discountPercent > 0).slice(0, 8);
 
   return (
     <section className={classes.weekOffersSection}>
@@ -51,7 +25,7 @@ export function WeekOffersSection() {
           />
         )}
 
-        {status === "ok" && (
+        {status === "pronto" && (
           <div className={classes.weekOffersContainer}>
             {ofertas.map((game) => (
               <WeekOfferGameCard key={game.id} game={game} />

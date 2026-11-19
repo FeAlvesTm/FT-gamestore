@@ -1,7 +1,14 @@
 import { Layout } from "../layout/Layout";
 import classes from "./Account.module.css";
-import { useState, type ReactNode } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { useUser } from "@/context/useUser";
+import {
+  getUserOrders,
+  getLibrary,
+  type UserOrders,
+  type LibraryGame,
+} from "@/services/userService";
+import { formatarBRL } from "@/lib/preco";
 
 type Aba = "visao" | "biblioteca" | "pedidos";
 
@@ -102,6 +109,18 @@ function EstadoVazio({
 export function Account() {
   const [aba, setAba] = useState<Aba>("visao");
   const { user, sair } = useUser();
+  const [orders, setOrders] = useState<UserOrders[]>([]);
+  const [library, setLibrary] = useState<LibraryGame[]>([]);
+
+  useEffect(() => {
+    getUserOrders()
+      .then(setOrders)
+      .catch(() => setOrders([]));
+
+    getLibrary()
+      .then(setLibrary)
+      .catch(() => setLibrary([]));
+  }, []);
 
   return (
     <Layout>
@@ -205,25 +224,32 @@ export function Account() {
               {aba === "biblioteca" && (
                 <section className={classes.card}>
                   <h2 className={classes.cardTitulo}>Biblioteca</h2>
-                  <p className={classes.cardTexto}>
-                    Jogos comprados aparecem aqui depois do checkout.
-                  </p>
 
-                  <div className={classes.gridJogos} aria-hidden="true">
-                    {[0, 1, 2, 3].map((i) => (
-                      <div key={i} className={classes.jogoFantasma}>
-                        <div className={classes.jogoCapa} />
-                        <div className={classes.jogoLinha} />
-                        <div className={classes.jogoLinhaCurta} />
-                      </div>
-                    ))}
-                  </div>
-
-                  <EstadoVazio
-                    icone={<IconeBiblioteca />}
-                    titulo="Nenhum jogo na biblioteca"
-                    texto="Quando você comprar um jogo, ele fica disponível aqui."
-                  />
+                  {library.length > 0 ? (
+                    <div className={classes.gridJogos}>
+                      {library.map((jogo) => (
+                        <div
+                          key={`${jogo.appid}-${jogo.created_at}`}
+                          className={classes.jogoFantasma}
+                        >
+                          {jogo.header_image && (
+                            <img
+                              src={jogo.header_image}
+                              alt={jogo.game_name}
+                              className={classes.jogoCapa}
+                            />
+                          )}
+                          <p className={classes.jogoNome}>{jogo.game_name}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <EstadoVazio
+                      icone={<IconeBiblioteca />}
+                      titulo="Nenhum jogo na biblioteca"
+                      texto="Quando você comprar um jogo, ele fica disponível aqui."
+                    />
+                  )}
                 </section>
               )}
 
@@ -234,37 +260,39 @@ export function Account() {
                     Histórico de compras, com status e nota fiscal.
                   </p>
 
-                  <div className={classes.tabela} aria-hidden="true">
-                    <div className={classes.tabelaCabecalho}>
-                      <span>Pedido</span>
-                      <span>Data</span>
-                      <span>Status</span>
-                      <span>Total</span>
-                    </div>
-
-                    {[0, 1, 2].map((i) => (
-                      <div key={i} className={classes.tabelaLinha}>
-                        <span className={classes.esqueletoLinha} />
-                        <span className={classes.esqueletoLinha} />
-                        <span className={classes.esqueletoLinhaCurta} />
-                        <span className={classes.esqueletoLinhaCurta} />
+                  {orders.length > 0 ? (
+                    <div className={classes.tabela}>
+                      <div className={classes.tabelaCabecalho}>
+                        <span>Pedido</span>
+                        <span>Data</span>
+                        <span>Status</span>
+                        <span>Total</span>
                       </div>
-                    ))}
-                  </div>
 
-                  <EstadoVazio
-                    icone={<IconePacote />}
-                    titulo="Nenhum pedido ainda"
-                    texto="Suas compras vão aparecer aqui com data, status e valor."
-                  />
+                      {orders.map((order) => (
+                        <div key={order.codigo} className={classes.tabelaLinha}>
+                          <span>{order.codigo}</span>
+                          <span>
+                            {new Date(order.created_at).toLocaleDateString(
+                              "pt-BR",
+                            )}
+                          </span>
+                          <span>{order.status}</span>
+                          <span>{formatarBRL(order.total_cents / 100)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <EstadoVazio
+                      icone={<IconePacote />}
+                      titulo="Nenhum pedido ainda"
+                      texto="Suas compras vão aparecer aqui com data, status e valor."
+                    />
+                  )}
                 </section>
               )}
             </div>
           </div>
-
-          <p className={classes.rodape}>
-            Esqueleto de interface — sem dados e sem chamada de API.
-          </p>
         </div>
       </section>
     </Layout>

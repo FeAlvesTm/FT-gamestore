@@ -8,9 +8,6 @@ export const gamesRouter = express.Router();
 
 gamesRouter.get("/catalog", catalogController.getCatalog);
 
-gamesRouter.get("/catalog/sync", catalogController.getSyncStatus);
-gamesRouter.post("/catalog/sync", catalogController.postSyncAgora);
-
 gamesRouter.get("/", gamesController.getBestGames);
 gamesRouter.get("/best-offers", gamesController.getBestOffers);
 gamesRouter.get("/gamepage-details/:gameid", gamesController.getGameById);

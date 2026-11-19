@@ -11,16 +11,10 @@ const FILTROS_INICIAIS: Filtros = {
   ordem: "relevancia",
 };
 
-/**
- * @param todos        catálogo em memória, vindo de `useCatalogGames`
- * @param aoFiltrar    chamado quando algo muda — o Catalog reseta a página.
- *                     Paginação NÃO é filtro: por isso é callback, não estado.
- */
 export function useCatalogFilters(todos: GameSummary[], aoFiltrar: () => void) {
   const [filtros, setFiltros] = useState<Filtros>(FILTROS_INICIAIS);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // A busca vive na URL: o Header também escreve nela.
   const busca = searchParams.get("busca") ?? "";
 
   const tagsDisponiveis = useMemo(() => contarTags(todos), [todos]);
@@ -58,10 +52,6 @@ export function useCatalogFilters(todos: GameSummary[], aoFiltrar: () => void) {
     aoFiltrar();
   };
 
-  /**
-   * `replace: true` evita criar entrada no histórico por tecla — sem isso,
-   * digitar "zelda" deixaria 5 entradas no botão Voltar.
-   */
   const definirBusca = (valor: string) => {
     const novos = new URLSearchParams(searchParams);
 

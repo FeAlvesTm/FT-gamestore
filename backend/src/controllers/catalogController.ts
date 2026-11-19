@@ -1,7 +1,5 @@
 import { Request, Response } from "express";
 import { pool } from "../pool.js";
-import { forcarSync, statusSync } from "../services/backgroundSync.js";
-import { contarPendentes, estatisticasPreco } from "../services/steamSync.js";
 
 const DEFAULT_LIMIT = 15;
 const MAX_LIMIT = 60;
@@ -20,13 +18,6 @@ function urlHeader(appid: number): string {
   return `https://cdn.akamai.steamstatic.com/steam/apps/${appid}/header.jpg`;
 }
 
-/**
- * Converte a string CSV de tags em array de rótulos.
- *
- * O banco guarda `"Indie,Adventure,RPG"`. O front espera
- * `[{ id, description }]`, no mesmo formato que já usava para gênero —
- * por isso a troca de fonte não muda o contrato da API.
- */
 function parseTags(tags: string | null) {
   if (!tags || tags.trim() === "") return [];
 
@@ -107,38 +98,4 @@ export async function getCatalog(req: Request, res: Response) {
     console.error("[catalog] falha ao listar:", erro);
     return res.status(500).json({ erro: "Erro ao carregar o catálogo." });
   }
-}
-
-export async function getSyncStatus(_req: Request, res: Response) {
-  try {
-    const [pendentes, estatisticas] = await Promise.all([
-      contarPendentes(),
-      estatisticasPreco(),
-    ]);
-
-    return res.status(200).json({
-      ...statusSync(),
-      pendentes,
-      banco: estatisticas,
-    });
-  } catch (erro) {
-    console.error("[catalog] falha ao ler status do sync:", erro);
-    return res.status(500).json({ erro: "Erro ao ler status." });
-  }
-}
-
-export async function postSyncAgora(req: Request, res: Response) {
-  const segredo = req.headers["x-sync-secret"];
-
-  if (!process.env.SYNC_SECRET || segredo !== process.env.SYNC_SECRET) {
-    return res.status(401).json({ erro: "Não autorizado." });
-  }
-
-  const disparou = await forcarSync();
-
-  if (!disparou) {
-    return res.status(409).json({ erro: "Já existe um ciclo em andamento." });
-  }
-
-  return res.status(200).json({ ok: true, ...statusSync() });
 }

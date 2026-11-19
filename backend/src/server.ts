@@ -7,7 +7,6 @@ import { authRouter } from "./routes/authRouter.js";
 import { ordersRouter } from "./routes/ordersRouter.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import { testarConexao } from "./pool.js";
-import { verificarSchema } from "./services/steamSync.js";
 import cookieParser from "cookie-parser";
 
 const app = express();
@@ -27,20 +26,6 @@ app.use(errorHandler);
 
 async function iniciar() {
   await testarConexao();
-
-  const schema = await verificarSchema();
-
-  if (!schema.ok) {
-    console.error(
-      `\n  A tabela \`games\` está sem colunas que o sync precisa:\n` +
-        `    ${schema.faltando.join(", ")}\n\n` +
-        `  Rode o schema.sql (backend/db/schema.sql) para criá-las.\n` +
-        `  O servidor vai subir, mas a sincronização de preço/gênero não\n` +
-        `  vai funcionar até isso ser corrigido.\n`,
-    );
-  } else {
-    console.log("Schema OK — colunas do sync presentes");
-  }
 
   const servidor = app.listen(env.PORT, () => {
     console.log(`Servidor FT Gamestore em http://localhost:${env.PORT}`);

@@ -12,22 +12,29 @@ export function CartPage() {
   const [sending, setSending] = useState(false);
   const [errorCheckout, setErrorCheckout] = useState("");
 
+  const { items, total, quantity, removeGame, clean } = useCart();
+
   const checkout = async () => {
     setSending(true);
     setErrorCheckout("");
 
     try {
       const { checkoutUrl } = await createCheckout(
-        items.map((i) => ({ id: i.id, gameName: i.gameName, price: i.price })),
+        items.map((i) => ({
+          id: i.id,
+          gameName: i.gameName,
+          price: i.price,
+          headerImage: i.headerImage,
+        })),
       );
+
+      clean();
       window.location.assign(checkoutUrl);
     } catch {
       setErrorCheckout("Não foi possível iniciar o pagamento.");
       setSending(false);
     }
   };
-
-  const { items, total, quantity, removeGame, clean } = useCart();
 
   const economia = items.reduce(
     (soma, item) => soma + (item.originalPrice - item.price),
