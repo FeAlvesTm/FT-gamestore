@@ -42,7 +42,7 @@
 
 .gameLogoBox {
   @apply absolute inset-x-0 flex justify-center -top-15 z-20 scale-100
-         lg:inset-x-auto lg:block lg:left-0 lg:-top-40 lg:scale-150;
+        lg:block lg:left-1/8 lg:-top-80 lg:scale-100;
 }
 
 .gameLogoBox img {
