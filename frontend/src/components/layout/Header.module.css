@@ -60,6 +60,10 @@
   @apply flex items-center gap-2 sm:gap-3 shrink-0;
 }
 
+.carrinhoDesktop {
+  @apply hidden md:flex items-center;
+}
+
 .searchBar {
   @apply hidden md:flex h-10 items-center overflow-hidden rounded-md
   border border-gray-600 bg-[#22252a] w-56 lg:w-70;

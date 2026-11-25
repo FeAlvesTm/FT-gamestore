@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Menu, X } from "lucide-react";
 import { useUser } from "@/context/useUser";
 import { useCart } from "@/context/useCart";
+import { CartBadge } from "./CartBadge";
 
 export function Header() {
   const location = useLocation();
@@ -129,6 +130,12 @@ export function Header() {
               >
                 Entrar
               </Link>
+            )}
+
+            {user && (
+              <div className={classes.carrinhoDesktop}>
+                <CartBadge />
+              </div>
             )}
 
             {user && (
