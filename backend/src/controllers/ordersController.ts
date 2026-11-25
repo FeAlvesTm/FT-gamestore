@@ -251,7 +251,7 @@ export async function getLibrary(req: Request, res: Response) {
               o.created_at
          FROM order_items oi
          JOIN orders o ON o.id = oi.order_id
-        WHERE o.user_id = $1
+        WHERE o.user_id = $1 AND o.status = 'pago'
         ORDER BY o.created_at DESC`,
       [req.user.id],
     );
