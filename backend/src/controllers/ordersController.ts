@@ -4,11 +4,23 @@ import { env } from "../config/env.js";
 import { pool } from "../pool.js";
 import { ulid } from "ulid";
 
-interface ItemCheckout {
-  id: number;
+const MAX_ITENS_POR_PEDIDO = 50;
+
+const APPID_MAXIMO = 2_147_483_647;
+
+const PRECO_MAXIMO_CENTAVOS = 100_000_000;
+
+interface ItemResolvido {
+  appid: number;
   gameName: string;
-  price: number;
-  headerImage?: string;
+  headerImage: string;
+  priceCents: number;
+}
+
+interface LinhaJogo {
+  appid: number;
+  name: string;
+  price_cents: number;
 }
 
 interface MpResponse {
@@ -55,26 +67,132 @@ function urlsDeRetorno(codigo: string) {
   };
 }
 
+function urlHeader(appid: number): string {
+  return `https://cdn.akamai.steamstatic.com/steam/apps/${appid}/header.jpg`;
+}
+
+function appidValido(valor: unknown): valor is number {
+  return (
+    typeof valor === "number" &&
+    Number.isInteger(valor) &&
+    valor > 0 &&
+    valor <= APPID_MAXIMO
+  );
+}
+
 export async function createMpOrder(req: Request, res: Response) {
   if (!req.user) {
     return res.status(401).json({ erro: "Usuário não autenticado" });
   }
 
-  const items = req.body.items as ItemCheckout[] | undefined;
+  const bruto = req.body?.items;
 
-  if (!Array.isArray(items) || items.length === 0) {
+  if (!Array.isArray(bruto) || bruto.length === 0) {
     return res.status(400).json({ erro: "Carrinho vazio" });
   }
 
-  const total = items.reduce((soma, item) => soma + item.price, 0);
-
-  if (!Number.isFinite(total) || total <= 0) {
-    return res.status(400).json({ erro: "Total inválido" });
+  if (bruto.length > MAX_ITENS_POR_PEDIDO) {
+    return res
+      .status(400)
+      .json({ erro: `O carrinho aceita no máximo ${MAX_ITENS_POR_PEDIDO} jogos.` });
   }
 
-  const codigo = `ORD-${ulid()}`;
+  const appids: number[] = [];
+
+  for (const entrada of bruto) {
+    if (typeof entrada !== "object" || entrada === null) {
+      return res.status(400).json({ erro: "Item inválido no carrinho." });
+    }
+
+    const brutoId = (entrada as Record<string, unknown>).id;
+
+    const appid =
+      typeof brutoId === "number"
+        ? brutoId
+        : typeof brutoId === "string"
+          ? Number(brutoId)
+          : Number.NaN;
+
+    if (!appidValido(appid)) {
+      return res.status(400).json({ erro: "Item inválido no carrinho." });
+    }
+
+    appids.push(appid);
+  }
+
+  const unicos = [...new Set(appids)];
 
   try {
+    const { rows } = await pool.query<LinhaJogo>(
+      `SELECT appid, name, price_cents
+         FROM games
+        WHERE appid = ANY($1::int[])`,
+      [unicos],
+    );
+
+    const porAppid = new Map(rows.map((linha) => [linha.appid, linha]));
+
+    const ausentes = unicos.filter((appid) => !porAppid.has(appid));
+
+    if (ausentes.length > 0) {
+      console.warn(
+        `[checkout] appids fora do catálogo (user ${req.user.id}):`,
+        ausentes.join(", "),
+      );
+
+      return res.status(422).json({
+        erro: "Um ou mais jogos do carrinho não estão disponíveis para compra.",
+        appidsIndisponiveis: ausentes,
+      });
+    }
+
+    const itens: ItemResolvido[] = [];
+
+    for (const appid of unicos) {
+      const linha = porAppid.get(appid);
+
+      if (!linha) {
+        return res
+          .status(500)
+          .json({ erro: "Falha ao montar o pedido." });
+      }
+
+      if (
+        !Number.isInteger(linha.price_cents) ||
+        linha.price_cents <= 0 ||
+        linha.price_cents > PRECO_MAXIMO_CENTAVOS
+      ) {
+        console.warn(
+          `[checkout] preço inválido no banco para appid ${appid}:`,
+          linha.price_cents,
+        );
+
+        return res.status(422).json({
+          erro: "Um ou mais jogos do carrinho não estão disponíveis para compra.",
+          appidsIndisponiveis: [appid],
+        });
+      }
+
+      itens.push({
+        appid: linha.appid,
+        gameName: linha.name,
+        headerImage: urlHeader(linha.appid),
+        priceCents: linha.price_cents,
+      });
+    }
+
+    const totalCents = itens.reduce((soma, item) => soma + item.priceCents, 0);
+
+    if (
+      !Number.isInteger(totalCents) ||
+      totalCents <= 0 ||
+      totalCents > PRECO_MAXIMO_CENTAVOS
+    ) {
+      return res.status(400).json({ erro: "Total inválido" });
+    }
+
+    const codigo = `ORD-${ulid()}`;
+
     const mpRes = await fetch("https://api.mercadopago.com/v1/orders", {
       method: "POST",
       headers: {
@@ -85,12 +203,12 @@ export async function createMpOrder(req: Request, res: Response) {
       body: JSON.stringify({
         type: "online",
         processing_mode: "manual",
-        total_amount: total.toFixed(2),
+        total_amount: (totalCents / 100).toFixed(2),
         external_reference: codigo,
-        items: items.map((item) => ({
+        items: itens.map((item) => ({
           title: item.gameName,
           quantity: 1,
-          unit_price: item.price.toFixed(2),
+          unit_price: (item.priceCents / 100).toFixed(2),
         })),
         config: {
           online: urlsDeRetorno(codigo),
@@ -99,8 +217,9 @@ export async function createMpOrder(req: Request, res: Response) {
     });
 
     if (!mpRes.ok) {
-      const body = await mpRes.text();
-      console.error("[checkout] MP recusou:", mpRes.status, body);
+      const corpo = await mpRes.text();
+      console.error("[checkout] MP recusou:", mpRes.status, corpo);
+
       return res
         .status(502)
         .json({ erro: "Não foi possível criar o pagamento." });
@@ -108,36 +227,49 @@ export async function createMpOrder(req: Request, res: Response) {
 
     const dados = (await mpRes.json()) as MpResponse;
 
-    const { rows } = await pool.query<{ id: number }>(
+    if (typeof dados.id !== "string" || typeof dados.checkout_url !== "string") {
+      console.error("[checkout] resposta do MP sem id ou checkout_url:", dados);
+
+      return res
+        .status(502)
+        .json({ erro: "Não foi possível criar o pagamento." });
+    }
+
+    const { rows: criados } = await pool.query<{ id: number }>(
       `INSERT INTO orders (user_id, mp_order_id, total_cents, codigo)
        VALUES ($1, $2, $3, $4)
        RETURNING id`,
-      [req.user.id, String(dados.id), Math.round(total * 100), codigo],
+      [req.user.id, dados.id, totalCents, codigo],
     );
 
-    const orderId = rows[0].id;
+    const orderId = criados[0].id;
 
-    for (const item of items) {
+    for (const item of itens) {
       await pool.query(
         `INSERT INTO order_items
            (order_id, appid, game_name, header_image, price_cents)
          VALUES ($1, $2, $3, $4, $5)`,
         [
           orderId,
-          item.id,
+          item.appid,
           item.gameName,
-          item.headerImage ?? null,
-          Math.round(item.price * 100),
+          item.headerImage,
+          item.priceCents,
         ],
       );
     }
+
+    console.log(
+      `[checkout] ${codigo} criado: ${itens.length} item(ns), total ${totalCents} cents`,
+    );
 
     return res.status(200).json({
       checkoutUrl: dados.checkout_url,
       codigo,
     });
   } catch (erro) {
-    console.error("[checkout] falha ao chamar o MP:", erro);
+    console.error("[checkout] falha ao criar pedido:", erro);
+
     return res
       .status(500)
       .json({ erro: "Erro ao conectar com o Mercado Pago." });
@@ -191,8 +323,8 @@ export async function getOrderStatus(req: Request, res: Response) {
     );
 
     if (!mpRes.ok) {
-      const body = await mpRes.text();
-      console.error("[status] MP recusou a consulta:", mpRes.status, body);
+      const corpo = await mpRes.text();
+      console.error("[status] MP recusou a consulta:", mpRes.status, corpo);
       return res.status(200).json({ codigo, status: pedido.status });
     }
 
