@@ -2,7 +2,7 @@ import { api } from "./api";
 
 export interface CheckoutResponse {
   checkoutUrl: string;
-  orderId: string;
+  codigo: string;
 }
 
 interface CheckoutItems {
@@ -18,6 +18,19 @@ export async function createCheckout(
   const { data } = await api.post<CheckoutResponse>("/orders/createOrder", {
     items,
   });
+
+  return data;
+}
+
+export interface StatusPedido {
+  codigo: string;
+  status: "pago" | "pendente" | "recusado";
+}
+
+export async function getOrderStatus(codigo: string): Promise<StatusPedido> {
+  const { data } = await api.get<StatusPedido>(
+    `/orders/status/${encodeURIComponent(codigo)}`,
+  );
 
   return data;
 }

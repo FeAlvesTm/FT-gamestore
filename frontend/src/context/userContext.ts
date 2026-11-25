@@ -6,6 +6,7 @@ export interface UserContextValue {
   carregando: boolean;
   entrar: (email: string, password: string) => Promise<void>;
   cadastrar: (name: string, email: string, password: string) => Promise<void>;
+  atualizar: (name: string, email: string) => Promise<void>;
   sair: () => Promise<void>;
 }
 

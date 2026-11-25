@@ -74,9 +74,13 @@ export function CriticsRatingSection({
         </div>
         <div className={classes.criticsCards}>
           {criticsData.reviews.map((review) => (
-            <div key={review.rotulo} className={classes.criticCard}>
+            <div
+              key={`${review.veiculo}-${review.nota}`}
+              className={classes.criticCard}
+            >
               <div className={classes.criticCardTitle}>
-                <h1>{review.rotulo}</h1>
+                <h1>{review.veiculo}</h1>
+                <p>{review.nota}</p>
               </div>
               <p className={classes.criticCardReview}>{review.texto}</p>
             </div>

@@ -8,6 +8,7 @@ import { AboutPage } from "./pages/store/about/AboutPage";
 import { Catalog } from "./pages/store/catalog/Catalog";
 import { NotFound } from "./pages/not-found/NotFound";
 import { CartPage } from "./pages/cart/CartPage";
+import { CheckoutReturn } from "./pages/checkout/CheckoutReturn";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
 
 export function App() {
@@ -34,6 +35,14 @@ export function App() {
           element={
             <RotaProtegida>
               <CartPage />
+            </RotaProtegida>
+          }
+        />
+        <Route
+          path="/checkout/retorno"
+          element={
+            <RotaProtegida>
+              <CheckoutReturn />
             </RotaProtegida>
           }
         />

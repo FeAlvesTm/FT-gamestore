@@ -4,6 +4,7 @@ import {
   login,
   logout,
   register,
+  updateUser,
   type User,
 } from "@/services/authService";
 import { UserContext } from "./userContext";
@@ -47,8 +48,14 @@ export function UserProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const atualizar = async (name: string, email: string) => {
+    setUser(await updateUser(name, email));
+  };
+
   return (
-    <UserContext.Provider value={{ user, carregando, entrar, cadastrar, sair }}>
+    <UserContext.Provider
+      value={{ user, carregando, entrar, cadastrar, atualizar, sair }}
+    >
       {children}
     </UserContext.Provider>
   );

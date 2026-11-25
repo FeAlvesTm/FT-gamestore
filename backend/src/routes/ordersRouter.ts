@@ -12,4 +12,6 @@ ordersRouter.post(
 
 ordersRouter.get("/userOrders", requireAuth, checkoutController.getUserOrders);
 
+ordersRouter.get("/status/:codigo", requireAuth, checkoutController.getOrderStatus);
+
 ordersRouter.get("/library", requireAuth, checkoutController.getLibrary);

@@ -1,14 +1,15 @@
 import { api } from "./api";
 
-export interface ReviewItem {
-  rotulo: string;
+export interface CriticaVeiculo {
+  veiculo: string;
+  nota: string;
   texto: string;
 }
 
 export interface GameCriticsData {
   topCriticScore: number;
   recommendPercent: number;
-  reviews: ReviewItem[];
+  reviews: CriticaVeiculo[];
 }
 
 export async function fetchGameCritics(

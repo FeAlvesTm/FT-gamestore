@@ -1,6 +1,7 @@
 import { Layout } from "../layout/Layout";
 import classes from "./Account.module.css";
 import { useState, useEffect, type ReactNode } from "react";
+import axios from "axios";
 import { User, LayoutGrid, ReceiptText, Box } from "lucide-react";
 import { useUser } from "@/context/useUser";
 import {
@@ -10,6 +11,7 @@ import {
   type LibraryGame,
 } from "@/services/userService";
 import { formatarBRL } from "@/lib/preco";
+import { trocarSenha } from "@/services/authService";
 
 type Aba = "visao" | "biblioteca" | "pedidos";
 
@@ -39,9 +41,88 @@ function EstadoVazio({
 
 export function Account() {
   const [aba, setAba] = useState<Aba>("visao");
-  const { user, sair } = useUser();
+  const { user, sair, atualizar } = useUser();
   const [orders, setOrders] = useState<UserOrders[]>([]);
   const [library, setLibrary] = useState<LibraryGame[]>([]);
+
+  const [editando, setEditando] = useState(false);
+  const [nomeRascunho, setNomeRascunho] = useState("");
+  const [emailRascunho, setEmailRascunho] = useState("");
+  const [senhaAtual, setSenhaAtual] = useState("");
+  const [senhaNova, setSenhaNova] = useState("");
+  const [confirmarSenha, setConfirmarSenha] = useState("");
+  const [salvando, setSalvando] = useState(false);
+  const [erroForm, setErroForm] = useState("");
+
+  const nomeExibido = editando ? nomeRascunho : (user?.name ?? "");
+  const emailExibido = editando ? emailRascunho : (user?.email ?? "");
+  const membroDesde = user?.created_at
+    ? new Date(user.created_at).toLocaleDateString("pt-BR")
+    : "—";
+
+  const trocandoSenha = senhaNova !== "" || confirmarSenha !== "";
+
+  const limparSenhas = () => {
+    setSenhaAtual("");
+    setSenhaNova("");
+    setConfirmarSenha("");
+  };
+
+  const iniciarEdicao = () => {
+    setNomeRascunho(user?.name ?? "");
+    setEmailRascunho(user?.email ?? "");
+    limparSenhas();
+    setErroForm("");
+    setEditando(true);
+  };
+
+  const cancelarEdicao = () => {
+    limparSenhas();
+    setErroForm("");
+    setEditando(false);
+  };
+
+  const salvarDados = async () => {
+    setErroForm("");
+
+    if (trocandoSenha) {
+      if (senhaAtual === "") {
+        setErroForm("Informe a senha atual para alterá-la.");
+        return;
+      }
+
+      if (senhaNova.length < 8) {
+        setErroForm("A nova senha precisa ter ao menos 8 caracteres.");
+        return;
+      }
+
+      if (senhaNova !== confirmarSenha) {
+        setErroForm("A confirmação não confere com a nova senha.");
+        return;
+      }
+    }
+
+    setSalvando(true);
+
+    try {
+      await atualizar(nomeRascunho.trim(), emailRascunho.trim());
+
+      if (trocandoSenha) {
+        await trocarSenha(senhaAtual, senhaNova);
+      }
+
+      limparSenhas();
+      setEditando(false);
+    } catch (error) {
+      const mensagem =
+        axios.isAxiosError(error) && error.response?.data?.error
+          ? String(error.response.data.error)
+          : "Não foi possível salvar as alterações.";
+      setErroForm(mensagem);
+    } finally {
+      setSalvando(false);
+    }
+  };
 
   useEffect(() => {
     getUserOrders()
@@ -109,8 +190,9 @@ export function Account() {
                       <input
                         className={classes.input}
                         placeholder="—"
-                        readOnly
-                        value={user?.name}
+                        readOnly={!editando}
+                        value={nomeExibido}
+                        onChange={(e) => setNomeRascunho(e.target.value)}
                       />
                     </div>
                     <div className={classes.campo}>
@@ -118,8 +200,9 @@ export function Account() {
                       <input
                         className={classes.input}
                         placeholder="—"
-                        readOnly
-                        value={user?.email}
+                        readOnly={!editando}
+                        value={emailExibido}
+                        onChange={(e) => setEmailRascunho(e.target.value)}
                       />
                     </div>
                     <div className={classes.campo}>
@@ -128,27 +211,93 @@ export function Account() {
                         className={classes.input}
                         placeholder="—"
                         readOnly
-                        disabled
+                        value={membroDesde}
                       />
                     </div>
-                    <div className={classes.campo}>
-                      <span className={classes.rotulo}>Senha</span>
-                      <input
-                        className={classes.input}
-                        placeholder="••••••••"
-                        readOnly
-                        disabled
-                      />
-                    </div>
+
+                    {editando ? (
+                      <>
+                        <div className={classes.campo}>
+                          <span className={classes.rotulo}>Senha atual</span>
+                          <input
+                            className={classes.input}
+                            type="password"
+                            autoComplete="current-password"
+                            placeholder="••••••••"
+                            value={senhaAtual}
+                            onChange={(e) => setSenhaAtual(e.target.value)}
+                          />
+                        </div>
+                        <div className={classes.campo}>
+                          <span className={classes.rotulo}>Nova senha</span>
+                          <input
+                            className={classes.input}
+                            type="password"
+                            autoComplete="new-password"
+                            placeholder="mínimo 8 caracteres"
+                            value={senhaNova}
+                            onChange={(e) => setSenhaNova(e.target.value)}
+                          />
+                        </div>
+                        <div className={classes.campo}>
+                          <span className={classes.rotulo}>
+                            Confirmar nova senha
+                          </span>
+                          <input
+                            className={classes.input}
+                            type="password"
+                            autoComplete="new-password"
+                            placeholder="repita a nova senha"
+                            value={confirmarSenha}
+                            onChange={(e) => setConfirmarSenha(e.target.value)}
+                          />
+                        </div>
+                      </>
+                    ) : (
+                      <div className={classes.campo}>
+                        <span className={classes.rotulo}>Senha</span>
+                        <input
+                          className={classes.input}
+                          placeholder="••••••••"
+                          readOnly
+                          disabled
+                        />
+                      </div>
+                    )}
                   </div>
 
-                  <button
-                    type="button"
-                    className={classes.btnPrimario}
-                    disabled
-                  >
-                    Editar dados
-                  </button>
+                  {editando ? (
+                    <div className={classes.acoesForm}>
+                      <button
+                        type="button"
+                        className={classes.btnPrimario}
+                        onClick={salvarDados}
+                        disabled={salvando}
+                      >
+                        {salvando ? "Salvando..." : "Salvar alterações"}
+                      </button>
+                      <button
+                        type="button"
+                        className={classes.btnSecundario}
+                        onClick={cancelarEdicao}
+                        disabled={salvando}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className={classes.btnPrimario}
+                      onClick={iniciarEdicao}
+                    >
+                      Editar dados
+                    </button>
+                  )}
+
+                  {erroForm !== "" && (
+                    <p className={classes.erroForm}>{erroForm}</p>
+                  )}
                 </section>
               )}
 
@@ -201,14 +350,32 @@ export function Account() {
 
                       {orders.map((order) => (
                         <div key={order.codigo} className={classes.tabelaLinha}>
-                          <span>{order.codigo}</span>
-                          <span>
-                            {new Date(order.created_at).toLocaleDateString(
-                              "pt-BR",
-                            )}
+                          <span className={classes.celula}>
+                            <span className={classes.celulaRotulo}>Pedido</span>
+                            <span className={classes.celulaValor}>
+                              {order.codigo}
+                            </span>
                           </span>
-                          <span>{order.status}</span>
-                          <span>{formatarBRL(order.total_cents / 100)}</span>
+                          <span className={classes.celula}>
+                            <span className={classes.celulaRotulo}>Data</span>
+                            <span className={classes.celulaValor}>
+                              {new Date(order.created_at).toLocaleDateString(
+                                "pt-BR",
+                              )}
+                            </span>
+                          </span>
+                          <span className={classes.celula}>
+                            <span className={classes.celulaRotulo}>Status</span>
+                            <span className={classes.celulaValor}>
+                              {order.status}
+                            </span>
+                          </span>
+                          <span className={classes.celula}>
+                            <span className={classes.celulaRotulo}>Total</span>
+                            <span className={classes.celulaValor}>
+                              {formatarBRL(order.total_cents / 100)}
+                            </span>
+                          </span>
                         </div>
                       ))}
                     </div>

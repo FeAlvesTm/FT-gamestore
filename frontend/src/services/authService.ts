@@ -4,6 +4,7 @@ export interface User {
   id: number;
   email: string;
   name: string;
+  created_at: string;
 }
 
 interface RespostaMe {
@@ -43,4 +44,16 @@ export async function register(
 
 export async function logout(): Promise<void> {
   await api.post("/auth/logout");
+}
+
+export async function updateUser(name: string, email: string): Promise<User> {
+  const { data } = await api.patch<RespostaAuth>("/auth/me", { name, email });
+  return data.user;
+}
+
+export async function trocarSenha(
+  senhaAtual: string,
+  novaSenha: string,
+): Promise<void> {
+  await api.patch("/auth/password", { senhaAtual, novaSenha });
 }

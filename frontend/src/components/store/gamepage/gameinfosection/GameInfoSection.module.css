@@ -47,7 +47,7 @@
 }
 
 .gameLogoBox img {
-  @apply h-auto w-auto max-w-[75vw] translate-x-[-22%] lg:max-w-none lg:translate-x-0;
+  @apply h-auto w-auto max-w-[75vw] translate-y-[-50%] lg:translate-y-[10%] lg:max-w-[25vw] lg:translate-x-30;
 }
 
 .gamePriceBox {

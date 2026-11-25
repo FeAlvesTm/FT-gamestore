@@ -1,118 +1,190 @@
 import { Request, Response } from "express";
-import fs from "node:fs";
-import path from "node:path";
 import { GoogleGenAI } from "@google/genai";
 import { env } from "../config/env.js";
+import { pool } from "../pool.js";
 
-const { dirname } = import.meta;
 const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
 
-const CACHE_PATH = path.join(
-  dirname,
-  "../data/critics-reviews/critics-cache.json",
-);
-
-function ensureCacheFileExists() {
-  const dir = path.dirname(CACHE_PATH);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-  if (!fs.existsSync(CACHE_PATH)) {
-    fs.writeFileSync(CACHE_PATH, JSON.stringify({}, null, 2));
-  }
+interface CriticaVeiculo {
+  veiculo: string;
+  nota: string;
+  texto: string;
 }
 
-function getCache(): Record<string, unknown> {
-  ensureCacheFileExists();
-  const data = fs.readFileSync(CACHE_PATH, "utf-8");
-  try {
-    return JSON.parse(data);
-  } catch {
-    return {};
-  }
+interface CriticaGerada {
+  topCriticScore: number;
+  recommendPercent: number;
+  reviews: CriticaVeiculo[];
 }
 
-function saveCache(cacheData: Record<string, unknown>) {
-  ensureCacheFileExists();
-  const tempPath = `${CACHE_PATH}.tmp`;
-  fs.writeFileSync(tempPath, JSON.stringify(cacheData, null, 2));
-  fs.renameSync(tempPath, CACHE_PATH);
+function limparTexto(texto: string): string {
+  return texto
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/^\s*[-*]\s+/gm, "")
+    .replace(/\s*\n\s*/g, " ")
+    .trim();
+}
+
+function ehCriticaValida(valor: unknown): valor is CriticaGerada {
+  if (typeof valor !== "object" || valor === null) return false;
+
+  const dados = valor as Record<string, unknown>;
+
+  if (
+    typeof dados.topCriticScore !== "number" ||
+    typeof dados.recommendPercent !== "number" ||
+    !Array.isArray(dados.reviews) ||
+    dados.reviews.length === 0
+  ) {
+    return false;
+  }
+
+  return dados.reviews.every((item) => {
+    if (typeof item !== "object" || item === null) return false;
+
+    const review = item as Record<string, unknown>;
+
+    return (
+      typeof review.veiculo === "string" &&
+      review.veiculo.trim() !== "" &&
+      typeof review.nota === "string" &&
+      review.nota.trim() !== "" &&
+      typeof review.texto === "string" &&
+      review.texto.trim() !== ""
+    );
+  });
+}
+
+function normalizar(dados: CriticaGerada): CriticaGerada {
+  return {
+    topCriticScore: Math.round(dados.topCriticScore),
+    recommendPercent: Math.round(dados.recommendPercent),
+    reviews: dados.reviews.map((review) => ({
+      veiculo: limparTexto(review.veiculo),
+      nota: limparTexto(review.nota),
+      texto: limparTexto(review.texto),
+    })),
+  };
+}
+
+async function lerDoBanco(appid: number): Promise<CriticaGerada | null> {
+  const { rows } = await pool.query<{ dados: unknown }>(
+    "SELECT dados FROM critics_cache WHERE appid = $1",
+    [appid],
+  );
+
+  if (!rows.length) return null;
+
+  return ehCriticaValida(rows[0].dados) ? rows[0].dados : null;
+}
+
+async function gravarNoBanco(appid: number, dados: CriticaGerada) {
+  await pool.query(
+    `INSERT INTO critics_cache (appid, dados)
+     VALUES ($1, $2::jsonb)
+     ON CONFLICT (appid)
+     DO UPDATE SET dados = EXCLUDED.dados, atualizado_em = NOW()`,
+    [appid, JSON.stringify(dados)],
+  );
 }
 
 export async function getGameCriticsDynamic(req: Request, res: Response) {
+  const appid = Number(req.params.gameId);
+
+  if (!Number.isInteger(appid) || appid <= 0) {
+    return res.status(400).json({ error: "Game ID inválido." });
+  }
+
+  const gameName =
+    typeof req.query.name === "string" && req.query.name.trim() !== ""
+      ? req.query.name.trim()
+      : `jogo de appid ${appid}`;
+
   try {
-    const { gameId } = req.params;
-    const gameName = (req.query.name as string) || `Game ID ${gameId}`;
+    const emCache = await lerDoBanco(appid);
 
-    if (!gameId || gameId === "NaN") {
-      return res.status(400).json({ error: "Game ID inválido ou NaN." });
-    }
-
-    const cache = getCache();
-
-    if (cache[gameId]) {
-      return res.status(200).json(cache[gameId]);
+    if (emCache) {
+      return res.status(200).json(emCache);
     }
 
     const prompt = `
-      Gere dados de recepção crítica de videogame estritamente baseados na
-      recepção real da imprensa especializada para o jogo "${gameName}".
+      Gere a recepção crítica do videogame "${gameName}" no formato de
+      citações de veículos especializados.
 
-      DIRETRIZ DE REALISMO E TAMANHO:
-      - A "topCriticScore" DEVE ser a nota média real que este jogo possui no Metacritic ou OpenCritic.
-      - A "recommendPercent" deve refletir de forma realista o consenso da crítica.
-      - CADA "texto" DEVE ser conciso, tendo NO MÁXIMO 2 a 3 frases curtas, indo direto ao ponto.
-
-      IMPORTANTE: este conteúdo é um RESUMO GERADO POR IA. NÃO atribua as
-      opiniões a jornalistas, veículos ou pessoas específicas. Descreva
-      apenas o consenso geral da crítica, sem citar nomes de autores.
-
-      Retorne APENAS um JSON válido (sem blocos de código markdown) com a estrutura exata:
-      {
-        "topCriticScore": number (nota inteira real de 0 a 100),
-        "recommendPercent": number (porcentagem inteira real de 0 a 100),
-        "reviews": [
-          {
-            "rotulo": "Consenso da crítica",
-            "texto": "[Resumo em 2 a 3 frases do que a imprensa especializada em geral comentou]"
-          },
-          {
-            "rotulo": "Pontos fortes",
-            "texto": "[O que a crítica elogiou]"
-          },
-          {
-            "rotulo": "Críticas",
-            "texto": "[O que a crítica apontou como fraco]"
-          }
-        ]
-      }
+      DIRETRIZES:
+      - A "topCriticScore" DEVE ser a nota média real do jogo no Metacritic ou OpenCritic (inteiro de 0 a 100).
+      - A "recommendPercent" deve refletir o consenso real da crítica (inteiro de 0 a 100).
+      - Gere de 3 a 4 citações. Cada uma representa um veículo diferente.
+      - "veiculo": nome do veículo de imprensa (ex.: IGN, Game Informer, Eurogamer, PC Gamer).
+      - "nota": a nota atribuída, no formato curto usado pelo veículo (ex.: "9.3/10", "Essential", "4/5").
+      - "texto": 1 a 2 frases curtas em português, resumindo o ponto principal daquele veículo. Sem markdown, sem listas, sem "#", sem "**".
+      - NÃO invente nomes de jornalistas. Atribua somente ao veículo.
     `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: env.GEMINI_MODEL,
       contents: prompt,
       config: {
         temperature: 0.2,
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "object",
+          properties: {
+            topCriticScore: { type: "number" },
+            recommendPercent: { type: "number" },
+            reviews: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  veiculo: { type: "string" },
+                  nota: { type: "string" },
+                  texto: { type: "string" },
+                },
+                required: ["veiculo", "nota", "texto"],
+              },
+            },
+          },
+          required: ["topCriticScore", "recommendPercent", "reviews"],
+        },
       },
     });
 
-    const rawText = response.text || "";
+    const bruto = response.text ?? "";
 
-    const cleanJsonString = rawText
-      .replace(/```json/g, "")
-      .replace(/```/g, "")
-      .trim();
+    let dados: unknown;
+    try {
+      dados = JSON.parse(bruto);
+    } catch {
+      console.error(
+        "[criticos] modelo não devolveu JSON válido. Trecho:",
+        bruto.slice(0, 300),
+      );
+      return res
+        .status(502)
+        .json({ error: "A IA devolveu um formato inesperado." });
+    }
 
-    const generatedCriticsData = JSON.parse(cleanJsonString);
+    if (!ehCriticaValida(dados)) {
+      console.error(
+        "[criticos] JSON sem a forma esperada:",
+        bruto.slice(0, 300),
+      );
+      return res.status(502).json({ error: "A IA devolveu dados incompletos." });
+    }
 
-    cache[gameId] = generatedCriticsData;
-    saveCache(cache);
+    const limpo = normalizar(dados);
 
-    return res.status(200).json(generatedCriticsData);
-  } catch (error) {
-    console.error("Erro ao gerar dados de críticos via IA:", error);
-    return res.status(500).json({
-      error: "Não foi possível carregar os dados de críticos no momento.",
-    });
+    await gravarNoBanco(appid, limpo);
+
+    return res.status(200).json(limpo);
+  } catch (erro) {
+    const motivo = erro instanceof Error ? erro.message : String(erro);
+    console.error(`[criticos] falha ao gerar para appid ${appid}:`, motivo);
+
+    return res
+      .status(500)
+      .json({ error: "Não foi possível carregar os dados de críticos." });
   }
 }

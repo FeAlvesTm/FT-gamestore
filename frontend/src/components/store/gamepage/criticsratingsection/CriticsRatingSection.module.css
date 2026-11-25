@@ -101,7 +101,7 @@
 }
 
 .criticCardTitle p {
-  @apply text-white text-[12px];
+  @apply text-[#d4af37] font-bold text-lg sm:text-xl mt-1;
 }
 
 .criticCardReview {

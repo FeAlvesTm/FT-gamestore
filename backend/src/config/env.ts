@@ -14,6 +14,7 @@ function obrigatoria(nome: string): string {
 export const env = {
   PORT: Number(process.env.PORT ?? 4000),
   GEMINI_API_KEY: obrigatoria("GEMINI_API_KEY"),
+  GEMINI_MODEL: process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
   JWT_SECRET: obrigatoria("JWT_SECRET"),
   STEAM_API_KEY: process.env.STEAM_API_KEY ?? "",
   DATABASE_URL: obrigatoria("DATABASE_URL"),

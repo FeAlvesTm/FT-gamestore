@@ -156,6 +156,36 @@
   @apply cursor-not-allowed opacity-50;
 }
 
+.acoesForm {
+  @apply mt-6 flex flex-col gap-3 sm:flex-row;
+}
+
+.acoesForm .btnPrimario {
+  @apply mt-0;
+}
+
+.btnSecundario {
+  @apply rounded-md border border-[#2A2F3A] px-6 py-3 text-sm font-semibold
+         uppercase tracking-wider text-gray-400 transition-colors;
+}
+
+.btnSecundario:hover:not(:disabled) {
+  @apply border-gray-500 text-white;
+}
+
+.btnSecundario:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.erroForm {
+  @apply mt-4 rounded-lg border border-red-500/40 bg-red-500/10
+         px-4 py-3 text-sm text-red-300;
+}
+
+.input:not(:read-only) {
+  @apply border-[#d4af37] bg-[#1F232B];
+}
+
 .vazio {
   @apply mt-6 flex flex-col items-center justify-center rounded-lg
          border border-dashed border-[#3A414D] bg-[#181B21] px-6 py-12 text-center;
@@ -180,6 +210,13 @@
 
 .gridJogos {
   @apply mt-6 grid grid-cols-3 gap-10;
+}
+
+@media (max-width: 640px) {
+  .gridJogos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
 }
 
 .jogoFantasma {
@@ -223,12 +260,36 @@
   @apply border-t border-[#22262E];
 }
 
+.celulaRotulo {
+  display: none;
+}
+
+.celulaValor {
+  display: inline;
+}
+
 @media (max-width: 640px) {
   .tabelaCabecalho {
     display: none;
   }
 
   .tabelaLinha {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .celula {
+    @apply flex min-w-0 flex-col gap-0.5;
+  }
+
+  .celulaRotulo {
+    display: block;
+    @apply text-xs font-medium uppercase tracking-wider text-gray-500;
+  }
+
+  .celulaValor {
+    @apply break-all text-sm text-white;
   }
 }
