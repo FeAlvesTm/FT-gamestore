@@ -406,4 +406,94 @@ frontend.
 
 ## Screenshots
 
-Capturas em `docs/`.
+### Home
+
+![Home](docs/Home.png)
+
+### Featured games
+
+![Featured games](docs/Featured%20games.png)
+
+### Best Offers
+
+![Best Offers](docs/Best%20Offers.png)
+
+### Promotional game banner
+
+![Promotional game banner](docs/Promotional%20game%20banner.png)
+
+### Footer
+
+![Footer](docs/Footer.png)
+
+### About page
+
+![About page](docs/About%20page%20.png)
+
+### Stats and values
+
+![Stats and values](docs/Stats%20and%20values.png)
+
+### Store team
+
+![Store team](docs/Store%20team.png)
+
+### About footer
+
+![About footer](docs/About%20footer.png)
+
+### Cart
+
+![Cart](docs/Cart.png)
+
+### Catalog
+
+![Catalog](docs/Catalog.png)
+
+### Account general
+
+![Account general](docs/Account%20general.png)
+
+### Game library
+
+![Game library](docs/Game%20library.png)
+
+### Orders
+
+![Orders](docs/Orders.png)
+
+### Cart page
+
+![Cart page](docs/Cart%20page.png)
+
+### Mercado pago checkout
+
+![Mercado pago checkout](docs/Mercado%20pago%20checkout.png)
+
+### Game page
+
+![Game page](docs/Game%20page.png)
+
+### Gamepage description
+
+![Gamepage description](docs/Gamepage%20description.png)
+
+### Gamepage critics
+
+![Gamepage critics](docs/Gamepage%20critics.png)
+
+### Gamepage offers
+
+![Gamepage offers](docs/Gamepage%20offers.png)
+
+### Gamepage reviews
+
+![Gamepage reviews](docs/Gamepage%20reviews.png)
+
+### Gamepage footer
+
+![Gamepage footer](docs/Gamepage%20footer.png)
+
+### Login
+
+![Login](docs/Login.png)
