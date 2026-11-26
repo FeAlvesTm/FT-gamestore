@@ -38,7 +38,7 @@
 .teamMemberItem {
   @apply flex flex-col
          w-full max-w-[350px] min-w-0
-         min-h-[320px] sm:min-h-[350px]
+         min-h-[100px] sm:min-h-[300px]
          items-center justify-between
          gap-3
          bg-[#121316]
