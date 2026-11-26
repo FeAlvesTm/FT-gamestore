@@ -407,3 +407,95 @@ frontend.
 ## Screenshots
 
 Capturas em `docs/`.
+
+Home 
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Home.png
+
+Featured games
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Featured%20games.png
+
+Best Offers
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Best%20Offers.png
+
+Promotional game banner
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Promotional%20game%20banner.png
+
+Footer
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Footer.png
+
+About page 
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/About%20page%20.png
+
+Stats and values
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Stats%20and%20values.png
+
+Store team
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Store%20team.png
+
+About footer
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/About%20footer.png
+
+Cart
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Cart.png
+
+Catalog
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Catalog.png
+
+Account general
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Account%20general.png
+
+Game library
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Game%20library.png
+
+Orders
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Orders.png
+
+Cart page
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Cart%20page.png
+
+Mercado pago checkout
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Mercado%20pago%20checkout.png
+
+Game page
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Game%20page.png
+
+Gamepage description
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Gamepage%20description.png
+
+Gamepage critics
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Gamepage%20critics.png
+
+Gamepage offers
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Gamepage%20offers.png
+
+Gamepage reviews
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Gamepage%20reviews.png
+
+Gamepage footer
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Gamepage%20footer.png
+
+Login
+
+https://github.com/FeAlvesTm/FT-gamestore/blob/7a34861f24b51295c588fa5e4f9cd746f013bcf4/docs/Login.png
